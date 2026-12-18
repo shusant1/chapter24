@@ -1,0 +1,1552 @@
+{
+  "project": "Project 30",
+  "page": "Chapter",
+  "version": "content-library-1.0",
+  "status": "ready-for-integration",
+  "created_at": "2026-12-18",
+  "total_chapters": 20,
+  "total_panels": 200,
+  "note": "Original text. Anime entries reflect interpretations of the referenced stories, never attributed character dialogue. Science entries use cautious language and include contextual sources; links are metadata, not quotes.",
+  "display": {
+    "panels_per_spread": 10,
+    "auto_display_on_open": true,
+    "selection_strategy": "shuffle-bag of chapter ids; persist remaining ids locally and draw a different chapter per opening until all have been shown; reshuffle when exhausted",
+    "within_spread_order": "keep authored panel order by default to preserve emotional narrative",
+    "colors_per_10": {
+      "paper_min": 7,
+      "paper_max": 8,
+      "accent_variants_max": 3,
+      "accent_variants_min": 2
+    },
+    "panel_variants": [
+      "paper",
+      "muted-sand",
+      "muted-blue",
+      "ink-dark"
+    ],
+    "bookmarks": false,
+    "interaction": "optional Next Chapter only"
+  },
+  "chapters": [
+    {
+      "id": "the-late-beginning",
+      "chapter_number": "001",
+      "title": "THE LATE BEGINNING",
+      "theme": "Feeling behind, wasted time and regret",
+      "panels": [
+        {
+          "id": "C001-01",
+          "kind": "impact",
+          "text": "THE YEARS ARE GONE. YOU ARE NOT.",
+          "variant": "paper"
+        },
+        {
+          "id": "C001-02",
+          "kind": "hard_truth",
+          "text": "You keep replaying the life you could have lived. Meanwhile, the one you are living is asking for a decision.",
+          "variant": "paper"
+        },
+        {
+          "id": "C001-03",
+          "kind": "philosophy",
+          "text": "A timeline you invented is not a law of nature.",
+          "variant": "paper"
+        },
+        {
+          "id": "C001-04",
+          "kind": "wisdom",
+          "text": "Regret is useful when it points to a change. Beyond that, it is just yesterday collecting rent.",
+          "variant": "muted-sand"
+        },
+        {
+          "id": "C001-05",
+          "kind": "biology",
+          "text": "The adult brain remains capable of adapting through learning and practice. Age changes the process; it does not shut it down.",
+          "variant": "paper",
+          "reference": {
+            "kind": "science",
+            "url": "https://solportal.ibeunesco.org/articles/neuroplasticity-how-the-brain-changes-with-learning/"
+          }
+        },
+        {
+          "id": "C001-06",
+          "kind": "anime",
+          "text": "Thorfinn’s transformation in Vinland Saga begins when revenge stops being a future worth living for. You are allowed to choose a different purpose.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://kodansha.us/essays/a-viking-tale-of-redemption-and-rebirth-vinland-saga-by-makoto-yukimura/"
+          }
+        },
+        {
+          "id": "C001-07",
+          "kind": "perspective",
+          "text": "Some doors closed. That is not the same as every door closing.",
+          "variant": "paper"
+        },
+        {
+          "id": "C001-08",
+          "kind": "hard_truth",
+          "text": "You cannot build a future while demanding an apology from your past.",
+          "variant": "paper"
+        },
+        {
+          "id": "C001-09",
+          "kind": "motivation",
+          "text": "You do not have to catch up with an imaginary version of yourself. Meet the next real hour.",
+          "variant": "paper"
+        },
+        {
+          "id": "C001-10",
+          "kind": "closing",
+          "text": "THIS HOUR STILL BELONGS TO YOU.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-invisible-work",
+      "chapter_number": "002",
+      "title": "THE INVISIBLE WORK",
+      "theme": "Slow progress, doubt and comparison",
+      "panels": [
+        {
+          "id": "C002-01",
+          "kind": "impact",
+          "text": "YOU ARE GRADING A BUILDING WHILE THE SCAFFOLDING IS STILL UP.",
+          "variant": "paper"
+        },
+        {
+          "id": "C002-02",
+          "kind": "reflection",
+          "text": "The most important repetitions rarely make a good story.",
+          "variant": "paper"
+        },
+        {
+          "id": "C002-03",
+          "kind": "philosophy",
+          "text": "A single day is a terrible lens for judging a long process.",
+          "variant": "paper"
+        },
+        {
+          "id": "C002-04",
+          "kind": "biology",
+          "text": "Repeated practice can change neural pathways involved in learning, even when improvement is difficult to notice day to day.",
+          "variant": "muted-sand",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK20367/?report=reader"
+          }
+        },
+        {
+          "id": "C002-05",
+          "kind": "anime",
+          "text": "Rock Lee’s fight in Naruto does not prove effort always wins. It shows that starting without an advantage is not the same as starting without a path.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://naruto-official.com/en/news/01_1652"
+          }
+        },
+        {
+          "id": "C002-06",
+          "kind": "wisdom",
+          "text": "Your method can be wrong. Your pace can be slow. Neither makes the work meaningless.",
+          "variant": "paper"
+        },
+        {
+          "id": "C002-07",
+          "kind": "perspective",
+          "text": "Comparison takes the final scene of someone else’s arc and places it beside your rehearsal.",
+          "variant": "paper"
+        },
+        {
+          "id": "C002-08",
+          "kind": "hard_truth",
+          "text": "Stop demanding proof before you have given the process time to produce any.",
+          "variant": "paper"
+        },
+        {
+          "id": "C002-09",
+          "kind": "motivation",
+          "text": "The work does not become worthless because no one witnessed it.",
+          "variant": "paper"
+        },
+        {
+          "id": "C002-10",
+          "kind": "closing",
+          "text": "LET THE REPETITIONS COUNT.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "when-motivation-leaves",
+      "chapter_number": "003",
+      "title": "WHEN MOTIVATION LEAVES",
+      "theme": "Avoidance, reluctance and discipline",
+      "panels": [
+        {
+          "id": "C003-01",
+          "kind": "impact",
+          "text": "YOU DO NOT NEED TO WIN THE DAY. YOU NEED TO ENTER IT.",
+          "variant": "paper"
+        },
+        {
+          "id": "C003-02",
+          "kind": "hard_truth",
+          "text": "Waiting to feel ready can become a way to avoid finding out.",
+          "variant": "paper"
+        },
+        {
+          "id": "C003-03",
+          "kind": "philosophy",
+          "text": "Motivation is a visitor. A usable routine should not depend on who shows up.",
+          "variant": "paper"
+        },
+        {
+          "id": "C003-04",
+          "kind": "biology",
+          "text": "Habits grow through repeating actions in consistent contexts. Build useful cues, not just good intentions.",
+          "variant": "muted-sand",
+          "reference": {
+            "kind": "science",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505409/"
+          }
+        },
+        {
+          "id": "C003-05",
+          "kind": "anime",
+          "text": "Even with extraordinary powers, Mob joins the Body Improvement Club in Mob Psycho 100. Being gifted at one thing does not erase the work of growing in another.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://mobpsycho100.com/2nd/chara/kinniku.html"
+          }
+        },
+        {
+          "id": "C003-06",
+          "kind": "motivation",
+          "text": "Two minutes done is more real than two hours imagined.",
+          "variant": "paper"
+        },
+        {
+          "id": "C003-07",
+          "kind": "wisdom",
+          "text": "You can choose a useful action without pretending to enjoy it.",
+          "variant": "paper"
+        },
+        {
+          "id": "C003-08",
+          "kind": "perspective",
+          "text": "A tiny start is not a loophole. It is how you cross the distance between thought and motion.",
+          "variant": "paper"
+        },
+        {
+          "id": "C003-09",
+          "kind": "reflection",
+          "text": "Rest is permitted. Self-contempt is not required to earn it.",
+          "variant": "paper"
+        },
+        {
+          "id": "C003-10",
+          "kind": "closing",
+          "text": "DO ONE REAL THING.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-comparison-trap",
+      "chapter_number": "004",
+      "title": "THE COMPARISON TRAP",
+      "theme": "Envy, self-worth and impossible timelines",
+      "panels": [
+        {
+          "id": "C004-01",
+          "kind": "impact",
+          "text": "YOUR LIFE IS NOT A LEADERBOARD.",
+          "variant": "paper"
+        },
+        {
+          "id": "C004-02",
+          "kind": "hard_truth",
+          "text": "You are comparing your behind-the-scenes to someone else’s finished frame.",
+          "variant": "paper"
+        },
+        {
+          "id": "C004-03",
+          "kind": "philosophy",
+          "text": "A stranger’s achievement is information about what is possible, not proof that you are inadequate.",
+          "variant": "paper"
+        },
+        {
+          "id": "C004-04",
+          "kind": "biology",
+          "text": "Physical activity can reduce feelings of anxiety. Sometimes the first step out of a comparison spiral is physical, not philosophical.",
+          "variant": "muted-sand",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.nhlbi.nih.gov/health/heart/physical-activity/benefits"
+          }
+        },
+        {
+          "id": "C004-05",
+          "kind": "anime",
+          "text": "In Fullmetal Alchemist: Brotherhood, the Elric brothers cannot repair their mistake by envying an easier life. They have to face the difficult task that is theirs.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://fullmetalalchemistusa.com/introduction/"
+          }
+        },
+        {
+          "id": "C004-06",
+          "kind": "wisdom",
+          "text": "Borrow their discipline. Do not borrow their deadline.",
+          "variant": "paper"
+        },
+        {
+          "id": "C004-07",
+          "kind": "perspective",
+          "text": "You can admire someone without making their success a verdict on yourself.",
+          "variant": "paper"
+        },
+        {
+          "id": "C004-08",
+          "kind": "reflection",
+          "text": "Being late to one destination is not the same as being late to your life.",
+          "variant": "paper"
+        },
+        {
+          "id": "C004-09",
+          "kind": "hard_truth",
+          "text": "The only useful comparison asks what you can learn or do differently—not who deserves more respect.",
+          "variant": "paper"
+        },
+        {
+          "id": "C004-10",
+          "kind": "closing",
+          "text": "RETURN TO YOUR OWN PAGE.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-return",
+      "chapter_number": "005",
+      "title": "THE RETURN",
+      "theme": "Setbacks, exhaustion and starting again",
+      "panels": [
+        {
+          "id": "C005-01",
+          "kind": "impact",
+          "text": "A BAD DAY IS AN EVENT. NOT AN IDENTITY.",
+          "variant": "paper"
+        },
+        {
+          "id": "C005-02",
+          "kind": "hard_truth",
+          "text": "Your mind can turn one mistake into a biography. Do not let it.",
+          "variant": "paper"
+        },
+        {
+          "id": "C005-03",
+          "kind": "biology",
+          "text": "Sleep helps consolidate memories. Recovery belongs inside the process of learning, not outside it.",
+          "variant": "paper",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-understanding-sleep"
+          }
+        },
+        {
+          "id": "C005-04",
+          "kind": "anime",
+          "text": "Tanjiro’s journey in Demon Slayer begins with grief, not readiness. Pain can be part of a story without becoming its last page.",
+          "variant": "muted-sand",
+          "reference": {
+            "kind": "anime",
+            "url": "https://demonslayer-anime.com/eda/intro/"
+          }
+        },
+        {
+          "id": "C005-05",
+          "kind": "wisdom",
+          "text": "If the plan collapsed, rebuild the plan. Do not put your entire character on trial.",
+          "variant": "paper"
+        },
+        {
+          "id": "C005-06",
+          "kind": "philosophy",
+          "text": "Sometimes starting over means keeping what you learned and changing what you do next.",
+          "variant": "paper"
+        },
+        {
+          "id": "C005-07",
+          "kind": "motivation",
+          "text": "You do not need an impressive comeback. You need an honest return.",
+          "variant": "paper"
+        },
+        {
+          "id": "C005-08",
+          "kind": "perspective",
+          "text": "The same mind that says “always” after one failure may say “never” before one attempt. Both are poor measurements.",
+          "variant": "paper"
+        },
+        {
+          "id": "C005-09",
+          "kind": "reflection",
+          "text": "The calendar knows whether you acted. It does not know what you are worth.",
+          "variant": "paper"
+        },
+        {
+          "id": "C005-10",
+          "kind": "closing",
+          "text": "TURN THE PAGE. KEEP THE LESSON.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-first-step",
+      "chapter_number": "006",
+      "title": "THE FIRST STEP",
+      "theme": "Fear of starting and waiting for certainty",
+      "panels": [
+        {
+          "id": "C006-01",
+          "kind": "impact",
+          "text": "THE BEGINNING IS ALLOWED TO BE UGLY.",
+          "variant": "paper"
+        },
+        {
+          "id": "C006-02",
+          "kind": "hard_truth",
+          "text": "You keep asking whether you can finish. You have not yet given yourself a beginning.",
+          "variant": "paper"
+        },
+        {
+          "id": "C006-03",
+          "kind": "philosophy",
+          "text": "A decision is not a promise that everything will work. It is permission to find out.",
+          "variant": "paper"
+        },
+        {
+          "id": "C006-04",
+          "kind": "biology",
+          "text": "Specific if-then plans can help bridge the gap between wanting to act and actually starting.",
+          "variant": "muted-sand",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.apa.org/pubs/highlights/spotlight/issue-101.aspx"
+          }
+        },
+        {
+          "id": "C006-05",
+          "kind": "anime",
+          "text": "In Hajime no Ippo, Ippo walks into a boxing gym before he knows whether he can become a boxer. Discovery begins before certainty.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://kmanga.kodansha.com/title/10071/episode/350437"
+          }
+        },
+        {
+          "id": "C006-06",
+          "kind": "perspective",
+          "text": "You can change direction after you learn something. Staying still teaches you very little.",
+          "variant": "paper"
+        },
+        {
+          "id": "C006-07",
+          "kind": "wisdom",
+          "text": "The first draft of a life change usually looks like a beginner doing beginner things.",
+          "variant": "paper"
+        },
+        {
+          "id": "C006-08",
+          "kind": "hard_truth",
+          "text": "Planning can become a beautifully organized way of not risking anything.",
+          "variant": "paper"
+        },
+        {
+          "id": "C006-09",
+          "kind": "motivation",
+          "text": "Make the first action small enough to survive a bad mood, and real enough to count.",
+          "variant": "paper"
+        },
+        {
+          "id": "C006-10",
+          "kind": "closing",
+          "text": "OPEN THE DOOR. LEARN WHAT IS THERE.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-quiet-hours",
+      "chapter_number": "007",
+      "title": "THE QUIET HOURS",
+      "theme": "Loneliness, unseen effort, and private growth",
+      "panels": [
+        {
+          "id": "C007-01",
+          "kind": "impact",
+          "text": "NOT EVERY IMPORTANT MOMENT HAS AN AUDIENCE.",
+          "variant": "paper"
+        },
+        {
+          "id": "C007-02",
+          "kind": "reflection",
+          "text": "A quiet room can make an unfinished life sound louder than it is.",
+          "variant": "paper"
+        },
+        {
+          "id": "C007-03",
+          "kind": "wisdom",
+          "text": "The absence of applause is not evidence that the work is pointless.",
+          "variant": "paper"
+        },
+        {
+          "id": "C007-04",
+          "kind": "biology",
+          "text": "Sleep can help stabilize and strengthen memories formed during learning. Some of the work of learning happens away from the task.",
+          "variant": "muted-blue",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK435759/"
+          }
+        },
+        {
+          "id": "C007-05",
+          "kind": "anime",
+          "text": "In Haikyu!!, Hinata’s ambition becomes more than a dream through teammates, training, and repeated attempts. The unseen hours belong to the story too.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://www.viz.com/haikyu"
+          }
+        },
+        {
+          "id": "C007-06",
+          "kind": "hard_truth",
+          "text": "If you need every effort witnessed, solitude will keep persuading you to quit.",
+          "variant": "paper"
+        },
+        {
+          "id": "C007-07",
+          "kind": "perspective",
+          "text": "You are allowed to seek company. You are also allowed to make progress when nobody is watching.",
+          "variant": "paper"
+        },
+        {
+          "id": "C007-08",
+          "kind": "philosophy",
+          "text": "A life is built in private long before its shape is obvious in public.",
+          "variant": "paper"
+        },
+        {
+          "id": "C007-09",
+          "kind": "motivation",
+          "text": "Do the work that will make tomorrow a little less difficult.",
+          "variant": "muted-sand"
+        },
+        {
+          "id": "C007-10",
+          "kind": "closing",
+          "text": "LET QUIET WORK BE REAL WORK.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-overthinking-loop",
+      "chapter_number": "008",
+      "title": "THE OVERTHINKING LOOP",
+      "theme": "Mental noise, analysis paralysis, and indecision",
+      "panels": [
+        {
+          "id": "C008-01",
+          "kind": "impact",
+          "text": "ANOTHER HOUR OF THINKING IS NOT ALWAYS ANOTHER HOUR OF PROGRESS.",
+          "variant": "paper"
+        },
+        {
+          "id": "C008-02",
+          "kind": "hard_truth",
+          "text": "Sometimes you are not looking for the best choice. You are looking for a choice that cannot hurt.",
+          "variant": "paper"
+        },
+        {
+          "id": "C008-03",
+          "kind": "reflection",
+          "text": "A mind that can imagine ten disasters can make a harmless first step feel like a cliff.",
+          "variant": "paper"
+        },
+        {
+          "id": "C008-04",
+          "kind": "biology",
+          "text": "Switching repeatedly between tasks has measurable costs in speed and accuracy. Your attention is not infinitely divisible.",
+          "variant": "muted-sand",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.apa.org/topics/research/multitasking"
+          }
+        },
+        {
+          "id": "C008-05",
+          "kind": "anime",
+          "text": "Senku in Dr. STONE rebuilds through questions, experiments, and corrections. A theory becomes useful when it meets reality.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://tmsanime.com/project/dr-stone"
+          }
+        },
+        {
+          "id": "C008-06",
+          "kind": "philosophy",
+          "text": "Uncertainty is not a flaw in a decision. It is part of deciding with incomplete information.",
+          "variant": "paper"
+        },
+        {
+          "id": "C008-07",
+          "kind": "wisdom",
+          "text": "Write down the smallest test that could teach you something. Then run it.",
+          "variant": "paper"
+        },
+        {
+          "id": "C008-08",
+          "kind": "hard_truth",
+          "text": "If you wait until no outcome can embarrass you, you may wait longer than the opportunity lasts.",
+          "variant": "paper"
+        },
+        {
+          "id": "C008-09",
+          "kind": "perspective",
+          "text": "A reversible mistake often costs less than a permanent habit of avoidance.",
+          "variant": "paper"
+        },
+        {
+          "id": "C008-10",
+          "kind": "closing",
+          "text": "REPLACE ONE GUESS WITH ONE TEST.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-fear-of-failure",
+      "chapter_number": "009",
+      "title": "THE FEAR OF FAILURE",
+      "theme": "Courage, embarrassment, risk, and learning",
+      "panels": [
+        {
+          "id": "C009-01",
+          "kind": "impact",
+          "text": "FAILURE IS A POSSIBLE OUTCOME. PARALYSIS IS A DECISION TOO.",
+          "variant": "paper"
+        },
+        {
+          "id": "C009-02",
+          "kind": "reflection",
+          "text": "The fear of looking foolish can make an untested ability feel safer than a tested one.",
+          "variant": "paper"
+        },
+        {
+          "id": "C009-03",
+          "kind": "wisdom",
+          "text": "You can care deeply about an outcome without making it your entire worth.",
+          "variant": "paper"
+        },
+        {
+          "id": "C009-04",
+          "kind": "biology",
+          "text": "The nervous system can change with practice and experience. Getting a skill wrong today does not freeze your future ability.",
+          "variant": "muted-sand",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK557811/"
+          }
+        },
+        {
+          "id": "C009-05",
+          "kind": "anime",
+          "text": "Kafka in Kaiju No. 8 confronts a dream he thought he had outgrown. His age and failed attempts are part of his story, not its final verdict.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://kj8-thegame.com/en/"
+          }
+        },
+        {
+          "id": "C009-06",
+          "kind": "hard_truth",
+          "text": "You cannot protect your ego from every defeat and still give your potential a fair trial.",
+          "variant": "paper"
+        },
+        {
+          "id": "C009-07",
+          "kind": "philosophy",
+          "text": "Courage is not evidence that success is likely. It is a choice about what matters despite uncertainty.",
+          "variant": "paper"
+        },
+        {
+          "id": "C009-08",
+          "kind": "perspective",
+          "text": "If an attempt fails, you have a result. If you never attempt it, you have only the prediction.",
+          "variant": "paper"
+        },
+        {
+          "id": "C009-09",
+          "kind": "motivation",
+          "text": "Let yourself be inexperienced in public. That is where many real skills begin.",
+          "variant": "paper"
+        },
+        {
+          "id": "C009-10",
+          "kind": "closing",
+          "text": "TAKE THE RISK YOU CAN LIVE WITH.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-weight-of-expectations",
+      "chapter_number": "010",
+      "title": "THE WEIGHT OF EXPECTATIONS",
+      "theme": "Pressure to impress and perform perfectly",
+      "panels": [
+        {
+          "id": "C010-01",
+          "kind": "impact",
+          "text": "YOU WERE NOT BORN TO BE A PERFORMANCE REVIEW.",
+          "variant": "paper"
+        },
+        {
+          "id": "C010-02",
+          "kind": "hard_truth",
+          "text": "Trying to be impressive at every moment can prevent you from becoming competent at anything difficult.",
+          "variant": "paper"
+        },
+        {
+          "id": "C010-03",
+          "kind": "reflection",
+          "text": "The fear of disappointing people often speaks in their voices even when they are not in the room.",
+          "variant": "paper"
+        },
+        {
+          "id": "C010-04",
+          "kind": "biology",
+          "text": "Insufficient sleep can affect attention and emotional regulation. Some days you need recovery, not a harsher verdict.",
+          "variant": "muted-blue",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects"
+          }
+        },
+        {
+          "id": "C010-05",
+          "kind": "anime",
+          "text": "Violet Evergarden learns to make sense of feelings and words beyond the role she was trained to perform. A person can grow beyond an old assignment.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://www.kyotoanimation.co.jp/en/works/violet/"
+          }
+        },
+        {
+          "id": "C010-06",
+          "kind": "philosophy",
+          "text": "Approval is a moving target. A principle is something you can carry while the crowd changes.",
+          "variant": "paper"
+        },
+        {
+          "id": "C010-07",
+          "kind": "wisdom",
+          "text": "Ask whose expectations you are obeying, and whether you would choose them freely.",
+          "variant": "paper"
+        },
+        {
+          "id": "C010-08",
+          "kind": "perspective",
+          "text": "You can respect the people who raised you without living only to satisfy their imagined checklist.",
+          "variant": "muted-sand"
+        },
+        {
+          "id": "C010-09",
+          "kind": "motivation",
+          "text": "Choose one standard you genuinely believe in. Practice meeting that one.",
+          "variant": "paper"
+        },
+        {
+          "id": "C010-10",
+          "kind": "closing",
+          "text": "MAKE A LIFE YOU CAN INHABIT.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-long-road",
+      "chapter_number": "011",
+      "title": "THE LONG ROAD",
+      "theme": "Patience, boredom, skill-building, and endurance",
+      "panels": [
+        {
+          "id": "C011-01",
+          "kind": "impact",
+          "text": "THE LONG WAY IS STILL A WAY.",
+          "variant": "paper"
+        },
+        {
+          "id": "C011-02",
+          "kind": "reflection",
+          "text": "You wanted the transformation. You did not picture how ordinary its Tuesdays would feel.",
+          "variant": "paper"
+        },
+        {
+          "id": "C011-03",
+          "kind": "hard_truth",
+          "text": "A process does not become broken merely because it has stopped entertaining you.",
+          "variant": "paper"
+        },
+        {
+          "id": "C011-04",
+          "kind": "biology",
+          "text": "Spreading practice across time generally supports longer-lasting learning better than cramming everything into one session.",
+          "variant": "muted-sand",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.cmu.edu/teaching/resources/instructionalstrategies/activelearningstrategies/spacedopractice/index.html"
+          }
+        },
+        {
+          "id": "C011-05",
+          "kind": "anime",
+          "text": "One Piece gives its crew a destination, but the journey demands skills, trust, losses, and choices along the way. A distant goal does not remove the next voyage.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://www.viz.com/one-piece"
+          }
+        },
+        {
+          "id": "C011-06",
+          "kind": "philosophy",
+          "text": "Patience is not pretending the wait is pleasant. It is refusing to waste the wait.",
+          "variant": "paper"
+        },
+        {
+          "id": "C011-07",
+          "kind": "wisdom",
+          "text": "A sustainable pace is not necessarily the fastest pace. It is one you can return to.",
+          "variant": "paper"
+        },
+        {
+          "id": "C011-08",
+          "kind": "perspective",
+          "text": "You do not need dramatic evidence every week. Look for a direction that holds over months.",
+          "variant": "paper"
+        },
+        {
+          "id": "C011-09",
+          "kind": "motivation",
+          "text": "Be willing to become familiar with the work before you become exceptional at it.",
+          "variant": "paper"
+        },
+        {
+          "id": "C011-10",
+          "kind": "closing",
+          "text": "STAY LONG ENOUGH TO LEARN.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-body-and-the-mind",
+      "chapter_number": "012",
+      "title": "THE BODY AND THE MIND",
+      "theme": "Physical energy, stress, and building a foundation",
+      "panels": [
+        {
+          "id": "C012-01",
+          "kind": "impact",
+          "text": "YOU CANNOT THINK YOUR WAY OUT OF EVERY PHYSICAL STATE.",
+          "variant": "paper"
+        },
+        {
+          "id": "C012-02",
+          "kind": "perspective",
+          "text": "A mind running on exhaustion can make yesterday’s problems look like permanent truths.",
+          "variant": "paper"
+        },
+        {
+          "id": "C012-03",
+          "kind": "wisdom",
+          "text": "Drink water. Eat something. Walk. Sleep. Then decide how hopeless the world looks.",
+          "variant": "paper"
+        },
+        {
+          "id": "C012-04",
+          "kind": "biology",
+          "text": "A single session of physical activity can reduce short-term feelings of anxiety for adults. Movement can change the conditions in which you think.",
+          "variant": "muted-blue",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.cdc.gov/physical-activity-basics/benefits/index.html"
+          }
+        },
+        {
+          "id": "C012-05",
+          "kind": "anime",
+          "text": "In Haikyu!!, Hinata cannot simply wish himself taller; he develops the abilities he can train. Limits can guide strategy without defining worth.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://www.viz.com/haikyu"
+          }
+        },
+        {
+          "id": "C012-06",
+          "kind": "hard_truth",
+          "text": "Neglecting recovery and calling it dedication is not always discipline. Sometimes it is poor planning.",
+          "variant": "paper"
+        },
+        {
+          "id": "C012-07",
+          "kind": "reflection",
+          "text": "Your energy is a resource, not an ethical test you fail when it runs low.",
+          "variant": "paper"
+        },
+        {
+          "id": "C012-08",
+          "kind": "philosophy",
+          "text": "The body is not a machine carrying your ambitions. It is part of the life those ambitions are meant to improve.",
+          "variant": "paper"
+        },
+        {
+          "id": "C012-09",
+          "kind": "motivation",
+          "text": "Treat basic care as preparation, not a prize for finishing.",
+          "variant": "muted-sand"
+        },
+        {
+          "id": "C012-10",
+          "kind": "closing",
+          "text": "BUILD THE PERSON WHO CAN KEEP GOING.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-price-of-attention",
+      "chapter_number": "013",
+      "title": "THE PRICE OF ATTENTION",
+      "theme": "Distraction, fractured focus, and priorities",
+      "panels": [
+        {
+          "id": "C013-01",
+          "kind": "impact",
+          "text": "WHAT HOLDS YOUR ATTENTION SHAPES YOUR DAYS.",
+          "variant": "paper"
+        },
+        {
+          "id": "C013-02",
+          "kind": "hard_truth",
+          "text": "You cannot spend your attention everywhere and expect your life to move deeply in one direction.",
+          "variant": "paper"
+        },
+        {
+          "id": "C013-03",
+          "kind": "reflection",
+          "text": "The next distraction often arrives dressed as a small, harmless exception.",
+          "variant": "paper"
+        },
+        {
+          "id": "C013-04",
+          "kind": "biology",
+          "text": "Research on task switching finds that changing tasks usually requires extra time and mental effort compared with continuing one task.",
+          "variant": "muted-sand",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.apa.org/topics/research/multitasking"
+          }
+        },
+        {
+          "id": "C013-05",
+          "kind": "anime",
+          "text": "Maomao in The Apothecary Diaries notices what others dismiss because she observes details closely. Attention can reveal what noise hides.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://www.crunchyroll.com/series/G3KHEVDJ7/the-apothecary-diaries"
+          }
+        },
+        {
+          "id": "C013-06",
+          "kind": "philosophy",
+          "text": "Attention is one way you vote for the life you are actually living.",
+          "variant": "paper"
+        },
+        {
+          "id": "C013-07",
+          "kind": "wisdom",
+          "text": "Choose the task before the screen chooses one for you.",
+          "variant": "paper"
+        },
+        {
+          "id": "C013-08",
+          "kind": "perspective",
+          "text": "A quiet hour may achieve less that can be shown and more that can be kept.",
+          "variant": "paper"
+        },
+        {
+          "id": "C013-09",
+          "kind": "motivation",
+          "text": "Give one meaningful thing your undivided presence, even briefly.",
+          "variant": "paper"
+        },
+        {
+          "id": "C013-10",
+          "kind": "closing",
+          "text": "BE WHERE YOUR WORK IS.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-unfinished-self",
+      "chapter_number": "014",
+      "title": "THE UNFINISHED SELF",
+      "theme": "Identity, self-concept, and becoming someone new",
+      "panels": [
+        {
+          "id": "C014-01",
+          "kind": "impact",
+          "text": "YOU ARE NOT REQUIRED TO STAY WHO YOU WERE.",
+          "variant": "paper"
+        },
+        {
+          "id": "C014-02",
+          "kind": "hard_truth",
+          "text": "Repeating your old description of yourself can become a convenient way to avoid writing a new one.",
+          "variant": "paper"
+        },
+        {
+          "id": "C014-03",
+          "kind": "reflection",
+          "text": "A label can describe yesterday accurately and still predict tomorrow badly.",
+          "variant": "paper"
+        },
+        {
+          "id": "C014-04",
+          "kind": "biology",
+          "text": "Learning can strengthen some connections between neurons and weaken others. Experience helps reshape the brain over time.",
+          "variant": "muted-sand",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK20367/?report=reader"
+          }
+        },
+        {
+          "id": "C014-05",
+          "kind": "anime",
+          "text": "Mob Psycho 100 asks who Mob can become beyond the power everyone notices. Being remarkable at one thing is not the same as knowing yourself.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://mobpsycho100.com/"
+          }
+        },
+        {
+          "id": "C014-06",
+          "kind": "philosophy",
+          "text": "Identity is partly a story, but it is also the pattern of choices you keep making.",
+          "variant": "paper"
+        },
+        {
+          "id": "C014-07",
+          "kind": "wisdom",
+          "text": "Do not wait for a new identity to begin an old-fashioned act of practice.",
+          "variant": "paper"
+        },
+        {
+          "id": "C014-08",
+          "kind": "perspective",
+          "text": "You can outgrow a belief without pretending you never believed it.",
+          "variant": "paper"
+        },
+        {
+          "id": "C014-09",
+          "kind": "motivation",
+          "text": "Collect small evidence of who you want to be. Make it difficult for the old story to remain the whole story.",
+          "variant": "paper"
+        },
+        {
+          "id": "C014-10",
+          "kind": "closing",
+          "text": "LET YOUR ACTIONS EDIT THE STORY.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "when-the-world-gets-loud",
+      "chapter_number": "015",
+      "title": "WHEN THE WORLD GETS LOUD",
+      "theme": "Noise, judgment, loneliness, and perspective",
+      "panels": [
+        {
+          "id": "C015-01",
+          "kind": "impact",
+          "text": "NOT EVERY VOICE DESERVES A ROOM IN YOUR HEAD.",
+          "variant": "paper"
+        },
+        {
+          "id": "C015-02",
+          "kind": "reflection",
+          "text": "A stranger can offer an opinion in seconds. You are the one asked to carry its weight.",
+          "variant": "paper"
+        },
+        {
+          "id": "C015-03",
+          "kind": "hard_truth",
+          "text": "If every criticism becomes an instruction, you will never have a direction of your own.",
+          "variant": "paper"
+        },
+        {
+          "id": "C015-04",
+          "kind": "biology",
+          "text": "Strong social connections support health and well-being; isolation and loneliness are linked with poorer mental and physical health.",
+          "variant": "muted-blue",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.who.int/news-room/questions-and-answers/item/social-connection"
+          }
+        },
+        {
+          "id": "C015-05",
+          "kind": "anime",
+          "text": "In Frieren, the meaning of time changes when she begins to understand what her companions meant to her. Connection can alter what we notice and value.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://madhouse.co.jp/english/works/tv_frieren-anime/"
+          }
+        },
+        {
+          "id": "C015-06",
+          "kind": "philosophy",
+          "text": "You cannot control how you are understood by everyone. You can work to be understood by people who matter.",
+          "variant": "paper"
+        },
+        {
+          "id": "C015-07",
+          "kind": "wisdom",
+          "text": "Seek honest feedback, not an endless referendum on your worth.",
+          "variant": "paper"
+        },
+        {
+          "id": "C015-08",
+          "kind": "perspective",
+          "text": "One trusted conversation may do more good than a hundred silent comparisons.",
+          "variant": "paper"
+        },
+        {
+          "id": "C015-09",
+          "kind": "motivation",
+          "text": "Make room for people who can tell you the truth without reducing you to your worst moment.",
+          "variant": "muted-sand"
+        },
+        {
+          "id": "C015-10",
+          "kind": "closing",
+          "text": "LOWER THE NOISE. KEEP THE SIGNAL.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-hard-conversation",
+      "chapter_number": "016",
+      "title": "THE HARD CONVERSATION",
+      "theme": "Avoidance, accountability, and honesty",
+      "panels": [
+        {
+          "id": "C016-01",
+          "kind": "impact",
+          "text": "WHAT YOU AVOID DOES NOT ALWAYS STAY SMALL.",
+          "variant": "paper"
+        },
+        {
+          "id": "C016-02",
+          "kind": "reflection",
+          "text": "The conversation you postpone can occupy more hours than the conversation itself.",
+          "variant": "paper"
+        },
+        {
+          "id": "C016-03",
+          "kind": "hard_truth",
+          "text": "An explanation can be true and still not replace an apology.",
+          "variant": "paper"
+        },
+        {
+          "id": "C016-04",
+          "kind": "biology",
+          "text": "Making an if-then plan for a difficult moment can improve the chances of following through on a chosen action.",
+          "variant": "muted-sand",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.apa.org/pubs/highlights/spotlight/issue-101.aspx"
+          }
+        },
+        {
+          "id": "C016-05",
+          "kind": "anime",
+          "text": "A Silent Voice follows Shoya as he faces the harm he caused. His past cannot be edited out, but accountability can change what he does next.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://gkids.com/films/a-silent-voice/"
+          }
+        },
+        {
+          "id": "C016-06",
+          "kind": "philosophy",
+          "text": "Responsibility is not the belief that everything is your fault. It is the willingness to own the part that is yours.",
+          "variant": "paper"
+        },
+        {
+          "id": "C016-07",
+          "kind": "wisdom",
+          "text": "Say what happened, what you regret, and what you will do differently. Leave space for the other person.",
+          "variant": "paper"
+        },
+        {
+          "id": "C016-08",
+          "kind": "perspective",
+          "text": "You can be honest without being cruel, and kind without pretending everything is fine.",
+          "variant": "paper"
+        },
+        {
+          "id": "C016-09",
+          "kind": "motivation",
+          "text": "A difficult sentence, spoken clearly, can open a door that rumination never will.",
+          "variant": "paper"
+        },
+        {
+          "id": "C016-10",
+          "kind": "closing",
+          "text": "SAY THE TRUE THING.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-recovery-day",
+      "chapter_number": "017",
+      "title": "THE RECOVERY DAY",
+      "theme": "Burnout, rest, and sustainable discipline",
+      "panels": [
+        {
+          "id": "C017-01",
+          "kind": "impact",
+          "text": "REST DOES NOT ERASE THE ROAD YOU WALKED.",
+          "variant": "paper"
+        },
+        {
+          "id": "C017-02",
+          "kind": "hard_truth",
+          "text": "If your system only works when you feel invincible, it is not a reliable system.",
+          "variant": "paper"
+        },
+        {
+          "id": "C017-03",
+          "kind": "reflection",
+          "text": "Sometimes the most disciplined choice is to stop turning exhaustion into a contest.",
+          "variant": "paper"
+        },
+        {
+          "id": "C017-04",
+          "kind": "biology",
+          "text": "NIH-supported studies suggest short breaks during practice can help the brain consolidate a newly learned skill.",
+          "variant": "muted-blue",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.nih.gov/news-events/nih-research-matters/how-short-breaks-help-brain-learn-new-skills"
+          }
+        },
+        {
+          "id": "C017-05",
+          "kind": "anime",
+          "text": "Run with the Wind follows runners whose different abilities and burdens must become a team. Endurance is more than forcing everyone to run at the same pace.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://www.crunchyroll.com/news/latest/2018/12/30/athletes-gain-on-their-goals-in-run-with-the-wind-tv-anime-trailer"
+          }
+        },
+        {
+          "id": "C017-06",
+          "kind": "philosophy",
+          "text": "Consistency is not the absence of pauses. It is the ability to return after them.",
+          "variant": "paper"
+        },
+        {
+          "id": "C017-07",
+          "kind": "wisdom",
+          "text": "Make a smaller plan for hard days. Do not punish yourself for needing one.",
+          "variant": "paper"
+        },
+        {
+          "id": "C017-08",
+          "kind": "perspective",
+          "text": "Recovery protects tomorrow’s capacity. That makes it part of your responsibility to tomorrow.",
+          "variant": "paper"
+        },
+        {
+          "id": "C017-09",
+          "kind": "motivation",
+          "text": "Choose an amount of effort that your actual life can sustain.",
+          "variant": "muted-sand"
+        },
+        {
+          "id": "C017-10",
+          "kind": "closing",
+          "text": "REST. THEN RETURN WITH INTENTION.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-unfair-start",
+      "chapter_number": "018",
+      "title": "THE UNFAIR START",
+      "theme": "Different advantages, limitations, and agency",
+      "panels": [
+        {
+          "id": "C018-01",
+          "kind": "impact",
+          "text": "FAIRNESS WAS NEVER THE ENTRY REQUIREMENT.",
+          "variant": "paper"
+        },
+        {
+          "id": "C018-02",
+          "kind": "reflection",
+          "text": "Some people receive a head start. Pretending otherwise does not make the race more honest.",
+          "variant": "paper"
+        },
+        {
+          "id": "C018-03",
+          "kind": "hard_truth",
+          "text": "Resenting an unfair advantage can explain your anger without becoming a plan.",
+          "variant": "paper"
+        },
+        {
+          "id": "C018-04",
+          "kind": "biology",
+          "text": "Adults gain health benefits from physical activity even when starting with small amounts. You do not need elite fitness to begin benefiting.",
+          "variant": "muted-sand",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.cdc.gov/physical-activity-basics/benefits/index.html"
+          }
+        },
+        {
+          "id": "C018-05",
+          "kind": "anime",
+          "text": "Bojji in Ranking of Kings is underestimated because of his limitations. His story asks us to look beyond the abilities others expect a king to have.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://www.fujitv.com/animation/ranking_of_kings/"
+          }
+        },
+        {
+          "id": "C018-06",
+          "kind": "philosophy",
+          "text": "The fact that circumstances shape your choices does not mean your choices are meaningless.",
+          "variant": "paper"
+        },
+        {
+          "id": "C018-07",
+          "kind": "wisdom",
+          "text": "Name the obstacle accurately. Then search for the part you can influence.",
+          "variant": "paper"
+        },
+        {
+          "id": "C018-08",
+          "kind": "perspective",
+          "text": "Someone else having it easier is not evidence that your effort is foolish.",
+          "variant": "paper"
+        },
+        {
+          "id": "C018-09",
+          "kind": "motivation",
+          "text": "Work from the ground beneath your feet, not the ground you wish you had been given.",
+          "variant": "paper"
+        },
+        {
+          "id": "C018-10",
+          "kind": "closing",
+          "text": "START FROM HERE. NOT FROM FAIR.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-ordinary-hero",
+      "chapter_number": "019",
+      "title": "THE ORDINARY HERO",
+      "theme": "Mundane effort and redefining heroism",
+      "panels": [
+        {
+          "id": "C019-01",
+          "kind": "impact",
+          "text": "THE TURNING POINT MAY LOOK LIKE A NORMAL TUESDAY.",
+          "variant": "paper"
+        },
+        {
+          "id": "C019-02",
+          "kind": "reflection",
+          "text": "Stories compress the training arc. Real life makes you live every repetition.",
+          "variant": "paper"
+        },
+        {
+          "id": "C019-03",
+          "kind": "hard_truth",
+          "text": "A dramatic promise is easier to make than a quiet commitment is to keep.",
+          "variant": "paper"
+        },
+        {
+          "id": "C019-04",
+          "kind": "biology",
+          "text": "Repeating a behaviour in a consistent setting can make it more automatic over time, though the pace differs by person and habit.",
+          "variant": "muted-sand",
+          "reference": {
+            "kind": "science",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505409/"
+          }
+        },
+        {
+          "id": "C019-05",
+          "kind": "anime",
+          "text": "In Haikyu!!, Yamaguchi’s serving skill is built through practice before it becomes useful under pressure. Ordinary preparation makes extraordinary moments possible.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://www.viz.com/haikyu"
+          }
+        },
+        {
+          "id": "C019-06",
+          "kind": "philosophy",
+          "text": "Character is tested less by what you announce than by what you repeat when nothing is happening.",
+          "variant": "paper"
+        },
+        {
+          "id": "C019-07",
+          "kind": "wisdom",
+          "text": "Keep your promises to yourself small enough to keep and important enough to matter.",
+          "variant": "paper"
+        },
+        {
+          "id": "C019-08",
+          "kind": "perspective",
+          "text": "You may never remember the exact day that your direction changed. Live it anyway.",
+          "variant": "paper"
+        },
+        {
+          "id": "C019-09",
+          "kind": "motivation",
+          "text": "Do not wait for the soundtrack. The work counts in silence.",
+          "variant": "muted-blue"
+        },
+        {
+          "id": "C019-10",
+          "kind": "closing",
+          "text": "MAKE THE ORDINARY COUNT.",
+          "variant": "ink-dark"
+        }
+      ]
+    },
+    {
+      "id": "the-next-season",
+      "chapter_number": "020",
+      "title": "THE NEXT SEASON",
+      "theme": "Mortality, meaning, unfinished possibilities, and choosing a direction",
+      "panels": [
+        {
+          "id": "C020-01",
+          "kind": "impact",
+          "text": "YOU WILL NOT GET EVERY YEAR BACK. YOU STILL HAVE THIS ONE.",
+          "variant": "paper"
+        },
+        {
+          "id": "C020-02",
+          "kind": "reflection",
+          "text": "A finite life is not a reason to panic through it. It is a reason to notice what you are spending it on.",
+          "variant": "paper"
+        },
+        {
+          "id": "C020-03",
+          "kind": "hard_truth",
+          "text": "The future will arrive whether you have made a plan or merely rehearsed regret.",
+          "variant": "paper"
+        },
+        {
+          "id": "C020-04",
+          "kind": "biology",
+          "text": "Humans have internal circadian rhythms that help coordinate sleep and alertness across roughly 24 hours. Your body is built around cycles, not endless output.",
+          "variant": "muted-blue",
+          "reference": {
+            "kind": "science",
+            "url": "https://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms.aspx"
+          }
+        },
+        {
+          "id": "C020-05",
+          "kind": "anime",
+          "text": "Frieren learns that even a long life can overlook brief moments that later matter immensely. Pay attention while the people and hours are still here.",
+          "variant": "paper",
+          "reference": {
+            "kind": "anime",
+            "url": "https://madhouse.co.jp/english/works/tv_frieren-anime/"
+          }
+        },
+        {
+          "id": "C020-06",
+          "kind": "philosophy",
+          "text": "You cannot live every possible life. You can choose what deserves more of this one.",
+          "variant": "paper"
+        },
+        {
+          "id": "C020-07",
+          "kind": "wisdom",
+          "text": "A meaningful direction is not always a grand mission. Sometimes it is a person, a craft, or a promise.",
+          "variant": "paper"
+        },
+        {
+          "id": "C020-08",
+          "kind": "perspective",
+          "text": "Your next chapter does not need to redeem every previous chapter to be worthwhile.",
+          "variant": "paper"
+        },
+        {
+          "id": "C020-09",
+          "kind": "motivation",
+          "text": "Let the fact that time passes make you attentive, not frantic.",
+          "variant": "paper"
+        },
+        {
+          "id": "C020-10",
+          "kind": "closing",
+          "text": "THERE IS STILL A PAGE TO WRITE.",
+          "variant": "ink-dark"
+        }
+      ]
+    }
+  ]
+}

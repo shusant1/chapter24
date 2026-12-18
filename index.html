@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b8c7c2">
+  <meta name="description" content="Project 30 — a personal progress calendar.">
+  <title>Calendar · Project 30</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="titanium-dune.css">
+  <link rel="stylesheet" href="calendar-kinetic.css">
+  <script src="theme-variants.js" defer></script>
+  <script src="shared.js" defer></script>
+  <script src="calendar-kinetic.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="page-calendar calendar-living calendar-kinetic">
+  <div class="mineral-environment" aria-hidden="true">
+    <div class="mineral-layer mineral-layer-stone" data-depth=".30"><span></span></div>
+    <div class="mineral-layer mineral-layer-blue" data-depth=".80"><span></span></div>
+    <div class="mineral-layer mineral-layer-teal" data-depth="-.65"><span></span></div>
+    <div class="mineral-layer mineral-layer-amber" data-depth=".48"><span></span></div>
+    <div class="mineral-layer mineral-layer-sage" data-depth="-.35"><span></span></div>
+    <div class="mineral-ribbon"></div>
+    <div class="mineral-light"></div>
+    <div class="mineral-grain"></div>
+    <div class="mineral-vignette"></div>
+  </div>
+  <div class="arrival-screen" aria-hidden="true"></div>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" data-nav-page="index.html" href="index.html"><img src="logo.svg" alt="" class="brand-emblem"><span class="brand-type"><span class="brand-name">PROJECT <strong>30</strong></span></span></a>
+      <nav class="page-nav" aria-label="Main navigation">
+        <a data-nav-page="index.html" class="nav-link active" aria-current="page" href="index.html">Calendar</a>
+        <a data-nav-page="analytics.html" class="nav-link" href="analytics.html">Analytics <span aria-hidden="true">↗</span></a>
+        <a data-nav-page="chapter.html" class="nav-link" href="chapter.html">Chapter <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="main-content calendar-content">
+      <div class="top-widgets">
+
+        <div class="reaction-heading">
+          <h1>Learned Reaction</h1>
+        </div>
+        <section class="widget-card today-widget tactile-card" aria-labelledby="today-title">
+          <div class="card-sheen" aria-hidden="true"></div>
+          <div class="widget-title" id="today-title"><span class="title-marker"></span>Today</div>
+          <div id="today-text" class="widget-big">—</div>
+          <div class="widget-rule"></div>
+          <div class="widget-title">Month elapsed</div>
+          <div id="month-progress-percent" class="widget-percent">—</div>
+          <div id="month-progress-sub" class="widget-sub">—</div>
+          <div class="progressbar"><div id="month-progress-bar" class="progressbar-fill"></div></div>
+          <div class="micro-stats" aria-label="Current month summary">
+            <div class="micro-stat"><span class="micro-label">Good</span><strong id="mini-good">0</strong></div>
+            <div class="micro-stat"><span class="micro-label">Missed</span><strong id="mini-bad">0</strong></div>
+            <div class="micro-stat"><span class="micro-label">Rate</span><strong id="mini-consistency">—</strong></div>
+          </div>
+        </section>
+        <section class="widget-card calendar-card tactile-card" aria-label="Interactive monthly calendar">
+          <div class="card-sheen" aria-hidden="true"></div>
+          <div class="calendar-heading">
+            <div class="widget-title"><span class="title-marker"></span>Calendar</div>
+            <div class="month-navigation" aria-label="Choose calendar month">
+              <button id="previous-month" class="icon-button" type="button" aria-label="Previous month">‹</button>
+              <span id="month-label" class="cal-month" aria-live="polite">—</span>
+              <button id="next-month" class="icon-button" type="button" aria-label="Next month">›</button>
+            </div>
+            <button id="reset-month" class="text-button" type="button">This month</button>
+          </div>
+          <div id="calendar" class="calendar-grid" aria-label="Calendar"></div>
+          <div class="calendar-footer">
+            <div class="legend" aria-label="Calendar status legend">
+              <span><i class="legend-dot good-dot"></i>Good</span>
+              <span><i class="legend-dot bad-dot"></i>Missed</span>
+              <span><i class="legend-dot blank-dot"></i>Unmarked</span>
+            </div>
+            <span id="calendar-message" class="sr-only" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

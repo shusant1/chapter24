@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="atmosphere" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9e5d9"/><stop offset=".28" stop-color="#c7c6be"/>
+      <stop offset=".52" stop-color="#a8b0ae"/><stop offset=".77" stop-color="#89959c"/>
+      <stop offset="1" stop-color="#525e64"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx=".18" cy=".13" r=".74">
+      <stop offset="0" stop-color="#f6e7c4" stop-opacity=".95"/>
+      <stop offset=".34" stop-color="#efdabc" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#e3d5bf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blueGlow" cx=".86" cy=".24" r=".7">
+      <stop offset="0" stop-color="#8ea9bb" stop-opacity=".72"/>
+      <stop offset=".48" stop-color="#7b939f" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#577081" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="farSand" x1=".22" y1=".03" x2=".77" y2="1">
+      <stop offset="0" stop-color="#f6ecd8"/><stop offset=".25" stop-color="#e4d5b9"/>
+      <stop offset=".58" stop-color="#acada9"/><stop offset="1" stop-color="#586971"/>
+    </linearGradient>
+    <linearGradient id="farUnderside" x1="0" y1="0" x2=".18" y2="1">
+      <stop offset="0" stop-color="#d3c4a9"/><stop offset=".46" stop-color="#8d9393"/><stop offset="1" stop-color="#4b565c"/>
+    </linearGradient>
+    <linearGradient id="midSand" x1="0" y1="0" x2=".88" y2="1">
+      <stop offset="0" stop-color="#f7ead0"/><stop offset=".24" stop-color="#c5b598"/>
+      <stop offset=".47" stop-color="#9c9183"/><stop offset=".72" stop-color="#69757a"/><stop offset="1" stop-color="#354148"/>
+    </linearGradient>
+    <linearGradient id="midHighlight" x1="0" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#fff4d8" stop-opacity=".7"/>
+      <stop offset=".31" stop-color="#e2c89d" stop-opacity=".42"/>
+      <stop offset=".65" stop-color="#c0b9aa" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#9ba8af" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="frontSand" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#e9d5b0"/><stop offset=".23" stop-color="#c4af8d"/>
+      <stop offset=".47" stop-color="#858a87"/><stop offset=".72" stop-color="#59676c"/>
+      <stop offset="1" stop-color="#28343a"/>
+    </linearGradient>
+    <linearGradient id="titaniumFold" x1="0" y1="0" x2="1" y2=".66">
+      <stop offset="0" stop-color="#404f56"/><stop offset=".32" stop-color="#798b92"/>
+      <stop offset=".52" stop-color="#c8d1cd"/>
+      <stop offset=".65" stop-color="#9a9e93"/>
+      <stop offset=".83" stop-color="#596a70"/><stop offset="1" stop-color="#26323b"/>
+    </linearGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff7df" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#fff4d7" stop-opacity=".68"/>
+      <stop offset=".52" stop-color="#fff8e9" stop-opacity=".94"/>
+      <stop offset=".77" stop-color="#c8d1d0" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#131d25" stop-opacity="0"/>
+      <stop offset="1" stop-color="#172025" stop-opacity=".39"/>
+    </linearGradient>
+    <filter id="blur40"><feGaussianBlur stdDeviation="42"/></filter>
+    <filter id="blur12"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#atmosphere)"/>
+  <rect width="1600" height="1000" fill="url(#warmGlow)"/>
+  <rect width="1600" height="1000" fill="url(#blueGlow)"/>
+  <ellipse cx="325" cy="100" rx="420" ry="190" fill="#fff3d9" opacity=".4" filter="url(#blur40)"/>
+  <ellipse cx="1410" cy="390" rx="340" ry="280" fill="#637d91" opacity=".36" filter="url(#blur40)"/>
+
+  <!-- Distant wind-shaped ridge, warm highlights over cool metallic undertones. -->
+  <g class="dune-layer dune-far" data-dune-depth="0.28">
+    <path d="M-150 584 C75 345 249 408 467 395 C673 384 780 263 1013 274 C1200 279 1369 403 1750 332 L1750 1120 L-150 1120 Z" fill="url(#farSand)"/>
+    <path d="M-150 594 C75 359 249 422 470 407 C680 393 778 275 1016 288 C1220 299 1395 415 1750 344 L1750 1120 L-150 1120Z" fill="url(#farUnderside)" opacity=".47"/>
+    <path d="M-155 581 C75 345 249 408 467 395 C673 384 780 263 1013 274 C1200 279 1369 403 1750 332" fill="none" stroke="#fff7de" stroke-width="11" opacity=".27" filter="url(#blur12)"/>
+    <path d="M-155 581 C75 345 249 408 467 395 C673 384 780 263 1013 274 C1200 279 1369 403 1750 332" fill="none" stroke="url(#glint)" stroke-width="2.5" opacity=".62"/>
+  </g>
+
+  <!-- The main dune: a soft continuous crest with shallow metallic sculptural folds. -->
+  <g class="dune-layer dune-middle" data-dune-depth="0.55">
+    <path d="M-180 825 C35 608 186 470 402 486 C617 501 701 597 879 537 C1082 468 1219 337 1466 409 C1655 463 1711 590 1780 631 L1780 1130 L-180 1130Z" fill="url(#midSand)"/>
+    <path d="M-180 825 C35 608 186 470 402 486 C617 501 701 597 879 537 C1082 468 1219 337 1466 409 C1655 463 1711 590 1780 631
+         C1615 625 1490 594 1378 540 C1254 482 1137 495 1013 583 C862 691 676 667 499 568 C320 470 138 637 -180 943 Z" fill="url(#midHighlight)" opacity=".55"/>
+    <path d="M-180 827 C35 608 186 470 402 486 C617 501 701 597 879 537 C1082 468 1219 337 1466 409 C1655 463 1711 590 1780 631" fill="none" stroke="#fff1cf" stroke-width="18" opacity=".22" filter="url(#blur12)"/>
+    <path d="M-180 826 C35 608 186 470 402 486 C617 501 701 597 879 537 C1082 468 1219 337 1466 409 C1655 463 1711 590 1780 631" fill="none" stroke="url(#glint)" stroke-width="3.5" opacity=".72"/>
+    <path d="M-180 933 C124 658 250 558 466 607 C691 659 783 788 1003 671 C1210 561 1420 519 1780 771" stroke="#525f62" fill="none" stroke-width="30" opacity=".2" filter="url(#blur12)"/>
+  </g>
+
+  <!-- Titanium-silver fold wraps the right edge. -->
+  <g class="dune-layer dune-metal" data-dune-depth="0.7">
+    <path d="M1055 1075 C1152 886 1128 719 1329 635 C1504 559 1613 698 1790 526 L1790 1095Z" fill="url(#titaniumFold)" opacity=".87"/>
+    <path d="M1055 1075 C1152 886 1128 719 1329 635 C1504 559 1613 698 1790 526" fill="none" stroke="#e1dfce" stroke-width="8" opacity=".35" filter="url(#blur3)"/>
+    <path d="M1155 1043 C1256 876 1240 738 1389 684 C1541 629 1635 728 1790 612" fill="none" stroke="#d6dcd2" stroke-width="4" opacity=".2"/>
+  </g>
+
+  <!-- Large foreground dune with an illuminated rim. -->
+  <g class="dune-layer dune-near" data-dune-depth="1">
+    <path d="M-200 1120 L-200 958 C91 703 232 706 425 751 C627 798 781 881 954 837 C1166 781 1382 773 1770 853 L1770 1120Z" fill="url(#frontSand)"/>
+    <path d="M-200 958 C91 703 232 706 425 751 C627 798 781 881 954 837 C1166 781 1382 773 1770 853" fill="none" stroke="#f8e7c1" stroke-width="26" opacity=".16" filter="url(#blur12)"/>
+    <path d="M-200 958 C91 703 232 706 425 751 C627 798 781 881 954 837 C1166 781 1382 773 1770 853" fill="none" stroke="url(#glint)" stroke-width="3.5" opacity=".75"/>
+    <path d="M-200 1094 C103 808 299 851 502 894 C725 940 849 992 1077 913 C1345 819 1548 901 1770 1006" stroke="#202b31" stroke-width="36" fill="none" opacity=".2" filter="url(#blur12)"/>
+  </g>
+  <rect x="0" y="470" width="1600" height="530" fill="url(#shade)" opacity=".43"/>
+</svg>

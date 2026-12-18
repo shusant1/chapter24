@@ -1,0 +1,291 @@
+/* Project 30 — Mineral Kinetic Blur | calendar-only visual layer.
+   A responsive, ambient colour field built from layered gradients, not a still image. */
+html { background:#b8c7c2; }
+body.calendar-kinetic {
+  background:#b8c7c2;
+  color:#f7f5ec;
+  overflow-x:clip;
+  position:relative;
+  isolation:isolate;
+}
+body.calendar-kinetic .page {min-height:100vh;position:relative;z-index:2;}
+body.calendar-kinetic .site-header,body.calendar-kinetic .main-content {max-width:1208px;}
+body.calendar-kinetic .calendar-content {padding-top:clamp(82px,15vh,168px);}
+body.calendar-kinetic .top-widgets {animation:reveal-panels .82s .09s cubic-bezier(.2,.75,.2,1) both;}
+body.calendar-kinetic .brand {color:#273b3d;text-shadow:none;}
+body.calendar-kinetic .brand-emblem {filter:grayscale(1) brightness(.60) sepia(.10);}
+body.calendar-kinetic .page-nav {
+  background:rgba(230,231,214,.55);
+  border:1px solid rgba(255,250,226,.47);
+  box-shadow:0 12px 32px rgba(29,55,60,.11),inset 0 1px 0 rgba(255,252,235,.48);
+}
+body.calendar-kinetic .nav-link {color:#465a5f;}
+body.calendar-kinetic .nav-link.active {background:rgba(43,61,67,.87);color:#f7f3e9;box-shadow:0 4px 14px rgba(30,54,60,.18);}
+body.calendar-kinetic .nav-link:hover:not(.active) {background:rgba(240,242,231,.55);color:#243e43;}
+body.calendar-kinetic .widget-card {
+  background:linear-gradient(150deg,rgba(37,55,61,.95),rgba(25,42,48,.94));
+  border:1px solid rgba(222,241,232,.25);
+  box-shadow:0 24px 66px rgba(27,56,63,.25),inset 0 1px 0 rgba(245,251,246,.11),0 7px 32px rgba(45,82,90,.06);
+}
+body.calendar-kinetic .widget-card:hover {
+  border-color:rgba(201,227,218,.53);
+  box-shadow:0 28px 75px rgba(27,52,61,.28),inset 0 1px 0 rgba(249,255,250,.15),0 0 25px rgba(169,211,195,.11);
+}
+body.calendar-kinetic .card-sheen {
+  background:radial-gradient(330px circle at var(--shine-x,50%) var(--shine-y,0%),rgba(183,220,210,.16),transparent 75%);
+}
+body.calendar-kinetic .title-marker {background:#b7cfc4;}
+body.calendar-kinetic .widget-title {color:#c6d7d2;}
+body.calendar-kinetic .widget-big,body.calendar-kinetic .widget-percent,body.calendar-kinetic .cal-month {color:#f9f7f0;}
+body.calendar-kinetic .widget-sub,body.calendar-kinetic .micro-label,body.calendar-kinetic .legend span {color:#c5d5d0;}
+body.calendar-kinetic .progressbar-fill {
+  background:linear-gradient(90deg,#76b4b0,#c8caa4);
+  box-shadow:0 0 16px rgba(144,191,174,.20);
+}
+body.calendar-kinetic button.cal-cell:hover {background:rgba(146,196,189,.20);border-color:rgba(166,217,202,.53);}
+body.calendar-kinetic .cal-cell.today {outline-color:rgba(178,214,202,.9);}
+body.calendar-kinetic button.cal-cell.good,body.calendar-kinetic button.cal-cell.good:hover {background:linear-gradient(140deg,rgba(83,153,119,.51),rgba(58,122,109,.35));border-color:rgba(131,211,169,.76);}
+body.calendar-kinetic button.cal-cell.bad,body.calendar-kinetic button.cal-cell.bad:hover {background:linear-gradient(140deg,rgba(180,115,74,.46),rgba(141,85,62,.34));border-color:rgba(221,158,107,.69);}
+body.calendar-kinetic .icon-button:hover {background:rgba(140,187,178,.20);border-color:rgba(186,227,210,.52);}
+body.calendar-kinetic .arrival-screen {background:#bfcbc4;}
+body.calendar-kinetic.leaving-origin .arrival-screen {background:#c4d0c5;}
+.sr-only {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}
+
+/* Full-viewport composition: no seams or fixed-size bitmap edges. */
+.mineral-environment {
+  position:absolute;inset:0;min-height:100vh;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(ellipse 78% 78% at 18% 2%,#e1dfc9 0%,transparent 72%),
+    linear-gradient(126deg,#b8c6b9 0%,#a4b9af 31%,#9bada9 56%,#829ead 100%);
+}
+.mineral-layer {position:absolute;inset:-18%;will-change:transform;transform:translate3d(var(--dx,0px),var(--dy,0px),0);}
+.mineral-layer span {position:absolute;display:block;filter:blur(68px);will-change:transform;transform:translate3d(0,0,0);opacity:.96;}
+.mineral-layer-stone span {
+  width:70%;height:85%;left:-13%;top:-33%;border-radius:43% 57% 69% 31% / 55% 32% 68% 45%;
+  background:radial-gradient(ellipse at 40% 42%,rgba(232,224,195,.90),rgba(208,208,188,.64) 52%,transparent 77%);
+  animation:mineral-drift-one 29s ease-in-out infinite alternate;
+}
+.mineral-layer-blue span {
+  width:72%;height:90%;left:-20%;bottom:-52%;border-radius:64% 36% 36% 64% / 48% 56% 44% 52%;
+  background:radial-gradient(ellipse at 56% 44%,rgba(89,132,159,.80),rgba(107,152,170,.54) 58%,transparent 80%);
+  animation:mineral-drift-two 37s ease-in-out infinite alternate;
+}
+.mineral-layer-teal span {
+  width:75%;height:98%;right:-32%;top:-36%;border-radius:44% 56% 61% 39% / 47% 34% 66% 53%;
+  background:radial-gradient(ellipse at 49% 48%,rgba(72,135,131,.79),rgba(110,154,143,.55) 57%,transparent 82%);
+  animation:mineral-drift-three 31s ease-in-out infinite alternate;
+}
+.mineral-layer-amber span {
+  width:53%;height:66%;left:37%;top:17%;border-radius:52% 48% 54% 46%;
+  background:radial-gradient(ellipse at 35% 45%,rgba(197,172,122,.49),rgba(195,185,150,.18) 57%,transparent 79%);
+  animation:mineral-drift-four 35s ease-in-out infinite alternate;
+}
+.mineral-layer-sage span {
+  width:67%;height:80%;right:-15%;bottom:-34%;border-radius:43% 57% 44% 56%;
+  background:radial-gradient(ellipse at 45% 48%,rgba(135,164,147,.61),rgba(163,181,152,.30) 55%,transparent 78%);
+  animation:mineral-drift-five 43s ease-in-out infinite alternate;
+}
+.mineral-ribbon {
+  position:absolute;inset:-12%;
+  background:conic-gradient(from 115deg at 53% 49%,transparent 0deg,rgba(236,222,188,.14) 46deg,transparent 108deg,rgba(98,136,161,.12) 186deg,transparent 252deg,rgba(223,220,194,.18) 322deg,transparent 360deg);
+  filter:blur(85px);opacity:.7;
+  transform:translate3d(var(--silk-x,0px),var(--silk-y,0px),0) scale(1.09);
+  animation:mineral-ribbon-breathe 27s ease-in-out infinite alternate;
+}
+.mineral-light {
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 32% 38% at var(--light-x,51%) var(--light-y,45%),rgba(246,246,212,.30),transparent 90%);
+  opacity:.75;transition:opacity .3s;
+}
+.mineral-grain {
+  position:absolute;inset:0;opacity:.15;
+  background:url('blur-grain.png') 0 0 / 320px 320px repeat;
+  mix-blend-mode:soft-light;
+}
+.mineral-vignette {
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 100% 105% at 50% 42%,transparent 46%,rgba(34,56,60,.13) 100%);
+}
+.mineral-click {
+  position:absolute;width:40px;height:40px;left:0;top:0;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(243,244,225,.6);background:radial-gradient(circle,rgba(232,238,219,.26),transparent 70%);
+  animation:mineral-click-out .75s ease-out both;
+}
+@keyframes mineral-click-out {from{opacity:.5;transform:translate(-50%,-50%) scale(.4)}to{opacity:0;transform:translate(-50%,-50%) scale(5.6)}}
+@keyframes mineral-drift-one {to{transform:translate3d(4%,3%,0) rotate(5deg) scale(1.08)}}
+@keyframes mineral-drift-two {to{transform:translate3d(6%,-3%,0) rotate(-4deg) scale(1.11)}}
+@keyframes mineral-drift-three {to{transform:translate3d(-5%,4%,0) rotate(3deg) scale(1.10)}}
+@keyframes mineral-drift-four {to{transform:translate3d(-4%,-5%,0) rotate(-6deg) scale(1.13)}}
+@keyframes mineral-drift-five {to{transform:translate3d(3%,2%,0) rotate(4deg) scale(1.09)}}
+@keyframes mineral-ribbon-breathe {to{opacity:.88;filter:blur(92px)}}
+@media(max-width:1040px) {
+  body.calendar-kinetic .calendar-content {padding-top:clamp(45px,7vh,88px);}
+}
+@media(max-width:600px) {
+  body.calendar-kinetic .calendar-content {padding-top:47px;}
+  body.calendar-kinetic .site-header {gap:8px;}
+  body.calendar-kinetic .brand {gap:6px;}
+  body.calendar-kinetic .page-nav {padding:4px;}
+  body.calendar-kinetic .brand-type {font-size:10px;}
+  .mineral-layer span {filter:blur(54px);opacity:.8;}
+  .mineral-grain {opacity:.10;}
+}
+@media(hover:none),(pointer:coarse) {
+  .mineral-light {opacity:.18;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .mineral-layer span,.mineral-ribbon,.mineral-click {animation:none!important;}
+  .mineral-layer,.mineral-ribbon {transform:none!important;}
+  .mineral-light {opacity:.24;}
+}
+
+
+/* Dynamic palette + slightly larger calendar composition */
+body.calendar-kinetic {
+  background: var(--cal-page-bg, #b8c7c2);
+  color: var(--cal-text, #f7f5ec);
+}
+body.calendar-kinetic .site-header,
+body.calendar-kinetic .main-content { max-width: 1380px; }
+body.calendar-kinetic .calendar-content { padding-top: clamp(88px, 15vh, 160px); }
+body.calendar-kinetic .top-widgets {
+  grid-template-columns: minmax(350px, 1.1fr) minmax(0, 3fr);
+  gap: 24px;
+}
+body.calendar-kinetic .widget-card { padding: 24px; }
+body.calendar-kinetic .today-widget,
+body.calendar-kinetic .calendar-card { min-height: 508px; }
+body.calendar-kinetic .calendar-heading { margin-bottom: 28px; }
+body.calendar-kinetic .calendar-grid { gap: 10px; }
+body.calendar-kinetic .cal-cell { min-height: 56px; font-size: 14px; border-radius: 14px; }
+body.calendar-kinetic .micro-stats { gap: 12px; }
+body.calendar-kinetic .brand { color: var(--cal-text, #273b3d); }
+body.calendar-kinetic .brand-emblem { filter: grayscale(1) var(--cal-emblem, brightness(.60) sepia(.10)); }
+body.calendar-kinetic .page-nav {
+  background: var(--cal-nav-bg, rgba(230,231,214,.55));
+  border-color: var(--cal-nav-border, rgba(255,250,226,.47));
+}
+body.calendar-kinetic .nav-link { color: var(--cal-nav-ink, #465a5f); }
+body.calendar-kinetic .nav-link.active {
+  background: var(--cal-nav-active-bg, rgba(43,61,67,.87));
+  color: var(--cal-nav-active-ink, #f7f3e9);
+}
+body.calendar-kinetic .nav-link:hover:not(.active) {
+  background: var(--cal-nav-hover-bg, rgba(240,242,231,.55));
+  color: var(--cal-text, #243e43);
+}
+body.calendar-kinetic .widget-card {
+  background: linear-gradient(150deg, var(--cal-panel-from, rgba(37,55,61,.95)), var(--cal-panel-to, rgba(25,42,48,.94)));
+  border-color: var(--cal-panel-border, rgba(222,241,232,.25));
+}
+body.calendar-kinetic .card-sheen {
+  background: radial-gradient(330px circle at var(--shine-x,50%) var(--shine-y,0%), var(--cal-panel-glow, rgba(183,220,210,.16)), transparent 75%);
+}
+body.calendar-kinetic .title-marker { background: var(--cal-title, #b7cfc4); }
+body.calendar-kinetic .widget-title { color: var(--cal-title, #c6d7d2); }
+body.calendar-kinetic .widget-big,
+body.calendar-kinetic .widget-percent,
+body.calendar-kinetic .cal-month { color: var(--cal-ink, #f9f7f0); }
+body.calendar-kinetic .widget-sub,
+body.calendar-kinetic .micro-label,
+body.calendar-kinetic .legend span,
+body.calendar-kinetic .calendar-help,
+body.calendar-kinetic .text-button { color: var(--cal-muted, #c5d5d0); }
+body.calendar-kinetic .progressbar-fill {
+  background: linear-gradient(90deg, var(--cal-progress-a, #76b4b0), var(--cal-progress-b, #c8caa4));
+}
+body.calendar-kinetic button.cal-cell:hover {
+  background: var(--cal-hover-bg, rgba(146,196,189,.20));
+  border-color: var(--cal-hover-border, rgba(166,217,202,.53));
+}
+body.calendar-kinetic .cal-cell.today { outline-color: var(--cal-today-outline, rgba(178,214,202,.9)); }
+body.calendar-kinetic button.cal-cell.good,
+body.calendar-kinetic button.cal-cell.good:hover {
+  background: linear-gradient(140deg, var(--cal-good-1, rgba(83,153,119,.51)), var(--cal-good-2, rgba(58,122,109,.35)));
+  border-color: var(--cal-good-border, rgba(131,211,169,.76));
+}
+body.calendar-kinetic button.cal-cell.bad,
+body.calendar-kinetic button.cal-cell.bad:hover {
+  background: linear-gradient(140deg, var(--cal-bad-1, rgba(180,115,74,.46)), var(--cal-bad-2, rgba(141,85,62,.34)));
+  border-color: var(--cal-bad-border, rgba(221,158,107,.69));
+}
+body.calendar-kinetic .icon-button:hover {
+  background: var(--cal-icon-hover-bg, rgba(140,187,178,.20));
+  border-color: var(--cal-icon-hover-border, rgba(186,227,210,.52));
+}
+.mineral-environment {
+  background:
+    radial-gradient(ellipse 78% 78% at 18% 2%, var(--cal-env-highlight, #e1dfc9) 0%, transparent 72%),
+    linear-gradient(126deg, var(--cal-env-base-1, #b8c6b9) 0%, var(--cal-env-base-2, #a4b9af) 31%, var(--cal-env-base-3, #9bada9) 56%, var(--cal-env-base-4, #829ead) 100%);
+}
+.mineral-layer-stone span { background: radial-gradient(ellipse at 40% 42%, var(--cal-stone-1, rgba(232,224,195,.90)), var(--cal-stone-2, rgba(208,208,188,.64)) 52%, transparent 77%); }
+.mineral-layer-blue span { background: radial-gradient(ellipse at 56% 44%, var(--cal-blue-1, rgba(89,132,159,.80)), var(--cal-blue-2, rgba(107,152,170,.54)) 58%, transparent 80%); }
+.mineral-layer-teal span { background: radial-gradient(ellipse at 49% 48%, var(--cal-teal-1, rgba(72,135,131,.79)), var(--cal-teal-2, rgba(110,154,143,.55)) 57%, transparent 82%); }
+.mineral-layer-amber span { background: radial-gradient(ellipse at 35% 45%, var(--cal-amber-1, rgba(197,172,122,.49)), var(--cal-amber-2, rgba(195,185,150,.18)) 57%, transparent 79%); }
+.mineral-layer-sage span { background: radial-gradient(ellipse at 45% 48%, var(--cal-sage-1, rgba(135,164,147,.61)), var(--cal-sage-2, rgba(163,181,152,.30)) 55%, transparent 78%); }
+.mineral-ribbon {
+  background: conic-gradient(from 115deg at 53% 49%,transparent 0deg,var(--cal-ribbon-a, rgba(236,222,188,.14)) 46deg,transparent 108deg,var(--cal-ribbon-b, rgba(98,136,161,.12)) 186deg,transparent 252deg,var(--cal-ribbon-c, rgba(223,220,194,.18)) 322deg,transparent 360deg);
+}
+.mineral-light { background: radial-gradient(ellipse 32% 38% at var(--light-x,51%) var(--light-y,45%), var(--cal-light, rgba(246,246,212,.30)), transparent 90%); }
+.mineral-vignette { background: radial-gradient(ellipse 100% 105% at 50% 42%, transparent 46%, var(--cal-vignette, rgba(34,56,60,.13)) 100%); }
+@media (max-width: 1180px) {
+  body.calendar-kinetic .site-header,
+  body.calendar-kinetic .main-content { max-width: 1208px; }
+  body.calendar-kinetic .top-widgets { grid-template-columns: minmax(270px,1fr) minmax(0,2.45fr); gap: 18px; }
+  body.calendar-kinetic .widget-card { padding: 21px; }
+  body.calendar-kinetic .today-widget,
+  body.calendar-kinetic .calendar-card { min-height: 468px; }
+  body.calendar-kinetic .calendar-grid { gap: 8px; }
+  body.calendar-kinetic .cal-cell { min-height: 50px; font-size: 13px; border-radius: 13px; }
+}
+/* LEARNED REACTION — ABOVE CALENDAR ONLY */
+
+body.calendar-kinetic .top-widgets > .reaction-heading {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  padding-left: 2px;
+}
+
+body.calendar-kinetic .reaction-heading h1 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  color: #26383c;
+}
+
+body.calendar-kinetic .top-widgets > .today-widget {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+body.calendar-kinetic .top-widgets > .calendar-card {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/* Mobile layout */
+@media (max-width: 940px) {
+  body.calendar-kinetic .top-widgets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.calendar-kinetic .top-widgets > .today-widget {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  body.calendar-kinetic .top-widgets > .reaction-heading {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 8px;
+  }
+
+  body.calendar-kinetic .top-widgets > .calendar-card {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}

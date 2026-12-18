@@ -1,0 +1,19 @@
+PROJECT 30 — THREE PAGES + CHAPTER
+
+Open Timeline/CHAPTER-SETUP.txt for the exact 200-entry installation steps.
+
+Important: The site ZIP contains only two preview chapters by default.
+You already have the separate full 200-entry ZIP.
+
+1. Extract this site ZIP.
+2. Extract Project30-Chapter-Full-200-Entries.zip.
+3. Copy chapter-content.json from the entries ZIP to
+   Timeline/content/chapter-content.json in this website, replacing it.
+4. Serve the Timeline folder using python -m http.server 8000 or your
+   usual web hosting, then open index.html.
+
+You should see Calendar / Analytics / Chapter in the navigation.
+To use Chapter via file:// instead of a web server, click LOAD FULL LIBRARY
+once and select chapter-content.json. The page remembers it in this browser.
+
+Your old Calendar and Analytics functionality and saved date keys are unchanged.

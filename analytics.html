@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d9c4a7">
+  <title>Analytics · Project 30</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="warm-kinetic.css">
+  <script src="warm-kinetic.js" defer></script>
+  <script src="theme-variants.js" defer></script>
+  <script src="shared.js" defer></script>
+  <script src="analytics.js" defer></script>
+</head>
+<body class="page-analytics">
+  <div class="blur-environment warm-environment" aria-hidden="true">
+    <div class="blur-layer blur-honey"><span class="blur-blob"></span></div>
+    <div class="blur-layer blur-caramel"><span class="blur-blob"></span></div>
+    <div class="blur-layer blur-dustblue"><span class="blur-blob"></span></div>
+    <div class="blur-layer blur-ochre"><span class="blur-blob"></span></div>
+    <div class="blur-layer blur-oat"><span class="blur-blob"></span></div>
+    <div class="blur-glow"></div>
+    <div class="blur-silk"></div>
+    <div class="blur-grain"></div>
+  </div>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" data-nav-page="index.html" href="index.html"><img src="logo.svg" alt="" class="brand-emblem"><span class="brand-type"><span class="brand-name">PROJECT <strong>30</strong></span><small>VERSION 2.0</small></span></a>
+      <div class="blur-header-actions">
+      <nav class="page-nav" aria-label="Main navigation">
+        <a data-nav-page="index.html" class="nav-link" href="index.html">Calendar</a>
+        <a data-nav-page="analytics.html" class="nav-link active" aria-current="page" href="analytics.html">Analytics <span aria-hidden="true">↗</span></a>
+        <a data-nav-page="chapter.html" class="nav-link" href="chapter.html">Chapter <span aria-hidden="true">↗</span></a>
+      </nav>
+      </div>
+    </header>
+    <main class="main-content analytics-content">
+      <div class="analytics-title-row compact-intro analytics-hero">
+        <div>
+          <p class="eyebrow">PROJECT 30 / ANALYTICS</p>
+          <h1>The bigger picture.</h1>
+          <p id="range-note" class="intro-subtitle">—</p>
+        </div>
+        <div class="month-navigation analytics-month-nav" aria-label="Choose analytics month">
+          <button id="previous-month" class="icon-button" type="button" aria-label="Previous month">‹</button>
+          <span id="month-label" class="cal-month" aria-live="polite">—</span>
+          <button id="next-month" class="icon-button" type="button" aria-label="Next month">›</button>
+          <button id="reset-month" class="text-button" type="button">This month</button>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <section class="metric-card">
+          <p class="metric-name"><span class="metric-dot good-dot"></span>Good total</p>
+          <p class="metric-value" id="good-count">0</p>
+          <p class="metric-caption">since December 2026</p>
+        </section>
+        <section class="metric-card">
+          <p class="metric-name"><span class="metric-dot bad-dot"></span>Missed total</p>
+          <p class="metric-value" id="bad-count">0</p>
+          <p class="metric-caption">since December 2026</p>
+        </section>
+        <section class="metric-card">
+          <p class="metric-name">Consistency</p>
+          <p class="metric-value" id="consistency">—</p>
+          <p class="metric-caption">good ÷ marked days</p>
+        </section>
+        <section class="metric-card">
+          <p class="metric-name">Active months</p>
+          <p class="metric-value" id="active-months">0</p>
+          <p class="metric-caption">months with entries</p>
+        </section>
+      </div>
+
+      <section class="chart-card" aria-labelledby="chart-title">
+        <div class="chart-heading">
+          <div>
+            <h2 id="chart-title">Cumulative progress</h2>
+            <p id="chart-subtitle" class="chart-subtitle">Month after month, no reset.</p>
+          </div>
+          <div class="chart-legend">
+            <span><i class="legend-line green-line"></i>Good</span>
+            <span><i class="legend-line red-line"></i>Missed</span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="progress-chart" viewBox="0 0 920 320" role="img" aria-labelledby="chart-svg-title chart-description">
+            <title id="chart-svg-title">Calendar progress graph</title>
+            <desc id="chart-description">Cumulative good and missed days through the selected month.</desc>
+          </svg>
+        </div>
+        <p id="chart-empty" class="empty-note" hidden>No marked days yet. Your cumulative graph will appear here after you mark dates on the calendar.</p>
+        <div class="chart-footer"><span id="chart-footer-start">Start</span><span id="chart-footer-end">Now</span></div>
+      </section>
+
+      <section class="distribution-card" aria-labelledby="distribution-title">
+        <div class="distribution-header">
+          <div>
+            <h2 id="distribution-title">Selected month breakdown</h2>
+            <p id="marked-summary" class="distribution-summary">0 days marked</p>
+          </div>
+          <div class="month-pulse">
+            <span class="pulse-chip"><i class="legend-dot good-dot"></i><b id="month-good-mini">0</b> good</span>
+            <span class="pulse-chip"><i class="legend-dot bad-dot"></i><b id="month-bad-mini">0</b> missed</span>
+            <span class="pulse-chip"><b id="month-consistency-mini">—</b> rate</span>
+          </div>
+        </div>
+        <div class="outcome-bar" role="img" aria-label="Month breakdown">
+          <div id="good-segment" class="outcome-segment good-segment"></div>
+          <div id="bad-segment" class="outcome-segment bad-segment"></div>
+          <div id="unmarked-segment" class="outcome-segment unmarked-segment"></div>
+        </div>
+        <div class="distribution-labels">
+          <span id="good-label">Good 0</span>
+          <span id="bad-label">Missed 0</span>
+          <span id="unmarked-label">Unmarked 0</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
