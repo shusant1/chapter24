@@ -1,0 +1,57 @@
+CHAPTER24 · INSTALLABLE ANDROID / iOS WEB APP
+==============================================
+Why this update exists
+  Chrome showed "This app cannot be installed" because Chapter24 had no web
+  manifest, launcher icons or service worker. This update adds those pieces.
+  It does NOT redesign the existing mobile layout.
+
+INSTALL ON GITHUB (no terminal or Android developer account needed)
+1. Extract the ZIP to a folder on your computer.
+2. Visit https://github.com/shusant1/chapter24 (main branch).
+3. Choose Add file -> Upload files and drag ALL extracted files AND folders
+   into the repository root. Confirm that GitHub lists nested paths such as
+   assets/icons/chapter24-512.png, shared/chapter24-pwa.js, and
+   service-worker.js. The manifest.webmanifest must be at repository root.
+4. Commit changes to main. Leave existing folders/files in place.
+5. Confirm https://shusant1.github.io/chapter24/manifest.webmanifest opens
+   and shows JSON. Check the service-worker.js URL as well.
+6. On your Pixel, use Chrome, visit https://shusant1.github.io/chapter24/ ,
+   reload once, then Chrome menu > Add to Home screen > Install app.
+   If Chrome still shows an old choice, close that tab and reopen the page.
+   A previous home-screen shortcut can be removed before installing the app.
+
+WHAT TO EXPECT
+- Chapter24 launches from Android's launcher with its own app icon and no
+  usual address bar (standalone display), once Chrome completes installation.
+- Existing website and Firebase Firestore sync stay unchanged.
+- Installing may require signing into the same Google account within the app.
+- Site files (about 1.2 MB) are cached for basic offline loading, with
+  network-first refresh. Your real records still use browser storage and
+  Firestore; never assume every offline write is synced until status=Synced.
+- To install on iPhone use Safari > Share > Add to Home Screen (iOS).
+- The proper mobile layout redesign is a DIFFERENT future update.
+
+TROUBLESHOOT
+- Manifest must be served at /chapter24/manifest.webmanifest (HTTP 200).
+- Verify the app icons and /chapter24/service-worker.js are HTTP 200.
+- GitHub Pages may require a refresh after deployment.
+- Use HTTPS, not file://.
+- No Firebase rules, config or personal data are included or modified by
+  this patch. There is no need to recreate your Firebase project.
+- If Android still cannot install, send a screenshot and Chrome version.
+
+SAFETY
+- The worker handles same-origin GET requests only. It never caches cross-
+  origin Google login/Firebase requests, nor POST requests.
+- Offline assets are network-first to avoid permanently freezing a stale
+  website; Chrome controls the install prompt and may show temporary delays.
+
+FILES IN THIS ZIP
+manifest.webmanifest                  new
+service-worker.js                    new
+shared/chapter24-pwa.js              new
+assets/icons/chapter24-192.png       new
+assets/icons/chapter24-512.png       new
+assets/icons/chapter24-maskable-512.png new
+index.html, today.html, focus.html, notes.html, analytics.html, chapter.html
+  same as current published version + PWA tags and registration script
