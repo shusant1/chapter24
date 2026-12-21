@@ -1,0 +1,54 @@
+/* Project30 styled menus: Space Grotesk throughout, including dropdown options. */
+.p30-ui-select,.p30-ui-time {position:relative;width:100%;min-width:0;font-family:'Space Grotesk',system-ui,sans-serif;}
+.p30-ui-select .p30-ui-native {position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;padding:0!important;margin:0!important;border:0!important;}
+.p30-ui-select .p30-ui-trigger,
+.p30-ui-time .p30-ui-trigger {font:600 14px/1.3 'Space Grotesk',system-ui,sans-serif;letter-spacing:0;border:1px solid rgba(226,213,205,.4);background:#f0e0cf;color:#493839;min-height:46px;border-radius:10px;cursor:pointer;}
+.p30-ui-select>.p30-ui-trigger {width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;text-align:left;}
+.p30-ui-select .p30-ui-value {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.p30-ui-chevron {font-size:22px;font-family:'Space Grotesk',system-ui,sans-serif;line-height:.6;flex:none;transform:translateY(-3px);color:#866d61;}
+.p30-ui-select>.p30-ui-trigger:focus-visible,.p30-ui-time>.p30-ui-trigger:focus-visible {outline:2px solid #e8ac82;outline-offset:2px;}
+.p30-ui-popover {position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:99;padding:7px;border-radius:12px;border:1px solid rgba(218,185,160,.65);background:#f4e7d9;color:#453738;box-shadow:0 17px 36px rgba(27,20,22,.34);font:500 13px/1.4 'Space Grotesk',system-ui,sans-serif;max-height:260px;overflow:auto;scrollbar-width:thin;scrollbar-color:#c49b82 transparent;}
+.p30-ui-popover[hidden] {display:none!important;}
+.p30-ui-popover.is-above {top:auto;bottom:calc(100% + 6px);}
+.p30-ui-option {display:block;width:100%;border:0;background:transparent;color:#4e3e3e;text-align:left;font:500 13px/1.3 'Space Grotesk',system-ui,sans-serif;min-height:37px;padding:9px 10px;border-radius:7px;cursor:pointer;}
+.p30-ui-option:hover,.p30-ui-option:focus-visible {background:#e6cebb;color:#392e2d;outline:none;}
+.p30-ui-option.is-selected {background:#dbc0ac;color:#392a2a;font-weight:700;}
+.p30-ui-option:disabled {opacity:.5;cursor:not-allowed;}
+.p30-ui-time>input {width:100%;padding-right:52px!important;font:600 14px/1.3 'Space Grotesk',system-ui,sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:.015em;}
+.p30-ui-time>.p30-ui-clock {position:absolute;right:7px;top:50%;transform:translateY(-50%);height:34px;min-height:34px;width:34px;padding:0;background:rgba(174,127,105,.12)!important;border:1px solid rgba(148,110,95,.18)!important;border-radius:8px;color:#59423d;font-size:22px;line-height:1;}
+.p30-ui-time>.p30-ui-clock:hover {background:rgba(174,127,105,.25)!important;}
+.p30-ui-time .p30-ui-clockmenu {right:auto;width:min(248px,80vw);display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;padding:10px;max-height:none;}
+.p30-ui-time-column {min-width:0;}
+.p30-ui-time-caption {font:700 10px/1.3 'Space Grotesk',system-ui,sans-serif;letter-spacing:.10em;text-transform:uppercase;padding:4px 7px 9px;color:#876d5c;}
+.p30-ui-time-list {max-height:207px;overflow:auto;scrollbar-width:thin;scrollbar-color:#bd9781 transparent;}
+.p30-ui-time-choice {display:block;width:100%;min-height:34px;background:transparent;border:0;border-radius:7px;color:#443735;font:600 14px/1.25 'Space Grotesk',system-ui,sans-serif;cursor:pointer;}
+.p30-ui-time-choice:hover,.p30-ui-time-choice:focus-visible {background:#ead5c4;outline:none;}
+.p30-ui-time-choice.is-selected {background:#d4ae94;color:#382a2a;}
+/* Focus: same controls, tuned to the Focus page's cool lavender/navy identity. */
+body.page-focus .p30-ui-select .p30-ui-trigger {background:#293a49;color:#f0f5f6;border-color:rgba(220,229,240,.34);font-size:13px;min-height:43px;}
+body.page-focus .p30-ui-chevron {color:#c9d6e0;}
+body.page-focus .p30-ui-popover {background:#293947;color:#f2f4f8;border-color:rgba(217,228,240,.37);box-shadow:0 15px 35px rgba(9,18,28,.42);}
+body.page-focus .p30-ui-option {color:#e6edf2;}
+body.page-focus .p30-ui-option:hover,body.page-focus .p30-ui-option:focus-visible {background:#4a6175;color:#fff;}
+body.page-focus .p30-ui-option.is-selected {background:#60738c;color:#fff;}
+body.page-focus .p30-ui-select>.p30-ui-trigger:focus-visible {outline-color:#c6d8e7;}
+/* Balance sidebar: warm controls for assigning Focus sessions. */
+body.page-calendar:not(.page-focus) #p30-week-unassigned .p30-ui-trigger {background:#5e4b49;color:#ffebdd;border-color:rgba(239,202,177,.45);min-height:38px;font-size:12px;padding:7px 9px;}
+body.page-calendar:not(.page-focus) #p30-week-unassigned .p30-ui-chevron {color:#efd1b7;}
+body.page-calendar:not(.page-focus) #p30-week-unassigned .p30-ui-popover {background:#f4e4d4;}
+@media(max-width:560px) {
+ .p30-ui-popover {max-height:230px;}
+ .p30-ui-time .p30-ui-clockmenu {width:min(230px,82vw);}
+ .p30-ui-time-list {max-height:184px;}
+}
+
+/* Strong, readable value contrast in the warm Week editor. */
+body.page-calendar .p30-week-dialog .p30-week-field .p30-ui-value {color:#463837!important;}
+body.page-calendar .p30-week-dialog .p30-week-field .p30-ui-chevron {color:#76594e!important;}
+/* Today also gets a fully styled option list rather than system-font options. */
+body.page-today .p30-form .p30-ui-select>.p30-ui-trigger {background:#2b414c;color:#f2f5f3;border-color:rgba(225,239,236,.3);min-height:49px;}
+body.page-today .p30-form .p30-ui-chevron {color:#d0e2df;}
+body.page-today .p30-ui-popover {background:#304954;color:#f4f7f6;border-color:rgba(212,231,233,.38);}
+body.page-today .p30-ui-option {color:#f1f5f3;}
+body.page-today .p30-ui-option:hover,body.page-today .p30-ui-option:focus-visible {background:#486773;color:#fff;}
+body.page-today .p30-ui-option.is-selected {background:#628487;color:#fff;}

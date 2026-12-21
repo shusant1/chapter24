@@ -1,0 +1,239 @@
+/* PROJECT 30 — TITANIUM DUNE
+   Calendar-only visual layer. The shared styles and Analytics are unchanged.
+   Nothing in this stylesheet modifies stored progress or calendar calculations. */
+:root {
+  --dune-dark:#242d32;
+  --dune-ink:#f5f1e7;
+  --dune-muted:#c3c6c4;
+  --dune-gold:#d7bf92;
+  --dune-steel:#a8bbc5;
+  --dune-green:#81bca4;
+  --dune-red:#d0a078;
+}
+html { background:#bfc4c1; }
+body.calendar-living {
+  background:#aeb5b2;
+  color:var(--dune-ink);
+  isolation:isolate;
+  overflow-x:clip;
+}
+body.calendar-living::before, body.calendar-living::after {content:none!important;}
+body.calendar-living .page {position:relative;z-index:3;min-height:100vh;padding-top:26px;}
+body.calendar-living .site-header,body.calendar-living .main-content {max-width:1208px;}
+
+/* Procedural sculpted-sand artwork, two atmospheric light layers,
+   subtle film grain and an independent cursor light. */
+.dune-scene {
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:linear-gradient(145deg,#f1e6d0 0%,#bec2be 43%,#788992 100%);
+}
+.dune-parallax {position:absolute;inset:-4%;will-change:transform;}
+.dune-panorama {
+  position:absolute;inset:0;
+  background:url('../../assets/images/titanium-dune.svg') center center / cover no-repeat;
+  transform:scale(1.025);
+  animation:dune-breathe 30s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.dune-warm-light, .dune-cool-light {position:absolute;inset:-15%;will-change:transform;}
+.dune-warm-light {
+  background:radial-gradient(ellipse 35% 38% at 27% 18%,rgba(250,237,200,.34),transparent 88%);
+  mix-blend-mode:screen;
+  animation:light-breathe 19s ease-in-out infinite alternate;
+}
+.dune-cool-light {
+  background:radial-gradient(ellipse 40% 44% at 79% 46%,rgba(105,138,158,.2),transparent 85%);
+  mix-blend-mode:multiply;
+  animation:cool-breathe 24s ease-in-out infinite alternate;
+}
+.dune-grain {
+  position:absolute;inset:0;
+  background:url('../../assets/images/dune-grain.png') repeat;
+  background-size:256px 256px;
+  opacity:.28;
+  mix-blend-mode:soft-light;
+}
+.dune-vignette {
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 95% 85% at 48% 44%,transparent 37%,rgba(34,42,45,.14) 100%),
+             linear-gradient(180deg,rgba(28,37,41,0) 38%,rgba(30,38,42,.15) 100%);
+}
+.dune-pointer-light {
+  position:absolute;width:550px;height:550px;left:0;top:0;
+  background:radial-gradient(circle,rgba(255,251,223,.24) 0%,rgba(248,226,181,.08) 40%,transparent 74%);
+  mix-blend-mode:screen;opacity:.66;
+  will-change:transform;
+}
+@keyframes dune-breathe {
+  0%{transform:translate3d(-7px,0,0) scale(1.025)}
+  100%{transform:translate3d(10px,-7px,0) scale(1.048)}
+}
+@keyframes light-breathe {from{opacity:.56;transform:scale(1)}to{opacity:.86;transform:scale(1.04)}}
+@keyframes cool-breathe {from{opacity:.38;transform:translateY(-6px)}to{opacity:.66;transform:translateY(7px)}}
+
+/* Header — tactile, restrained, ultra-legible on the sand background. */
+body.calendar-living .site-header {position:relative;z-index:4;}
+body.calendar-living .brand {color:#222b30;text-shadow:0 1px 2px rgba(255,255,255,.22);}
+body.calendar-living .brand-emblem {width:41px;height:41px;filter:grayscale(1) sepia(.16) saturate(.6) brightness(.63);}
+body.calendar-living .brand-type {font-size:13px;}
+body.calendar-living .brand-type small {color:#525e61;}
+.header-actions {display:flex;align-items:center;gap:12px;}
+.motion-toggle {
+  display:flex;align-items:center;gap:9px;min-height:41px;padding:0 14px;
+  border-radius:13px;border:1px solid rgba(255,255,255,.41);
+  background:rgba(241,239,231,.57);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  color:#354248;font-size:11px;font-weight:600;cursor:pointer;
+  box-shadow:0 8px 28px rgba(33,41,44,.12),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.motion-toggle:hover {border-color:rgba(255,255,255,.75);background:rgba(249,246,237,.73);transform:translateY(-1px);}
+.motion-indicator {width:7px;height:7px;border-radius:50%;background:#537968;box-shadow:0 0 0 3px rgba(79,128,102,.13);animation:indicator-breathe 2.4s ease-in-out infinite;}
+body.is-still .motion-indicator {background:#85908e;box-shadow:none;animation:none;}
+@keyframes indicator-breathe {50%{box-shadow:0 0 0 5px rgba(79,128,102,.08)}}
+body.calendar-living .page-nav {
+  background:rgba(238,235,225,.59);border-color:rgba(255,255,255,.5);
+  box-shadow:0 8px 28px rgba(33,41,44,.12),inset 0 1px 0 rgba(255,255,255,.45);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+body.calendar-living .nav-link {color:#566068;font-weight:600;letter-spacing:.015em;}
+body.calendar-living .nav-link.active {background:rgba(39,47,53,.88);color:#f9f7f0;box-shadow:0 5px 14px rgba(22,30,34,.19);}
+body.calendar-living .nav-link:hover:not(.active) {background:rgba(255,255,255,.43);color:#1e292c;}
+body.calendar-living .page-intro {margin-top:82px;margin-bottom:37px;}
+body.calendar-living .eyebrow {
+  display:flex;align-items:center;justify-content:center;gap:11px;
+  font-size:10px;letter-spacing:.23em;color:#4b5559;font-weight:700;margin-bottom:16px;
+}
+.eyebrow-beacon {width:6px;height:6px;display:inline-block;border-radius:50%;background:#af905c;box-shadow:0 0 0 4px rgba(174,145,93,.12);}
+.eyebrow-slash {opacity:.45;}
+body.calendar-living h1 {font-size:clamp(34px,4vw,52px);font-weight:600;letter-spacing:-.055em;text-shadow:0 1px 2px rgba(255,255,255,.18);color:#252f33;}
+body.calendar-living h1 em {font-style:normal;color:#6f624b;}
+body.calendar-living .intro-subtitle {font-size:11px;letter-spacing:.27em;margin-top:15px;color:#475258;font-weight:600;}
+
+/* Dark brushed-titanium surfaces on a luminous sand sculpture. */
+body.calendar-living .top-widgets {gap:17px;grid-template-columns:minmax(280px,1.06fr) minmax(0,2.55fr);perspective:1400px;}
+body.calendar-living .widget-card {
+  position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform;
+  background:linear-gradient(145deg,rgba(43,52,56,.94),rgba(24,32,36,.95));
+  border:1px solid rgba(250,243,227,.27);border-radius:23px;
+  box-shadow:0 25px 65px rgba(31,39,41,.30),inset 0 1px 0 rgba(255,255,255,.14),0 5px 26px rgba(100,104,104,.12);
+  backdrop-filter:blur(20px) saturate(108%);-webkit-backdrop-filter:blur(20px) saturate(108%);
+  transition:border-color .28s ease,box-shadow .28s ease,transform .4s cubic-bezier(.2,.7,.1,1);
+  padding:24px;
+}
+body.calendar-living .widget-card:hover {border-color:rgba(248,236,208,.58);box-shadow:0 28px 80px rgba(25,34,38,.34),inset 0 1px 0 rgba(255,255,255,.19),0 0 34px rgba(237,215,168,.10);}
+.card-sheen {position:absolute;inset:0;pointer-events:none;opacity:.66;background:radial-gradient(320px circle at var(--shine-x,50%) var(--shine-y,0%),rgba(255,243,219,.13),transparent 75%);z-index:0;}
+body.calendar-living .widget-card > :not(.card-sheen) {position:relative;z-index:1;}
+body.calendar-living .today-widget,body.calendar-living .calendar-card {min-height:445px;}
+body.calendar-living .widget-title {font-size:10px;letter-spacing:.20em;color:#d6d6cc;display:flex;align-items:center;gap:9px;}
+.title-marker {display:block;width:14px;height:1px;background:#ddc39c;box-shadow:0 0 8px rgba(230,206,166,.22);}
+body.calendar-living .widget-big {font-size:19px;margin-top:16px;color:#f7f3e9;letter-spacing:.005em;}
+body.calendar-living .widget-rule {margin:33px 0 26px;border-color:rgba(238,235,222,.13);}
+body.calendar-living .widget-percent {margin:19px 0 13px;font-size:55px;color:#f8f4ed;}
+body.calendar-living .widget-sub {font-size:11px;color:#c4ccc9;}
+body.calendar-living .progressbar {height:7px;background:rgba(224,227,217,.12);border:1px solid rgba(255,255,255,.045);}
+body.calendar-living .progressbar-fill {background:linear-gradient(90deg,#a6b5b6,#d9bc86);box-shadow:0 0 14px rgba(221,195,145,.21);transition:width .65s cubic-bezier(.16,.8,.27,1);}
+body.calendar-living .micro-stats {gap:9px;padding-top:20px;}
+body.calendar-living .micro-stat {border:1px solid rgba(247,241,225,.14);background:rgba(232,233,225,.065);border-radius:12px;}
+body.calendar-living .micro-label {font-size:9px;letter-spacing:.13em;color:#c6ccc5;}
+body.calendar-living .micro-stat strong {font-size:18px;color:#f9f5eb;}
+body.calendar-living .calendar-heading {margin-bottom:24px;}
+body.calendar-living .cal-month {font-size:13px;min-width:148px;letter-spacing:.025em;color:#f8f3e9;}
+body.calendar-living .icon-button {
+  background:rgba(223,224,216,.07);border-color:rgba(241,235,220,.23);
+  border-radius:11px;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s;
+}
+body.calendar-living .icon-button:hover {background:rgba(227,212,178,.16);border-color:rgba(246,233,207,.5);transform:scale(1.08);}
+body.calendar-living .icon-button:active {transform:scale(.92);}
+body.calendar-living .text-button {font-size:11px;color:#d1d1c8;transition:color .2s,transform .2s;}
+body.calendar-living .text-button:hover {color:#fff;transform:translateY(-1px);}
+body.calendar-living .calendar-grid {gap:8px;transform-origin:center;}
+body.calendar-living .calendar-grid.month-out {animation:month-out .14s ease-in both;}
+body.calendar-living .calendar-grid.month-in {animation:month-in .38s cubic-bezier(.18,.8,.16,1) both;}
+@keyframes month-out {to{opacity:0;transform:translateY(8px) scale(.988);filter:blur(2px)}}
+@keyframes month-in {from{opacity:0;transform:translateY(-10px) scale(.987);filter:blur(2px)}to{opacity:1;transform:none;filter:blur(0)}}
+body.calendar-living .cal-dow {font-size:10px;color:#cbd0cc;}
+body.calendar-living .cal-cell {
+  position:relative;overflow:hidden;isolation:isolate;
+  background:rgba(218,223,216,.055);border:1px solid rgba(233,232,220,.13);color:#f4f2e9;
+  border-radius:10px;min-height:48px;font-size:13px;
+  transition:transform .3s cubic-bezier(.18,.89,.28,1.24),background .22s,border-color .22s,box-shadow .25s;
+}
+body.calendar-living .cal-cell::before {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.10),transparent 52%);opacity:0;transition:opacity .25s;}
+body.calendar-living button.cal-cell:hover {transform:translateY(-3px) scale(1.035);background:rgba(227,217,188,.17);border-color:rgba(239,217,170,.48);box-shadow:0 10px 19px rgba(10,17,20,.3);z-index:3;}
+body.calendar-living button.cal-cell:hover::before {opacity:1;}
+body.calendar-living button.cal-cell:active {transform:translateY(-1px) scale(.92);transition-duration:.08s;}
+body.calendar-living .cal-cell.muted {opacity:0;}
+body.calendar-living .cal-cell.today {outline:1.5px solid rgba(231,207,161,.83);outline-offset:-2px;box-shadow:inset 0 0 18px rgba(226,205,164,.08);}
+body.calendar-living button.cal-cell.good,body.calendar-living button.cal-cell.good:hover {background:linear-gradient(145deg,rgba(82,146,119,.46),rgba(68,115,105,.33));border-color:rgba(135,204,167,.66);color:#edfff4;}
+body.calendar-living button.cal-cell.bad,body.calendar-living button.cal-cell.bad:hover {background:linear-gradient(145deg,rgba(171,110,69,.44),rgba(128,82,57,.31));border-color:rgba(222,161,109,.70);color:#fff2de;}
+body.calendar-living .cal-cell.just-clicked {animation:cell-response .34s cubic-bezier(.2,.82,.22,1);}
+@keyframes cell-response{0%{filter:brightness(1.65)}48%{filter:brightness(1.2)}100%{filter:brightness(1)}}
+.click-ripple {position:absolute;border-radius:50%;width:14px;height:14px;pointer-events:none;background:rgba(254,239,202,.35);transform:translate(-50%,-50%) scale(0);animation:click-ripple .55s cubic-bezier(.1,.7,.2,1) forwards;z-index:4;}
+@keyframes click-ripple {to{transform:translate(-50%,-50%) scale(8.5);opacity:0}}
+body.calendar-living .calendar-footer {margin-top:21px;}
+body.calendar-living .legend span,body.calendar-living .calendar-help {font-size:11px;color:#d0d2cb;}
+body.calendar-living .good-dot {background:#80b79a;box-shadow:none;}
+body.calendar-living .bad-dot {background:#d7a178;box-shadow:none;}
+body.calendar-living .blank-dot {background:#97a3a4;}
+body.calendar-living .below-fold-note {display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px;font-size:9px;letter-spacing:.22em;font-weight:700;color:#2c3738;}
+.orbit-glyph {font-size:16px;color:#6b604d;}
+.note-rule {height:1px;width:34px;background:rgba(45,56,57,.34);}
+.arrival-screen {position:fixed;inset:0;z-index:20;background:#d8d4c7;pointer-events:none;animation:arrival-fade 1.2s ease both;}
+@keyframes arrival-fade {0%{opacity:.78}100%{opacity:0;visibility:hidden}}
+body.calendar-living .page-intro {animation:reveal-title .75s cubic-bezier(.2,.75,.2,1) both;}
+body.calendar-living .top-widgets {animation:reveal-panels .9s .12s cubic-bezier(.2,.75,.2,1) both;}
+@keyframes reveal-title {from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes reveal-panels {from{opacity:0;transform:translateY(16px) scale(.993)}to{opacity:1;transform:none}}
+body.leaving-origin .page {opacity:0;transform:scale(.988);filter:blur(4px);transition:opacity .26s,transform .26s,filter .26s;}
+body.leaving-origin .arrival-screen {visibility:visible;opacity:1;background:#bcc0b7;animation:none;transition:opacity .25s;}
+body.calendar-living .micro-stat.stat-updated strong {animation:stat-pop .32s cubic-bezier(.2,.8,.2,1);}
+@keyframes stat-pop {0%{transform:translateY(3px) scale(.96);opacity:.6}65%{transform:translateY(-2px) scale(1.03)}100%{transform:none}}
+
+/* Small screens: keep the practical calendar at the centre of the experience. */
+@media(max-width:1040px) {
+  body.calendar-living .top-widgets {grid-template-columns:1fr;max-width:780px;margin:0 auto;}
+  body.calendar-living .today-widget,body.calendar-living .calendar-card {min-height:0;}
+  body.calendar-living .micro-stats {margin-top:20px;}
+  body.calendar-living .widget-rule {margin:21px 0;}
+  body.calendar-living .page-intro {margin-top:60px;}
+}
+@media(max-width:600px) {
+  body.calendar-living .page {padding:17px 12px 40px;}
+  body.calendar-living .brand-emblem {width:32px;height:32px;}
+  body.calendar-living .brand-type {font-size:10px;}
+  .header-actions {gap:6px;}
+  .motion-toggle {padding:0 10px;min-height:36px;}
+  .motion-toggle #motion-label {display:none;}
+  body.calendar-living .page-intro {margin:49px 0 25px;}
+  body.calendar-living h1 {font-size:clamp(29px,8vw,36px);}
+  body.calendar-living .eyebrow {font-size:9px;letter-spacing:.17em;}
+  body.calendar-living .intro-subtitle {font-size:9px;letter-spacing:.19em;}
+  body.calendar-living .widget-card {padding:18px;}
+  body.calendar-living .calendar-heading {gap:12px;margin-bottom:17px;justify-content:center;}
+  body.calendar-living .calendar-heading .widget-title {width:100%;text-align:left;justify-content:center;}
+  body.calendar-living .calendar-grid {gap:5px;}
+  body.calendar-living .cal-cell {min-height:40px;border-radius:9px;font-size:12px;}
+  body.calendar-living .cal-dow {font-size:10px;}
+  body.calendar-living .calendar-footer {gap:10px;}
+  body.calendar-living .legend span,body.calendar-living .calendar-help {font-size:10px;}
+  body.calendar-living .micro-stats {gap:8px;}
+  body.calendar-living .micro-stat {padding:11px;}
+  .dune-panorama {background-position:30% center;}
+  .dune-grain {opacity:.18;}
+}
+@media(hover:none),(pointer:coarse) {
+  body.calendar-living .widget-card {transform:none!important;}
+  body.calendar-living button.cal-cell:hover {transform:none;box-shadow:none;}
+  .dune-pointer-light {opacity:.25;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .dune-panorama,.dune-warm-light,.dune-cool-light,.motion-indicator,
+  .arrival-screen,body.calendar-living .page-intro,body.calendar-living .top-widgets,
+  body.calendar-living .calendar-grid.month-out,body.calendar-living .calendar-grid.month-in,
+  body.calendar-living .cal-cell.just-clicked,.click-ripple,
+  body.calendar-living .micro-stat.stat-updated strong {animation:none!important;}
+  body.calendar-living .widget-card,body.calendar-living .cal-cell {transition:none!important;}
+  .arrival-screen {display:none;}
+}
+body.is-still .dune-panorama,body.is-still .dune-warm-light,body.is-still .dune-cool-light {animation-play-state:paused!important;}
+body.calendar-living .motion-toggle:disabled {cursor:default;opacity:.75;}

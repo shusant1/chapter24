@@ -1,0 +1,48 @@
+/* Chapter24: lightweight capacity and commitments; works with existing calendar palette. */
+body.page-calendar .p30-capacity-compact{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(245,235,219,.19);background:rgba(231,239,223,.08);padding:11px 12px;border-radius:12px;margin:13px 0 11px;font-size:12px;color:#e7eee4;min-height:42px;}
+body.page-calendar .p30-capacity-compact strong{font-size:14px;color:#edf5e8;font-weight:700;font-variant-numeric:tabular-nums;}
+body.page-calendar .p30-capacity-compact .is-over{color:#ffc5ad;}
+body.page-calendar .p30-capacity-compact button{border:1px solid rgba(245,231,205,.48);background:rgba(238,243,225,.11);color:#f9f2e7;padding:6px 10px;border-radius:9px;cursor:pointer;font:700 11px 'Space Grotesk',sans-serif;white-space:nowrap;}
+body.page-calendar .p30-capacity-compact button:hover{background:rgba(238,243,225,.20);}
+body.page-calendar .p30-capacity-card{background:linear-gradient(145deg,rgba(229,239,224,.105),rgba(244,224,204,.055));border:1px solid rgba(235,231,218,.22);border-radius:16px;padding:17px 15px 13px;margin:12px 0 19px;color:#f1f3ea;}
+body.page-calendar .p30-capacity-head{display:flex;align-items:center;justify-content:space-between;gap:9px;}
+body.page-calendar .p30-capacity-head strong{font-size:15px;letter-spacing:-.02em;}
+body.page-calendar .p30-capacity-head button{background:rgba(246,244,225,.12);}
+body.page-calendar .p30-capacity-note{color:#d4ded5;font-size:12px;line-height:1.5;}
+body.page-calendar .p30-capacity-big{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 0 9px;font-variant-numeric:tabular-nums;}
+body.page-calendar .p30-capacity-big>span{font-size:23px;font-weight:700;letter-spacing:-.045em;white-space:nowrap;}
+body.page-calendar .p30-capacity-big small{font-size:12px;letter-spacing:0;color:#b6cdc3;font-weight:500;}
+body.page-calendar .p30-capacity-big b{font-size:17px;color:#e5eddf;white-space:nowrap;}
+body.page-calendar .p30-capacity-big .is-over{color:#ffc0ae;}
+body.page-calendar .p30-capacity-track{background:rgba(242,242,221,.15);border-radius:99px;height:9px;overflow:hidden;}
+body.page-calendar .p30-capacity-track>div{height:100%;background:linear-gradient(90deg,#89b69d,#c5d8ae);border-radius:99px;transition:width .2s;}
+body.page-calendar .p30-capacity-track>div.is-over{background:linear-gradient(90deg,#dfaa8a,#e38f87);}
+body.page-calendar .p30-capacity-remaining{font-size:12px;color:#c8ddca;margin-top:9px;font-weight:600;}
+body.page-calendar .p30-capacity-remaining.is-over{color:#ffbdac;}
+body.page-calendar .p30-capacity-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:17px 0 9px;}
+body.page-calendar .p30-capacity-days>div{min-width:0;text-align:center;border-radius:9px;background:rgba(241,240,226,.085);padding:8px 1px;display:flex;flex-direction:column;gap:3px;border:1px solid rgba(240,237,217,.14);}
+body.page-calendar .p30-capacity-days small{font-size:10px;color:#d6dcd3;font-weight:600;}
+body.page-calendar .p30-capacity-days b{font-size:10px;font-weight:700;color:#f6f3e8;white-space:nowrap;}
+body.page-calendar .p30-capacity-days>div.is-over{background:rgba(159,72,65,.38);border-color:rgba(234,156,140,.47);}
+body.page-calendar .p30-capacity-breakdown{display:flex;flex-direction:column;gap:6px;margin-top:14px;}
+body.page-calendar .p30-capacity-breakdown>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:#d6e2da;font-size:12px;}
+body.page-calendar .p30-capacity-breakdown b{white-space:nowrap;font-size:12px;color:#fff9ee;font-variant-numeric:tabular-nums;}
+body.page-calendar .p30-capacity-footnote{color:#becdc3;line-height:1.4;font-size:10.5px;display:block;margin-top:9px;}
+body.page-calendar .p30-suggestion{display:flex;flex-direction:column;align-items:stretch;gap:8px;border:1px solid rgba(239,187,160,.43);border-radius:12px;padding:12px;background:rgba(154,95,73,.14);font-size:12px;line-height:1.4;color:#ffddc9;margin-bottom:10px;}
+body.page-calendar .p30-suggestion button{align-self:start;padding:7px 12px;border:1px solid rgba(246,216,186,.65);border-radius:9px;background:#e3cab1;color:#394543;font:700 11px 'Space Grotesk',sans-serif;cursor:pointer;}
+body.page-calendar .p30-suggestion button:hover{filter:brightness(1.06);}
+body.page-calendar .p30-interest-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;}
+body.page-calendar .p30-interest-actions>.p30-wbtn{padding:8px 9px;font-size:11px;}
+body.page-calendar .p30-area-row>div{flex:1;min-width:0;}
+body.page-calendar .p30-area-row small{line-height:1.4;}
+body.page-calendar .p30-capacity-form-note{font-size:12px;line-height:1.5;color:#e6d4c3;margin:0 0 4px;}
+body.page-calendar .p30-capacity-details{border:1px solid rgba(240,224,205,.21);border-radius:12px;background:rgba(240,239,222,.055);padding:11px 12px;}
+body.page-calendar .p30-capacity-details>summary{cursor:pointer;font-size:13px;font-weight:600;color:#ffeedb;}
+body.page-calendar .p30-capacity-day-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:13px;}
+body.page-calendar .p30-capacity-day-input{display:flex;flex-direction:column;gap:5px;min-width:0;}
+body.page-calendar .p30-capacity-day-input span{font-size:12px;color:#ffead9;}
+body.page-calendar .p30-capacity-day-input input{width:100%;min-width:0;border:1px solid rgba(239,234,215,.28);border-radius:8px;background:#3c3938;padding:9px 6px;color:#fff8ec;font:600 13px 'Space Grotesk',sans-serif;}
+body.page-calendar .p30-block-capacity-preview:not(:empty){border-radius:11px;padding:11px;background:rgba(158,86,65,.21);border:1px solid rgba(240,172,142,.45);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#ffe4d0;font-size:12px;line-height:1.5;}
+body.page-calendar .p30-block-capacity-preview button{border:1px solid rgba(241,218,185,.55);background:rgba(252,235,206,.12);border-radius:8px;padding:7px 9px;color:#fff0db;cursor:pointer;font:700 12px 'Space Grotesk',sans-serif;}
+@media(max-width:600px){body.page-calendar .p30-capacity-card{padding:14px 11px 12px;}body.page-calendar .p30-capacity-big>span{font-size:20px;}body.page-calendar .p30-capacity-big b{font-size:15px;}body.page-calendar .p30-capacity-days{gap:3px;}body.page-calendar .p30-capacity-days>div{padding:8px 0;}body.page-calendar .p30-capacity-days b{font-size:9px;}body.page-calendar .p30-capacity-day-inputs{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(prefers-reduced-motion:reduce){body.page-calendar .p30-capacity-track>div{transition:none;}}

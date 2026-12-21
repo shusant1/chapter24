@@ -1,0 +1,26 @@
+/* Chapter24 — hypothetical growth index, never a claim of measured improvement. */
+body.page-analytics #p30-tab-growth .p30-growth-panel{margin-top:0;padding:26px!important;background:linear-gradient(145deg,#F1EDE2,#E5ECE6)!important;border:1px solid rgba(88,112,103,.19);border-radius:21px;box-shadow:0 14px 34px rgba(52,74,66,.10);color:#304340;}
+body.page-analytics #p30-tab-growth .p30-growth-head h2{font-size:22px;color:#283B37;letter-spacing:-.03em;}
+body.page-analytics #p30-tab-growth .p30-growth-subtitle{font-size:13px;line-height:1.5;color:#5D6964;margin:6px 0 0;}
+body.page-analytics #p30-tab-growth .p30-growth-controls{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px;}
+body.page-analytics #p30-tab-growth .p30-growth-control-group{display:flex;flex-direction:column;gap:8px;}
+body.page-analytics #p30-tab-growth .p30-growth-label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#53675D;}
+body.page-analytics #p30-tab-growth .p30-growth-buttons{display:flex;gap:5px;flex-wrap:wrap;}
+body.page-analytics #p30-tab-growth .p30-growth-buttons button{border:1px solid rgba(69,96,83,.22);background:rgba(255,255,248,.70);color:#485950;border-radius:9px;padding:9px 13px;cursor:pointer;font:700 12px 'Space Grotesk',sans-serif;min-width:43px;transition:background .14s,color .14s;}
+body.page-analytics #p30-tab-growth .p30-growth-buttons button[aria-pressed="true"]{background:#385B50;color:#FAF9EF;border-color:#385B50;}
+body.page-analytics #p30-tab-growth .p30-growth-buttons button:hover:not([aria-pressed="true"]){background:#E1E8DC;}
+body.page-analytics #p30-tab-growth .p30-growth-result{display:flex;flex-wrap:wrap;align-items:baseline;gap:15px;margin-top:22px;}
+body.page-analytics #p30-tab-growth .p30-growth-result strong{font-size:clamp(36px,5vw,56px);letter-spacing:-.075em;color:#2C5549;line-height:1;}
+body.page-analytics #p30-tab-growth .p30-growth-result span{color:#556960;font-size:13px;}
+body.page-analytics #p30-tab-growth .p30-growth-figure{margin:15px 0 5px;}
+body.page-analytics #p30-tab-growth .p30-growth-figure svg{width:100%;height:auto;display:block;}
+body.page-analytics #p30-tab-growth .p30-growth-grid-line{stroke:#92AAA0;stroke-opacity:.35;stroke-dasharray:3 7;}
+body.page-analytics #p30-tab-growth .p30-growth-axis-label{fill:#567066;font-size:12px;font-family:'Space Grotesk',sans-serif;}
+body.page-analytics #p30-tab-growth .p30-growth-area{fill:#9FC8B2;fill-opacity:.19;}
+body.page-analytics #p30-tab-growth .p30-growth-curve{fill:none;stroke:#3F7864;stroke-width:3.8;stroke-linejoin:round;stroke-linecap:round;}
+body.page-analytics #p30-tab-growth .p30-growth-point{fill:#3F7864;stroke:#FAFAED;stroke-width:3;}
+body.page-analytics #p30-tab-growth .p30-growth-disclaimer{font-size:12px;line-height:1.55;margin:12px 0 0;color:#5D6A61;}
+@media(max-width:600px){body.page-analytics #p30-tab-growth .p30-growth-panel{padding:18px!important;}body.page-analytics #p30-tab-growth .p30-growth-controls{gap:15px;}body.page-analytics #p30-tab-growth .p30-growth-buttons button{padding:8px 10px;}body.page-analytics #p30-tab-growth .p30-growth-result{gap:8px;}body.page-analytics #p30-tab-growth .p30-growth-axis-label{font-size:11px;}}
+
+/* The compound simulator has no selected-month dependency. */
+body.page-analytics.p30-analytics-growth-view .analytics-month-nav,body.page-analytics.p30-analytics-growth-view .analytics-hero .intro-subtitle{display:none;}

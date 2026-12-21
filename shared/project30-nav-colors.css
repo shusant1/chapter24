@@ -1,0 +1,25 @@
+/* Per-page navigation identity. Keeps the same component layout while matching each page's atmosphere. */
+body.page-calendar .page-nav {background:rgba(239,211,188,.75);border:1px solid rgba(255,230,208,.82);box-shadow:0 9px 28px rgba(98,60,54,.15),inset 0 1px rgba(255,248,236,.65);}
+body.page-calendar .page-nav .nav-link {color:#694d49;}
+body.page-calendar .page-nav .nav-link.active {background:#76534f;color:#fff1e3;}
+body.page-calendar .page-nav .nav-link:hover:not(.active) {background:rgba(255,242,226,.48);color:#563c3b;}
+body.page-today .page-nav {background:rgba(209,224,236,.68);border:1px solid rgba(243,251,255,.66);box-shadow:0 10px 28px rgba(64,86,119,.12),inset 0 1px rgba(255,255,255,.5);}
+body.page-today .page-nav .nav-link {color:#42576e;}
+body.page-today .page-nav .nav-link.active {background:#425b78;color:#f5faff;}
+body.page-today .page-nav .nav-link:hover:not(.active) {background:rgba(242,248,255,.60);color:#354c67;}
+body.page-focus .page-nav {background:rgba(216,211,236,.73);border:1px solid rgba(248,242,255,.73);box-shadow:0 10px 28px rgba(76,73,116,.13),inset 0 1px rgba(255,255,255,.55);}
+body.page-focus .page-nav .nav-link {color:#58536e;}
+body.page-focus .page-nav .nav-link.active {background:#605675;color:#fcf6ff;}
+body.page-focus .page-nav .nav-link:hover:not(.active) {background:rgba(250,244,255,.60);color:#483f65;}
+body.page-notes .page-nav {background:rgba(210,230,214,.75);border:1px solid rgba(245,255,241,.68);box-shadow:0 9px 26px rgba(63,99,74,.12),inset 0 1px rgba(255,255,255,.56);}
+body.page-notes .page-nav .nav-link {color:#3c604f;}
+body.page-notes .page-nav .nav-link.active {background:#4b6b5c;color:#f7fff4;}
+body.page-notes .page-nav .nav-link:hover:not(.active) {background:rgba(239,253,240,.56);color:#355948;}
+body.page-analytics .page-nav {background:rgba(245,220,184,.72);border:1px solid rgba(254,240,212,.77);box-shadow:0 9px 28px rgba(125,86,52,.15),inset 0 1px rgba(255,249,228,.63);}
+body.page-analytics .page-nav .nav-link {color:#755840;}
+body.page-analytics .page-nav .nav-link.active {background:#88664c;color:#fff7e8;}
+body.page-analytics .page-nav .nav-link:hover:not(.active) {background:rgba(255,247,222,.57);color:#5c452f;}
+body.page-chapter .page-nav {background:rgba(223,213,206,.79);border:1px solid rgba(248,242,235,.74);box-shadow:0 10px 28px rgba(89,78,71,.12),inset 0 1px rgba(255,255,255,.53);}
+body.page-chapter .page-nav .nav-link {color:#655951;}
+body.page-chapter .page-nav .nav-link.active {background:#62524d;color:#fff6f0;}
+body.page-chapter .page-nav .nav-link:hover:not(.active) {background:rgba(250,245,239,.60);color:#4d403b;}

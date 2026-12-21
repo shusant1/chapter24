@@ -1,0 +1,173 @@
+/* Chapter24 / Coming Time · restrained mineral materials and simple activity states.
+   Scoped only to this page. Sunrise, weather, and saved data are unaffected. */
+body.page-calendar .p30-calendar-main .p30-calendar-stage-card,
+body.page-calendar.p30-calendar-week-active .p30-calendar-main .p30-calendar-stage-card {
+  background:
+    radial-gradient(ellipse 72% 65% at 10% 2%,rgba(255,252,239,.56),transparent 83%),
+    radial-gradient(ellipse 65% 74% at 105% 105%,rgba(127,146,142,.18),transparent 80%),
+    linear-gradient(145deg,#DBD8CE 0%,#C8CCC5 54%,#BEC8C6 100%);
+  border:1px solid rgba(255,255,246,.79);
+  box-shadow:0 26px 65px rgba(43,58,57,.15),inset 0 1px 0 rgba(255,255,255,.70),inset 0 -1px 0 rgba(76,98,95,.10);
+}
+body.page-calendar .p30-calendar-main .p30-calendar-sidebar-panel,
+body.page-calendar.p30-calendar-week-active .p30-calendar-main .p30-calendar-sidebar-panel {
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(164,177,164,.15),transparent 70%),
+    linear-gradient(155deg,#394744 0%,#303E3E 54%,#2B383B 100%);
+  border:1px solid rgba(246,239,222,.24);
+  box-shadow:0 19px 43px rgba(33,47,48,.18),inset 0 1px rgba(255,255,255,.12);
+}
+body.page-calendar .p30-calendar-main .p30-week-rail {
+  background:rgba(237,232,218,.54);
+  border-color:rgba(248,248,240,.63);
+  box-shadow:0 8px 20px rgba(67,74,70,.08),inset 0 1px rgba(255,255,255,.38);
+}
+body.page-calendar .p30-calendar-main .p30-week-rail button {color:#465653;}
+body.page-calendar .p30-calendar-main .p30-week-rail button.is-active {
+  background:linear-gradient(155deg,#425551,#344643);
+  box-shadow:0 4px 11px rgba(43,57,53,.18),inset 0 1px rgba(255,255,255,.14);
+  color:#fff9ed;
+}
+body.page-calendar .p30-calendar-main .p30-week-actions {grid-template-columns:minmax(0,1fr);}
+body.page-calendar .p30-calendar-main .p30-week-actions .p30-wbtn {width:100%;min-height:43px;font-size:13px;}
+body.page-calendar .p30-calendar-main .p30-week-sidehead h2 {font-size:19px;}
+body.page-calendar .p30-calendar-main .p30-week-small-title {font-size:11px;letter-spacing:.10em;color:#e0dfd0;}
+body.page-calendar .p30-calendar-main .p30-week-day-name:not(.is-today) {background:#4B6266;color:#F9F8F2;}
+body.page-calendar .p30-calendar-main .p30-week-day-name.is-today {background:#556D70;color:#fff;}
+body.page-calendar .p30-calendar-main .p30-week-times {background:linear-gradient(180deg,#57717A,#4D686E);}
+body.page-calendar .p30-calendar-main .p30-week-scroll {border-color:rgba(65,87,88,.32);border-radius:15px;box-shadow:0 11px 24px rgba(49,74,75,.12);}
+/* Outcome state belongs to the activity, never to the locked daily assessment. */
+body.page-calendar .p30-week-board .p30-schedule-event.is-done {
+  background:color-mix(in srgb,var(--area-color) 58%,#355F52 42%);
+  border-color:rgba(202,239,207,.79);border-left:5px solid #9DE1B5;
+  box-shadow:0 4px 15px rgba(27,72,53,.19),inset 0 1px rgba(255,255,255,.14);
+}
+body.page-calendar .p30-week-board .p30-schedule-event.is-missed {
+  background:linear-gradient(155deg,rgba(137,65,70,.97),rgba(99,48,57,.98));
+  border-color:rgba(250,167,160,.67);border-left:5px solid #FFB0A2;
+  box-shadow:0 4px 14px rgba(86,35,38,.20);
+}
+body.page-calendar .p30-week-board .p30-schedule-event.is-missed .p30-event-title,
+body.page-calendar .p30-week-board .p30-schedule-event.is-missed .p30-event-time,
+body.page-calendar .p30-week-board .p30-schedule-event.is-done .p30-event-title,
+body.page-calendar .p30-week-board .p30-schedule-event.is-done .p30-event-time {color:#fff9f2;}
+body.page-calendar .p30-week-board .p30-schedule-event .p30-event-status {
+  display:block;font-size:11px;font-weight:700;line-height:1.2;margin-top:2px;
+  color:#f7f7ed;white-space:nowrap;
+}
+body.page-calendar .p30-week-board .p30-schedule-event.is-tight .p30-event-status,
+body.page-calendar .p30-week-board .p30-schedule-event.is-compact .p30-event-status {display:none;}
+body.page-calendar .p30-flex-item[data-status="missed"] {background:rgba(149,64,69,.20);border-color:rgba(238,137,135,.49);}
+body.page-calendar .p30-flex-item[data-status="done"] {background:rgba(92,145,113,.15);border-color:rgba(139,212,167,.49);}
+body.page-calendar .p30-week-dialog {background:linear-gradient(155deg,#3E4643,#293738);border-color:rgba(239,239,222,.41);}
+.p30-block-action-sheet {padding:25px;display:flex;flex-direction:column;gap:18px;}
+.p30-block-action-sheet .p30-week-dialog-head {margin-bottom:0;}
+.p30-block-detail {margin:9px 0 0;font-size:13px;line-height:1.5;color:#DCE2D9;}
+.p30-block-status-buttons {display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.p30-block-choice {padding:15px 8px;border:1px solid rgba(255,255,255,.24);border-radius:13px;font:700 14px 'Space Grotesk',sans-serif;cursor:pointer;transition:filter .16s,transform .16s;}
+.p30-block-choice:hover {filter:brightness(1.09);transform:translateY(-1px);}
+.p30-block-choice.is-success {background:#D8E9D7;color:#24533F;border-color:#A3C7AD;}
+.p30-block-choice.is-missed {background:#E7C6C1;color:#773737;border-color:#D49F9A;}
+.p30-block-choice[aria-current="true"] {outline:2px solid #FFFAF0;outline-offset:2px;}
+.p30-block-tools {display:flex;justify-content:center;gap:8px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.13);padding-top:15px;}
+.p30-block-tools button {border:1px solid rgba(237,238,225,.25);border-radius:10px;background:rgba(249,247,234,.07);color:#F3F0E4;padding:11px 16px;font:600 12px 'Space Grotesk',sans-serif;cursor:pointer;}
+.p30-block-tools button:hover {background:rgba(255,255,255,.15);}
+.p30-block-tools #p30-block-delete {color:#FFCBC3;}
+.p30-block-hint {display:none;}
+.p30-duplicate-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;}
+.p30-duplicate-day {border:1px solid rgba(230,234,218,.27);border-radius:9px;background:rgba(240,240,224,.08);color:#EBEEE6;cursor:pointer;padding:12px 2px;font:600 12px 'Space Grotesk',sans-serif;}
+.p30-duplicate-day[aria-pressed="true"] {background:#E6E3D7;color:#304641;border-color:#FFFEF3;}
+.p30-block-action-sheet .p30-week-form-actions {margin-top:4px;}
+@media(max-width:600px){
+ .p30-block-action-sheet {padding:18px;gap:15px;}
+ .p30-block-choice {padding:13px 6px;font-size:13px;}
+ .p30-block-tools button {padding:9px 13px;}
+}
+@media(prefers-reduced-motion:reduce){.p30-block-choice{transition:none;}}
+
+/* CHAPTER24 · Two views, two surfaces.
+   Month = calm dark mineral glass. Week = the existing light quartz panel.
+   The active-view class is already applied by weekly-planner.js; no data or JS changes. */
+body.page-calendar.calendar-kinetic:not(.p30-calendar-week-active) .p30-calendar-main .p30-calendar-stage-card {
+  background:
+    radial-gradient(ellipse 75% 55% at 4% 0%,rgba(120,153,157,.20),transparent 83%),
+    radial-gradient(ellipse 60% 60% at 100% 100%,rgba(140,132,120,.12),transparent 80%),
+    linear-gradient(146deg,#34464A 0%,#28383E 53%,#26343B 100%);
+  border:1px solid rgba(212,224,218,.32);
+  box-shadow:0 25px 60px rgba(30,44,47,.21),inset 0 1px 0 rgba(248,251,240,.13);
+  color:#F0F2EB;
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main .p30-calendar-head .widget-title,
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main .p30-calendar-head #p30-calendar-heading {
+  color:#EBD9BE;
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main .p30-calendar-head .title-marker {
+  background:#C3AB8A;
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main .cal-month {
+  color:#F1F0EA;
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main .icon-button {
+  color:#EEF2ED;
+  background:rgba(233,239,231,.09);
+  border-color:rgba(232,242,230,.26);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main .icon-button:hover {
+  background:rgba(235,243,233,.17);
+  border-color:rgba(237,247,237,.40);
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main .text-button {
+  color:#CEDAD5;
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main .text-button:hover {
+  color:#FFFDF5;
+  background:rgba(239,245,235,.11);
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main #p30-month-view .cal-dow {
+  color:#BCCBC6;
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main #p30-month-view .cal-cell:not(.good):not(.bad) {
+  color:#F0F4ED;
+  background:rgba(229,238,229,.055);
+  border-color:rgba(210,230,219,.17);
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main #p30-month-view button.cal-cell:not(.good):not(.bad):hover {
+  background:rgba(215,233,219,.15);
+  border-color:rgba(221,242,227,.37);
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main #p30-month-view .cal-cell.muted:not(.good):not(.bad) {
+  background:transparent;
+  border-color:transparent;
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main #p30-month-view .cal-cell.good,
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main #p30-month-view .cal-cell.good:hover {
+  background:linear-gradient(145deg,rgba(80,150,119,.59),rgba(56,113,95,.47));
+  border-color:rgba(149,214,178,.52);
+  color:#F4FFF7;
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main #p30-month-view .cal-cell.bad,
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main #p30-month-view .cal-cell.bad:hover {
+  background:linear-gradient(145deg,rgba(158,102,80,.62),rgba(128,80,67,.47));
+  border-color:rgba(235,172,141,.51);
+  color:#FFF4EC;
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main #p30-month-view .cal-cell.today {
+  outline:2px solid rgba(236,211,163,.90);
+  outline-offset:-3px;
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main #p30-month-view .p30-month-planned-count {
+  background:rgba(237,245,232,.12);
+  border-color:rgba(225,240,225,.24);
+  color:#EAF5E9;
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main .calendar-footer .legend span,
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main .calendar-help {
+  color:#CDD8D0;
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main .blank-dot {
+  background:#92A49F;
+}
+body.page-calendar:not(.p30-calendar-week-active) .p30-calendar-main .p30-week-message {
+  color:#D5DED6;
+}

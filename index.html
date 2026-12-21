@@ -49,6 +49,10 @@
   <link rel="stylesheet" href="pages/calendar/chapter24-navy.css">
   <link rel="stylesheet" href="pages/calendar/coming-time-stone.css">
   <link rel="stylesheet" href="pages/calendar/coming-time-simple.css">
+  <link rel="stylesheet" href="pages/calendar/capacity-planning.css">
+  <link rel="stylesheet" href="shared/chapter24-sync.css">
+  <script src="shared/chapter24-firebase-config.js" defer></script>
+  <script src="shared/chapter24-sync.js" defer></script>
 </head>
 
 <body class="page-calendar calendar-living calendar-kinetic">
@@ -124,8 +128,8 @@
           </nav>
           <section class="widget-card p30-calendar-sidebar-panel" aria-label="Selected calendar tools">
             <div class="card-sheen" aria-hidden="true"></div>
-            <div id="p30-panel-plan" class="p30-week-panel" role="tabpanel"><div class="p30-week-sidehead"><h2>Activities</h2></div><div class="p30-week-actions"><button id="p30-add-block" type="button" class="p30-wbtn primary">+ Block</button></div><div class="p30-week-small-title">Flexible this week</div><div id="p30-flex-list"></div></div>
-            <div id="p30-panel-balance" class="p30-week-panel" role="tabpanel" hidden><div class="p30-week-sidehead"><h2>Weekly balance</h2></div><div id="p30-week-totals"></div><div id="p30-week-progress"></div><div class="p30-week-small-title">Recorded activity</div><div id="p30-week-logs"></div><div id="p30-week-unassigned"></div></div>
+            <div id="p30-panel-plan" class="p30-week-panel" role="tabpanel"><div class="p30-week-sidehead"><h2>Activities</h2></div><div id="p30-plan-capacity" class="p30-capacity-compact"></div><div id="p30-plan-suggestion"></div><div class="p30-week-actions"><button id="p30-add-block" type="button" class="p30-wbtn primary">+ Block</button></div><div class="p30-week-small-title">Flexible this week</div><div id="p30-flex-list"></div></div>
+            <div id="p30-panel-balance" class="p30-week-panel" role="tabpanel" hidden><div class="p30-week-sidehead"><h2>Weekly balance</h2></div><div id="p30-capacity-panel"></div><div id="p30-week-totals"></div><div id="p30-week-progress"></div><div class="p30-week-small-title">Recorded activity</div><div id="p30-week-logs"></div><div id="p30-week-unassigned"></div></div>
             <div id="p30-panel-areas" class="p30-week-panel" role="tabpanel" hidden><div class="p30-week-sidehead"><h2>Interests</h2></div><button id="p30-add-interest" type="button" class="p30-wbtn primary">+ Add interest</button><div id="p30-interests-list"></div></div>
             <div id="p30-panel-templates" class="p30-week-panel" role="tabpanel" hidden><div class="p30-week-sidehead"><h2>Templates</h2></div><button id="p30-save-template" type="button" class="p30-wbtn primary">Save this week as template</button><div id="p30-templates-list"></div></div>
             <div id="p30-panel-summary" class="p30-week-panel" role="tabpanel" hidden><div class="p30-week-sidehead"><h2>Summary</h2></div><div class="today-widget p30-summary-widget"><div class="widget-title">Today</div><div id="today-text" class="widget-big">—</div><div class="widget-rule"></div><div class="widget-title">Month elapsed</div><div id="month-progress-percent" class="widget-percent">—</div><div id="month-progress-sub" class="widget-sub">—</div><div class="progressbar"><div id="month-progress-bar" class="progressbar-fill"></div></div><div class="micro-stats" aria-label="Current month summary"><div class="micro-stat"><span class="micro-label">Met</span><strong id="mini-good">0</strong></div><div class="micro-stat"><span class="micro-label">Missed</span><strong id="mini-bad">0</strong></div><div class="micro-stat"><span class="micro-label">Rate</span><strong id="mini-consistency">—</strong></div></div></div></div>

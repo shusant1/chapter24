@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Chapter24 — orbit emblem</title>
+  <defs>
+    <linearGradient id="c24-orbit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D6E2E8"/><stop offset="0.48" stop-color="#9EB6C9"/><stop offset="1" stop-color="#D7B99A"/>
+    </linearGradient>
+    <linearGradient id="c24-core" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F2E9"/><stop offset="1" stop-color="#B8C6D2"/>
+    </linearGradient>
+  </defs>
+  <circle cx="40" cy="40" r="32" fill="#182638" fill-opacity=".88" stroke="#A1B1BF" stroke-opacity=".42" stroke-width="1.5"/>
+  <path d="M12 49 A31 31 0 1 1 59 68" fill="none" stroke="url(#c24-orbit)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M15 57 A32 32 0 0 0 55 13" fill="none" stroke="#9EBBC9" stroke-opacity=".33" stroke-width="1.6" stroke-dasharray="2 7"/>
+  <path d="M40 26 C30 22 22 28 22 40 C22 52 30 58 40 54" fill="none" stroke="url(#c24-core)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M45 36 C45 32 50 31 52 34 C56 39 49 43 45 49 H54" fill="none" stroke="#E9D5BD" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M61 33 L56 44 H65 M62 33 V50" fill="none" stroke="#E9D5BD" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M56 20 L62 13" fill="none" stroke="#D5C2A9" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="64" cy="11" r="3" fill="#F5E4CE"/>
+</svg>

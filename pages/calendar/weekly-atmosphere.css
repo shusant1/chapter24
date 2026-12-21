@@ -1,0 +1,67 @@
+/* Coming Time · seasonal sky and focused timeline controls. */
+body.page-calendar.p30-calendar-week-active .p30-calendar-head #p30-calendar-heading {
+  font:700 clamp(16px,1.45vw,19px)/1.25 'Space Grotesk',system-ui,sans-serif;
+  letter-spacing:.035em;text-transform:none;color:#f1baa1;
+}
+.p30-sky-toolbar {display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:-7px 0 14px;position:relative;z-index:15;}
+.p30-sky-select {position:relative;flex:0 0 auto;}
+.p30-sky-select summary {display:inline-flex;align-items:center;gap:10px;list-style:none;min-height:37px;border:1px solid rgba(245,207,173,.32);border-radius:11px;background:rgba(255,227,194,.10);color:#ffe4c8;cursor:pointer;padding:8px 12px;font:600 12px 'Space Grotesk',system-ui,sans-serif;}
+.p30-sky-select summary::-webkit-details-marker {display:none;}
+.p30-sky-select summary:hover,.p30-sky-select[open] summary {background:rgba(246,208,173,.19);border-color:rgba(255,226,201,.58);}
+.p30-sky-symbol {display:inline-grid;place-items:center;width:19px;color:#f8bd94;font-size:18px;line-height:1;}
+.p30-sky-chevron {font-size:12px;color:#e6c1a6;}
+.p30-sky-options {position:absolute;top:calc(100% + 7px);left:0;min-width:162px;padding:6px;display:grid;gap:2px;border-radius:13px;border:1px solid #bb928b;background:#40383f;box-shadow:0 16px 30px rgba(27,18,27,.35);z-index:30;}
+.p30-sky-options button {border:0;border-radius:8px;display:flex;align-items:center;gap:10px;color:#f8e4d7;text-align:left;background:transparent;padding:10px 12px;cursor:pointer;font:600 12px 'Space Grotesk',system-ui,sans-serif;}
+.p30-sky-options button:hover,.p30-sky-options button[aria-pressed="true"] {background:rgba(241,185,147,.20);color:#fff8ec;}
+.p30-sky-options .p30-sky-symbol {font-size:17px;}
+.p30-sky-toolbar-right {display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin-left:auto;}
+.p30-day-remaining {display:flex;gap:7px;align-items:center;white-space:nowrap;color:#dbc4ba;font-size:11px;}
+.p30-day-remaining strong {color:#ffe4bc;font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.01em;}
+.p30-zoom-controls {display:inline-flex;gap:2px;padding:3px;border-radius:11px;border:1px solid rgba(244,208,180,.22);background:rgba(24,28,37,.23);}
+.p30-zoom-controls button {border:0;border-radius:7px;background:transparent;color:#dfc7bc;font:600 11px 'Space Grotesk',system-ui,sans-serif;padding:7px 9px;min-height:29px;cursor:pointer;}
+.p30-zoom-controls button[aria-pressed="true"] {color:#403237;background:#f0c9ad;box-shadow:0 2px 7px rgba(20,13,16,.17);}
+.p30-zoom-controls button:hover:not([aria-pressed="true"]) {background:rgba(255,228,205,.12);color:#fff3e5;}
+/* JS supplies the exact sky for each local Toronto date, with daylight shifts through the seasons. */
+body.page-calendar.p30-calendar-week-active .p30-week-board {
+  --p30-hour-px:32px; --p30-heading-height:52px; --p30-time-width:72px;
+  grid-template-rows:var(--p30-heading-height) calc(var(--p30-hour-px) * 18);
+  grid-template-columns:var(--p30-time-width) repeat(7,minmax(126px,1fr));
+  position:relative;background:#45404a;
+}
+body.page-calendar.p30-calendar-week-active .p30-week-lane {
+  height:calc(var(--p30-hour-px) * 18);
+  background-image:repeating-linear-gradient(to bottom,rgba(63,49,59,.24) 0,rgba(63,49,59,.24) 1px,transparent 1px,transparent calc(var(--p30-hour-px) * 2)), var(--p30-sky-gradient);
+  background-size:100% 100%;border-right:1px solid rgba(58,43,55,.19);
+}
+body.page-calendar.p30-calendar-week-active .p30-week-times {
+  height:calc(var(--p30-hour-px) * 18);
+  background:linear-gradient(180deg,#5f5361,#8a7079 33%,#ad847b 60%,#554e65 100%);
+  border-right-color:rgba(55,41,54,.22);
+}
+body.page-calendar.p30-calendar-week-active .p30-week-times span {font-size:12px;color:#fff4e9;text-shadow:0 1px 3px rgba(25,15,25,.24);}
+body.page-calendar.p30-calendar-week-active .p30-week-times span:first-child {top:8px!important;}
+body.page-calendar.p30-calendar-week-active .p30-week-times span.is-end {top:calc(18 * var(--p30-hour-px))!important;}
+body.page-calendar.p30-calendar-week-active .p30-week-lane.is-today {box-shadow:inset 0 0 0 2px rgba(255,226,192,.22);}
+body.page-calendar.p30-calendar-week-active .p30-week-lane.is-drop-target {box-shadow:inset 0 0 0 3px rgba(253,235,207,.75);}
+body.page-calendar.p30-calendar-week-active .p30-week-day-name.is-today {box-shadow:inset 0 -3px #ffd6ad;}
+body.page-calendar.p30-calendar-week-active .p30-week-scroll {scroll-behavior:auto;}
+.p30-week-nowline {position:absolute;left:var(--p30-time-width);right:0;height:2px;pointer-events:none;z-index:6;background:rgba(255,250,228,.96);box-shadow:0 0 0 1px rgba(78,50,70,.37),0 0 9px rgba(255,229,184,.72);}
+.p30-week-nowline::before {content:"";position:absolute;left:var(--p30-today-center);top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:#fff8df;border:2px solid #B9797A;box-shadow:0 0 0 2px rgba(255,245,218,.45);}
+/* In Fit, brief entries become clickable coloured bars instead of unreadable text. */
+body.page-calendar.p30-calendar-week-active .p30-week-board.p30-zoom-fit .p30-schedule-event {border-radius:5px;padding:3px 5px;gap:1px;min-height:0;}
+body.page-calendar.p30-calendar-week-active .p30-week-board.p30-zoom-fit .p30-schedule-event span:not(.p30-event-resize) {display:none;}
+body.page-calendar.p30-calendar-week-active .p30-week-board .p30-schedule-event.is-compact {min-height:0!important;padding:0 2px!important;gap:0;overflow:hidden;}
+body.page-calendar.p30-calendar-week-active .p30-week-board .p30-schedule-event.is-compact strong,
+body.page-calendar.p30-calendar-week-active .p30-week-board .p30-schedule-event.is-compact span:not(.p30-event-resize) {display:none!important;}
+body.page-calendar.p30-calendar-week-active .p30-week-board .p30-schedule-event.is-compact .p30-event-resize {display:none;}
+body.page-calendar.p30-calendar-week-active .p30-week-board.p30-zoom-fit .p30-schedule-event strong {font-size:11px;line-height:1.2;}
+body.page-calendar.p30-calendar-week-active .p30-week-board.p30-zoom-standard .p30-schedule-event strong {font-size:12px;}
+body.page-calendar.p30-calendar-week-active .p30-week-board.p30-zoom-standard .p30-schedule-event span:not(.p30-event-resize) {font-size:10px;}
+body.page-calendar.p30-calendar-week-active .p30-week-board.p30-zoom-fit .p30-event-resize {height:6px;}
+/* Harmony with the selected atmosphere, without making the nav/sidebar hard to read. */
+body.page-calendar.p30-calendar-week-active .p30-calendar-stage-card {box-shadow:0 24px 55px rgba(49,37,46,.24),inset 0 1px 0 rgba(255,239,209,.12);}
+body.page-calendar.p30-calendar-week-active .p30-calendar-sidebar-panel {border-color:rgba(245,207,181,.40);}
+body.page-calendar.p30-calendar-week-active .mineral-environment {filter:var(--p30-sky-ambient-filter,none);transition:filter .6s ease;}
+@media(max-width:1080px){.p30-sky-toolbar {gap:8px;}.p30-sky-toolbar-right {gap:7px;}}
+@media(max-width:600px){.p30-sky-toolbar-right {margin-left:0;justify-content:space-between;width:100%;}.p30-sky-select summary {min-height:35px;}.p30-day-remaining {font-size:11px;}.p30-zoom-controls button {padding:7px 10px;}}
+@media(prefers-reduced-motion:reduce){body.page-calendar.p30-calendar-week-active .mineral-environment {transition:none;}}

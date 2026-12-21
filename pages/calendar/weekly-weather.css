@@ -1,0 +1,82 @@
+/* Realistic daylight tinting and low-contrast weather motion. */
+body.page-calendar.p30-calendar-week-active .p30-week-board {background:#293a4c;}
+body.page-calendar.p30-calendar-week-active .p30-week-times {
+  background:linear-gradient(to bottom,#34475b 0%,#8298aa 20%,#c5d0d8 44%,#97a8b5 70%,#35465a 100%);
+}
+body.page-calendar.p30-calendar-week-active .p30-week-times span {
+  color:#f6fbff;text-shadow:0 1px 3px rgba(22,36,53,.55);
+}
+body.page-calendar.p30-calendar-week-active .p30-week-lane {
+  background-image:repeating-linear-gradient(to bottom,rgba(28,44,61,.20) 0,rgba(28,44,61,.20) 1px,transparent 1px,transparent calc(var(--p30-hour-px) * 2)),var(--p30-sky-gradient);
+  border-right-color:rgba(35,57,74,.24);
+}
+/* Old colour layer fades away while new date/weather gradient appears. */
+.p30-sky-fade {position:absolute;inset:0;z-index:1;opacity:1;pointer-events:none;transition:opacity .86s ease;}
+.p30-sky-weather-layer,.p30-sky-particles {
+  position:absolute;z-index:1;pointer-events:none;
+  top:var(--p30-heading-height);left:var(--p30-time-width);right:0;
+  width:calc(100% - var(--p30-time-width));height:calc(var(--p30-hour-px) * 18);
+}
+.p30-sky-weather-layer {opacity:0;transition:opacity .85s ease;}
+/* Stronger ambient effects: substantially visible but still below activity cards. */
+.p30-week-board[data-p30-weather="sunny"] .p30-sky-weather-layer {
+  opacity:.82;
+  background:
+    radial-gradient(ellipse 65% 21% at 37% 24%,rgba(255,255,246,.58),transparent 91%),
+    radial-gradient(ellipse 36% 47% at 70% 48%,rgba(247,252,255,.29),transparent 87%),
+    linear-gradient(117deg,transparent 14%,rgba(255,252,230,.21) 34%,transparent 55%,rgba(255,255,250,.12) 74%,transparent 90%);
+  animation:p30-sky-sunlight 13s ease-in-out infinite alternate;
+}
+.p30-week-board[data-p30-weather="cloudy"] .p30-sky-weather-layer {
+  opacity:.76;
+  background:
+    radial-gradient(ellipse 68% 23% at 14% 24%,rgba(241,248,252,.55),transparent 90%),
+    radial-gradient(ellipse 57% 30% at 79% 50%,rgba(78,101,121,.25),transparent 88%),
+    radial-gradient(ellipse 52% 16% at 37% 80%,rgba(236,244,246,.32),transparent 90%);
+  animation:p30-sky-clouds 17s ease-in-out infinite alternate;
+}
+.p30-week-board[data-p30-weather="snowy"] .p30-sky-weather-layer {
+  opacity:.59;
+  background:
+    radial-gradient(ellipse 60% 26% at 40% 35%,rgba(243,252,255,.27),transparent 85%),
+    linear-gradient(105deg,rgba(231,244,254,.15),transparent 63%,rgba(255,255,255,.17));
+}
+.p30-week-board[data-p30-weather="rainy"] .p30-sky-weather-layer {
+  opacity:.54;
+  background:
+    linear-gradient(110deg,rgba(38,59,77,.25),transparent 52%,rgba(54,73,91,.18)),
+    radial-gradient(ellipse 48% 24% at 75% 28%,rgba(206,225,238,.14),transparent 88%);
+}
+.p30-week-board[data-p30-weather="night"] .p30-sky-weather-layer {
+  opacity:.16;
+  background:radial-gradient(ellipse 70% 30% at 80% 80%,rgba(116,145,175,.24),transparent);
+}
+.p30-week-board.p30-weather-static .p30-sky-weather-layer {animation:none!important;}
+@keyframes p30-sky-sunlight {
+  0%{transform:translate3d(-3%,0,0) scale(1);filter:brightness(.86)}
+  100%{transform:translate3d(3%,0,0) scale(1.025);filter:brightness(1.18)}
+}
+@keyframes p30-sky-clouds {
+  0%{transform:translate3d(-7%,0,0) scale(1.02);filter:brightness(.93)}
+  100%{transform:translate3d(7%,0,0) scale(1.07);filter:brightness(1.05)}
+}
+.p30-sky-effects-button {
+  font:600 11px/1 'Space Grotesk',system-ui,sans-serif;
+  color:#e2eaf1;background:rgba(83,110,132,.20);
+  border:1px solid rgba(178,200,216,.30);border-radius:11px;
+  padding:10px 11px;min-height:37px;cursor:pointer;
+}
+.p30-sky-effects-button:hover {background:rgba(133,161,181,.25);}
+.p30-sky-effects-button[aria-pressed="false"] {color:#b8c3ce;background:rgba(57,67,77,.18);}
+.p30-sky-effects-button:disabled {opacity:.58;cursor:not-allowed;}
+body.page-calendar.p30-calendar-week-active .p30-week-lane.is-today {box-shadow:inset 0 0 0 2px rgba(200,224,233,.34);}
+body.page-calendar.p30-calendar-week-active .p30-week-day-name.is-today {box-shadow:inset 0 -3px #bbd7e8;}
+body.page-calendar.p30-calendar-week-active .p30-week-nowline {
+  background:rgba(239,249,255,.95);box-shadow:0 0 0 1px rgba(35,60,82,.40),0 0 8px rgba(224,242,252,.50);
+}
+body.page-calendar.p30-calendar-week-active .p30-week-nowline::before {background:#f5fafb;border-color:#537995;}
+@media (prefers-reduced-motion: reduce){
+  .p30-sky-fade,.p30-sky-weather-layer{transition:none!important;animation:none!important;}
+  .p30-sky-particles{display:none!important;}
+}
+@media (max-width:600px){.p30-sky-effects-button{font-size:11px;padding:9px 10px;min-height:35px;}}

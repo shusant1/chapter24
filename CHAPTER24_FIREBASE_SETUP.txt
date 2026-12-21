@@ -1,0 +1,90 @@
+CHAPTER24 · PRIVATE MULTI-DEVICE SYNC (FREE FIREBASE SPARK PLAN)
+==============================================================
+
+Before anything else: keep your current browser/site data. Download a Chapter24
+backup first. This update does NOT migrate your data unless you sign in.
+
+1. Go to https://console.firebase.google.com/ and create a Firebase project.
+   Select SPARK (free). Do not enable Google Cloud billing. Analytics is optional.
+
+2. In Project Overview, click </> (Add app > Web), give it a name (Chapter24).
+   No Firebase Hosting setup is needed; GitHub Pages still hosts the website.
+
+3. In Firebase Console > Authentication > Sign-in method, enable GOOGLE.
+   Set the support email if prompted.
+   In Authentication > Settings > Authorized domains, add the domain hosting
+   your site (e.g. YOURNAME.github.io). Use ONLY the host, not /project30/.
+   To test on localhost, also add localhost explicitly; new Firebase projects
+   no longer automatically authorize localhost.
+
+4. In Firebase Console > Build > Firestore Database, create a database.
+   Select production mode. Use one database (the free-plan allowance).
+   In Firestore > Rules, replace the rules with FIRESTORE_RULES.txt and Publish.
+   NEVER enable open or test-mode rules on a public website.
+
+5. CONFIGURATION ALREADY ADDED FOR YOU.
+   shared/chapter24-firebase-config.js is filled in for the web app in your
+   Firebase project "chapter24-da061". No editing, npm or CLI required.
+   These are PUBLIC web-app identifiers, not passwords. Never place a
+   Firebase service-account/private-key JSON in GitHub Pages.
+
+6. MERGE the contents of this ZIP with your CURRENT Chapter24 website folder,
+   replacing matching files, then publish the finished site to GitHub Pages.
+   The live GitHub Pages site must contain shared/chapter24-firebase-config.js
+   and shared/chapter24-sync.js. Signing in cannot be tested from an ordinary
+   file:// URL; use the hosted HTTPS website (or a local HTTP server).
+   Ensure that Authentication > Google is enabled, shusant1.github.io is an
+   authorized domain, and the Firestore rules are published.
+   When ready, click "Connect" at the top right, then "Continue with Google".
+   Sign in using your own Google account on EACH device.
+
+7. First device: your existing local Chapter24 records will upload when the
+   cloud is empty. Leave the page open with Internet until it reads "Synced".
+   Second/new device: your records download automatically after sign-in.
+
+8. If a device already has DIFFERENT saved records, Chapter24 will ask whether
+   to keep the cloud versions or the device versions. Download the device
+   backup first. Different keys merge; SAME-key conflicts require a choice.
+
+9. Open the site from the same GitHub Pages URL on every device. A different
+   site origin, private browsing, or opening index.html as a file:// document
+   has a different local browser storage area. Browser data stays available
+   offline; cloud changes sync once online again.
+
+FREE PLAN / LIMITS
+- Keep Spark (free), with no billing account. If quota is exceeded, cloud sync
+  may stop until the quota resets; your local edits remain available.
+- You can see quota in Firebase Console > Firestore > Usage.
+- Google authentication and the default Firestore database should be ample
+  for a single user's modest personal website, but free tiers may change.
+
+PRIVACY / SAFETY
+- The GitHub Pages CODE remains public. The user's personal data is NOT stored
+  in GitHub: it is stored in browser localStorage and protected Firestore docs.
+- Each user's Firestore records are under users/{their UID}/entries/ and the
+  rules deny access to other users. Test the rules after publishing.
+- Signing out leaves the local copy on that device. To remove sensitive data
+  from a shared device, choose "Clear this device & sign out" in the sync menu.
+- Chapter24 never uploads active Focus timers, timers' live state, sound prefs,
+  the current view, or visual preferences. Completed Focus history DOES sync.
+- Cloud records > ~780 KB of UTF-8 data (for example, a massive Notes
+  library) are kept LOCALLY only and trigger a warning. Export backups often.
+- Updating the same saved key simultaneously on two offline devices can cause
+  a conflict. The app pauses that record and asks which version to keep.
+- Do not use GitHub Pages as a password-protected private website: it is public
+  hosting. These Firebase rules protect stored data, not the webpage itself.
+
+ROLLBACK
+- Restore the prior files or remove chapter24-sync CSS/JS and config links.
+- All original Chapter24 localStorage data keys are unchanged by this patch.
+- Cloud records are not automatically deleted if you uninstall the patch.
+
+FILES IN MODULAR PATCH
+  index.html, today.html, focus.html, notes.html, analytics.html, chapter.html
+  shared/chapter24-firebase-config.js  [new, preconfigured for your project]
+  shared/chapter24-sync.js             [new]
+  shared/chapter24-sync.css            [new]
+  FIRESTORE_RULES.txt                  [new]
+  CHAPTER24_FIREBASE_SETUP.txt         [new]
+
+No GitHub upload or Firebase project creation is performed by this update.

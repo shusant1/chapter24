@@ -1,0 +1,21 @@
+/* Project30 page identities. Each page keeps its original moving layers.
+   Calendar: muted sage | Today: blue-grey | Analytics: warm sand | Chapter: paper. */
+body.page-calendar:not(.page-today) .mineral-environment {
+  background:linear-gradient(130deg,#ccd5c7 0%,#b6c8c2 51%,#a6b8bd 100%);
+}
+body.page-today.calendar-kinetic {background:#bdc5d4;}
+body.page-today .mineral-environment {
+  background:linear-gradient(125deg,#d9dbe5 0%,#b9c6d5 50%,#b0bbc9 100%);
+}
+body.page-today .mineral-layer-stone span {opacity:.67;}
+body.page-today .mineral-layer-blue span {background:radial-gradient(ellipse at 52% 48%,rgba(116,143,179,.70),rgba(136,155,187,.42) 55%,transparent 78%);}
+body.page-today .mineral-layer-teal span {background:radial-gradient(ellipse at 48% 45%,rgba(111,149,166,.60),rgba(141,176,178,.37) 55%,transparent 79%);}
+body.page-today .mineral-layer-amber span {opacity:.3;}
+body.page-today .mineral-layer-sage span {opacity:.38;}
+body.page-today .mineral-vignette {background:radial-gradient(ellipse 95% 100% at 50% 42%,transparent 45%,rgba(53,66,94,.12) 100%);}
+body.page-analytics .blur-environment {
+  background:radial-gradient(ellipse 80% 85% at 3% 4%,#e9d9c1,transparent 78%),linear-gradient(128deg,#e6d1b6 0%,#d1bfaa 54%,#a7b1b7 100%);
+}
+body.page-chapter .chapter-atmosphere {
+  background:radial-gradient(ellipse 50% 65% at 3% 6%,#f9f4e6,transparent 80%),linear-gradient(125deg,#ece7dc 0%,#e5e2d9 54%,#d8dad6 100%);
+}

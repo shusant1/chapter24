@@ -1,0 +1,53 @@
+/* Optional six-week activity snapshot in Analytics. */
+.p30-analytics-week-card {margin-top:16px;padding:22px;}
+.p30-analytics-week-card>h2 {font-size:17px;margin:0 0 13px;}
+.p30-analytics-week-card>a {display:inline-flex;margin-bottom:20px;}
+.p30-analytics-week-row {padding:17px 0;border-top:1px solid rgba(240,245,233,.12);}
+.p30-analytics-week-row>strong {font-size:13px;}
+.p30-analytics-week-row>small,.p30-week-analytics-muted {color:#aec6c4;font-size:11px;}
+.p30-analytics-week-bars {display:flex;gap:12px;align-items:stretch;height:115px;margin:12px 0 8px;}
+.p30-analytics-week-col {flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0;}
+.p30-analytics-week-bar {width:min(100%,45px);max-height:88px;border-radius:6px 6px 2px 2px;min-height:2px;}
+.p30-analytics-week-label {font-size:9px;color:#bdd1d2;}
+@media(max-width:560px){.p30-analytics-week-card {padding:14px;}.p30-analytics-week-bars {gap:7px;}}
+
+
+/* Chapter24 Analytics / Week: readable typography on warm light cards. */
+body.page-analytics .p30-analytics-tabs button {font-size:13.5px;line-height:1.35;padding:11px 15px;}
+body.page-analytics #p30-tab-week .p30-panel {padding:23px 24px;}
+body.page-analytics #p30-tab-week .p30-label {
+  font-size:13px;line-height:1.45;letter-spacing:.095em;color:#565D58;
+}
+body.page-analytics #p30-tab-week .p30-stats strong {font-size:clamp(30px,3.1vw,38px);}
+body.page-analytics #p30-tab-week .p30-analytics-week-card>h2 {
+  font-size:20px;line-height:1.35;letter-spacing:-.015em;color:#2B3735;
+}
+body.page-analytics #p30-tab-week .p30-analytics-week-card>a {
+  font-size:13px;line-height:1.4;padding:10px 14px;
+}
+body.page-analytics #p30-tab-week .p30-analytics-week-row>strong {
+  font-size:16px;line-height:1.4;color:#2B3836;
+}
+body.page-analytics #p30-tab-week .p30-analytics-week-row>small,
+body.page-analytics #p30-tab-week .p30-week-analytics-muted {
+  display:block;font-size:13px;line-height:1.5;color:#535B57;
+}
+body.page-analytics #p30-tab-week .p30-analytics-week-bars {height:132px;gap:12px;margin:14px 0 10px;}
+body.page-analytics #p30-tab-week .p30-analytics-week-bar {max-height:98px;}
+body.page-analytics #p30-tab-week .p30-analytics-week-label {
+  font-size:12.5px;line-height:1.2;font-weight:600;color:#4B5B58;
+}
+@media(max-width:600px){
+  body.page-analytics #p30-tab-week .p30-panel {padding:18px;}
+  body.page-analytics #p30-tab-week .p30-analytics-week-card>h2 {font-size:18px;}
+  body.page-analytics #p30-tab-week .p30-analytics-week-bars {gap:5px;}
+  body.page-analytics #p30-tab-week .p30-analytics-week-label {font-size:11.5px;}
+  body.page-analytics .p30-analytics-tabs button {font-size:12.5px;padding:10px 12px;}
+}
+/* Keep the active Analytics tab obvious even when switching from Overview. */
+body.page-analytics .p30-analytics-tabs button[aria-selected="true"] {
+  background:#31554D!important;color:#FFF!important;border-color:#31554D!important;
+}
+body.page-analytics .p30-analytics-tabs button[aria-selected="false"] {
+  background:rgba(252,244,230,.76)!important;color:#455350!important;border-color:rgba(74,91,82,.28)!important;
+}
