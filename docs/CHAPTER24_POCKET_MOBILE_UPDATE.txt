@@ -1,0 +1,57 @@
+CHAPTER24 POCKET — FINAL MOBILE WEB UPDATE
+==========================================
+
+WHAT YOU GET
+- Mobile navigation dock: Today, Plan, Focus, Notes, More.
+- A schedule-first Today view; the strict Today checklist stays underneath.
+- Day / Week / Month mobile planner. The desktop 7-column timetable stays.
+- Large, readable activity cards and Complete / Missed actions, with Undo.
+- Quick block creation with interest, day, start time and duration presets.
+- Tools sheet for your existing Interests, Balance, Templates and planning.
+- Mobile-optimized Notes, Focus, Analytics, Growth, and Chapter layouts.
+- Phone-friendly action sheets, safe-area spacing, and lighter animations.
+- Newly installed PWA opens Today; existing installs can update on relaunch.
+
+INSTALL ON YOUR EXISTING GITHUB WEBSITE
+1. Download this ZIP on your PC. Extract it.
+2. Open your existing GitHub repository: https://github.com/shusant1/chapter24
+3. From the MAIN branch, choose Add file > Upload files.
+4. Drag the *contents* of the extracted ZIP (including the shared and pages
+   folders) into the root of the GitHub repository. Replace same-path files.
+5. Commit to main. DO NOT delete old files or place an extra parent folder
+   inside the repository.
+6. On your Pixel, fully close the installed Chapter24 app and reopen it after
+   GitHub Pages deploys. If an old screen is cached, open Chapter24 in Chrome,
+   reload the site once, then relaunch the installed app.
+
+WHAT STAYS THE SAME
+- Your desktop interface and seven-column weekly timetable.
+- Existing localStorage data keys, planned blocks, history and locked results.
+- Firebase project, sign-in, Firestore rules and automatic synchronization.
+- Notes, strict Today outcomes, Focus timers and Analytics calculations.
+- No new login or manual data import is necessary for the same Google account.
+
+IMPORTANT
+- Don't clear browser data or uninstall your old app until the sync indicator
+  says 'Synced'. Download a backup if you want extra protection.
+- The Chrome installable app uses the same origin and Firebase identity.
+- Running Focus timers remain local to each device, as before.
+- This patch was tested in Chromium browser simulations (360, 393, 412, 480,
+  760, and 1024 px) plus desktop. Real Pixel 10a PWA installation and Google
+  sign-in must be confirmed on the phone after deploying.
+- If you want to roll back, restore previous versions of the files in this ZIP.
+
+UPDATED FILES
+  index.html
+  today.html
+  focus.html
+  notes.html
+  analytics.html
+  chapter.html
+  pages/calendar/weekly-planner.js
+  pages/calendar/script.js
+  service-worker.js
+  manifest.webmanifest
+  shared/chapter24-mobile.css (NEW)
+  shared/chapter24-mobile.js (NEW)
+  docs/CHAPTER24_POCKET_MOBILE_UPDATE.txt (THIS FILE)

@@ -3,7 +3,7 @@
  * Firebase records, Google sign-in and API calls are never cached here.
  * To update this cache in a future deployment, increment CACHE_VERSION. */
 'use strict';
-const CACHE_VERSION = 'chapter24-app-v1';
+const CACHE_VERSION = 'chapter24-app-v2';
 const PRECACHE = [
   "./analytics.html",
   "./assets/icons/chapter24-192.png",
@@ -53,6 +53,8 @@ const PRECACHE = [
   "./pages/today/today.css",
   "./pages/today/today.js",
   "./shared/chapter24-brand.css",
+  "./shared/chapter24-mobile.css",
+  "./shared/chapter24-mobile.js",
   "./shared/chapter24-firebase-config.js",
   "./shared/chapter24-pwa.js",
   "./shared/chapter24-sync.css",

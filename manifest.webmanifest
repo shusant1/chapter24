@@ -1,9 +1,9 @@
 {
   "id": "./",
-  "name": "Chapter24 — Your Space",
+  "name": "Chapter24 \u2014 Your Space",
   "short_name": "Chapter24",
-  "description": "Your personal calendar, focus, notes, and progress — synced across devices.",
-  "start_url": "./index.html",
+  "description": "Your personal calendar, focus, notes, and progress \u2014 synced across devices.",
+  "start_url": "./today.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#e7e6dc",

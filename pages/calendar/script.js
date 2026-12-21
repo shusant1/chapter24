@@ -97,7 +97,7 @@
       for(const m of weekly.manual)dayList.append(labelled("li", `${m.title} · ${m.minutes}m (recorded)`));
       if(!weekly.blocks.length&&!weekly.manual.length)dayList.append(labelled("li", "No weekly activities for this date."));
       section.append(dayList);
-      const view=labelled("button", "See this week", "p30-button p30-button-outline");view.type="button";
+      const view=labelled("button", matchMedia("(max-width: 760px)").matches ? "See this day" : "See this week", "p30-button p30-button-outline");view.type="button";view.dataset.ch24MobileDay=date;
       view.addEventListener("click",()=>{dialog.close();window.P30WeekUI?.showWeek(date);});
       section.append(view);dialog.append(section);
     }

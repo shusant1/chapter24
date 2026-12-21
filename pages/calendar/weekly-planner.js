@@ -74,9 +74,10 @@
     $('p30-view-month').setAttribute('aria-pressed',view==='month');$('p30-view-week').setAttribute('aria-pressed',view==='week');
     $('p30-month-view').hidden=view!=='month';$('p30-week-view').hidden=view!=='week';
     $('p30-calendar-heading').textContent=view==='week'?'Every Hour is the same':'Month Overview';
-    if(view==='week'){$('month-label').textContent=titleWeek();renderTimetable();updateCountdown();}
+    if(view==='week'){$('month-label').textContent=titleWeek();if(!matchMedia('(max-width:760px)').matches)renderTimetable();updateCountdown();}
     else {$('month-label').textContent=new Date(`${C.month()}-01T12:00:00`).toLocaleDateString(undefined,{month:'long',year:'numeric'});}
     renderFlex();renderBalance();renderCapacity();renderAreas();renderTemplates();activePanel(panel);
+    window.dispatchEvent(new CustomEvent("ch24:week-render"));
   }
   function renderTimetable(){
     const board=$('p30-week-board'),scroll=$('p30-week-scroll'),prevTop=scroll.scrollTop,prevLeft=scroll.scrollLeft;
@@ -248,7 +249,7 @@
     if(current!==now){now=current;if(isWeek())render();}
     updateCountdown();if(isWeek()){updateNowline();const minute=Sky.formatToronto(new Date()).minute;if(minute!==lastStatusMinute){lastStatusMinute=minute;if(!dlg.open)refreshOutcomePaint();}}
   },15000);
-  window.addEventListener('resize',()=>{if(isWeek()&&zoom==='fit')renderTimetable();});
+  window.addEventListener('resize',()=>{if(isWeek()&&zoom==='fit'&&!matchMedia('(max-width:760px)').matches)renderTimetable();});
 
   function renderFlex(){
     const el=$('p30-flex-list'),items=W.getWeek(date).blocks.filter(b=>b.type==='flex');
@@ -492,6 +493,7 @@ dlg.querySelector('.p30-week-form-body').append(extra);
     },item?()=>W.deleteManual(item.id):null);
   }
   function saveTemplate(){const name=prompt('Template name (for example, Normal Week or Busy Week):');if(name===null)return;run(()=>W.saveTemplate(date,name));}
+  Object.assign(window.P30WeekUI,{openBlock,openBlockActions,openDuplicate,openInterest,activePanel,switchView});
   $('p30-view-month').addEventListener('click',()=>switchView('month'));
   $('p30-view-week').addEventListener('click',()=>switchView('week'));
   document.querySelectorAll('[data-week-tab]').forEach(btn=>btn.addEventListener('click',()=>activePanel(btn.dataset.weekTab)));
