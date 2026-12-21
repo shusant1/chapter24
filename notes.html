@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b9c9c0">
+  <meta name="description" content="Chapter24 Notes — ideas, thoughts, and things worth keeping.">
+  <title>Notes · Chapter24</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="shared/styles.css">
+  <link rel="stylesheet" href="pages/calendar/titanium-dune.css">
+  <link rel="stylesheet" href="pages/calendar/calendar-kinetic.css">
+  <link rel="stylesheet" href="pages/today/today.css">
+  <link rel="stylesheet" href="pages/today/today-layout.css">
+  <link rel="stylesheet" href="shared/page-backgrounds.css">
+  <link rel="stylesheet" href="pages/notes/notes.css">
+  <script src="shared/theme-variants.js" defer></script>
+  <script src="shared/shared.js" defer></script>
+  <script src="shared/project30-data.js" defer></script>
+  <script src="shared/project30-bridge.js" defer></script>
+  <script src="shared/project30-focus.js" defer></script>
+  <script src="shared/project30-alerts.js" defer></script>
+  <script src="shared/project30-notes.js" defer></script>
+  <script src="pages/calendar/calendar-kinetic.js" defer></script>
+  <script src="pages/notes/notes.js" defer></script>
+  <link rel="stylesheet" href="shared/project30-nav-colors.css">
+  <link rel="stylesheet" href="shared/chapter24-brand.css">
+</head>
+<body class="page-calendar calendar-living calendar-kinetic page-notes">
+  <div class="mineral-environment" aria-hidden="true">
+    <div class="mineral-layer mineral-layer-stone" data-depth=".30"><span></span></div>
+    <div class="mineral-layer mineral-layer-blue" data-depth=".80"><span></span></div>
+    <div class="mineral-layer mineral-layer-teal" data-depth="-.65"><span></span></div>
+    <div class="mineral-layer mineral-layer-amber" data-depth=".48"><span></span></div>
+    <div class="mineral-layer mineral-layer-sage" data-depth="-.35"><span></span></div>
+    <div class="mineral-ribbon"></div><div class="mineral-light"></div>
+    <div class="mineral-grain"></div><div class="mineral-vignette"></div>
+  </div>
+  <div class="arrival-screen" aria-hidden="true"></div>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="index.html"><img src="assets/images/logo.svg" alt="" class="brand-emblem"><span class="brand-type"><span class="brand-name">CHAPTER<strong>24</strong></span></span></a>
+      <nav class="page-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Coming Time</a>
+        <a class="nav-link" href="today.html">Today</a>
+        <a class="nav-link" href="focus.html">Focus</a>
+        <a class="nav-link active" aria-current="page" href="notes.html">Notes</a>
+        <a class="nav-link" href="analytics.html">Analytics</a>
+        <a class="nav-link" href="chapter.html">Chapter</a>
+      </nav>
+    </header>
+
+    <main class="main-content notes-main">
+      <div class="p30-heading notes-heading">
+        <div><p class="p30-eyebrow">YOUR WORKSPACE</p><h1>Notes<span class="p30-period">.</span></h1><p id="notes-date" class="p30-subtitle">—</p></div>
+        <span id="notes-total" class="p30-day-indicator">0 saved</span>
+      </div>
+      <div id="notes-message" class="p30-notice" role="status" aria-live="polite" hidden></div>
+
+      <div class="p30-workspace notes-workspace">
+        <div class="p30-stage">
+          <section id="notes-view-inbox" class="notes-view" role="tabpanel" aria-labelledby="notes-tab-inbox" hidden>
+            <div class="notes-surface notes-surface-inbox">
+              <div class="p30-view-head"><div><p class="p30-label">01 / CAPTURE</p><h2>Inbox</h2></div><button type="button" class="notes-quiet-btn" data-open="capture">+ Capture</button></div>
+              <div id="notes-inbox-list" class="notes-list"></div>
+            </div>
+          </section>
+          <section id="notes-view-library" class="notes-view" role="tabpanel" aria-labelledby="notes-tab-library" hidden>
+            <div class="notes-surface notes-surface-library">
+              <div class="p30-view-head"><div><p class="p30-label">02 / COLLECTION</p><h2>Library</h2></div><button type="button" class="notes-quiet-btn" data-open="compose">+ New note</button></div>
+              <label for="notes-search" class="p30-sr-only">Search notes</label>
+              <input id="notes-search" class="notes-search" type="search" placeholder="Search notes…" autocomplete="off">
+              <div id="notes-library-list" class="notes-list"></div>
+            </div>
+          </section>
+          <section id="notes-view-pinned" class="notes-view" role="tabpanel" aria-labelledby="notes-tab-pinned" hidden>
+            <div class="notes-surface notes-surface-pinned">
+              <div class="p30-view-head"><div><p class="p30-label">03 / IMPORTANT</p><h2>Pinned</h2></div></div>
+              <div id="notes-pinned-list" class="notes-list"></div>
+            </div>
+          </section>
+          <section id="notes-view-capture" class="notes-view" role="tabpanel" aria-labelledby="notes-tab-capture" hidden>
+            <div class="notes-surface notes-surface-capture">
+              <div class="p30-view-head"><div><p class="p30-label">04 / QUICK</p><h2>Capture</h2></div></div>
+              <form id="notes-capture-form" class="notes-editor-form">
+                <label class="p30-sr-only" for="notes-capture-body">Write a quick thought</label>
+                <textarea id="notes-capture-body" maxlength="1000" rows="6" required placeholder="An idea worth saving…"></textarea>
+                <button type="submit" class="notes-primary-btn">Save to Inbox <span aria-hidden="true">↗</span></button>
+              </form>
+            </div>
+          </section>
+          <section id="notes-view-daynote" class="notes-view" role="tabpanel" aria-labelledby="notes-tab-daynote" hidden>
+            <div class="notes-surface notes-surface-daynote">
+              <div class="p30-view-head"><div><p class="p30-label">TODAY / TEMPORARY</p><h2>24h note</h2></div></div>
+              <div class="notes-daynote-editor">
+                <label class="p30-sr-only" for="notes-daynote-body">Temporary note for today</label>
+                <textarea id="notes-daynote-body" maxlength="8000" rows="11" placeholder="Write something for today…" spellcheck="true"></textarea>
+                <div class="notes-daynote-bottom"><span class="notes-daynote-expiry">Clears at midnight</span><span id="notes-daynote-status" class="notes-daynote-status" role="status" aria-live="polite">Autosaved</span><button type="button" id="notes-daynote-clear" class="notes-quiet-btn">Clear</button></div>
+              </div>
+            </div>
+          </section>
+          <section id="notes-view-compose" class="notes-view" role="tabpanel" aria-labelledby="notes-tab-compose" hidden>
+            <div class="notes-surface notes-surface-compose">
+              <div class="p30-view-head"><div><p class="p30-label">05 / WRITE</p><h2>New note</h2></div></div>
+              <form id="notes-compose-form" class="notes-editor-form">
+                <label for="notes-new-title">Title <span class="notes-muted">(optional)</span></label>
+                <input id="notes-new-title" maxlength="120" placeholder="Give it a name">
+                <label class="p30-sr-only" for="notes-new-body">Note text</label>
+                <textarea id="notes-new-body" maxlength="8000" rows="11" placeholder="Start writing…"></textarea>
+                <button type="submit" class="notes-primary-btn">Save note <span aria-hidden="true">↗</span></button>
+              </form>
+            </div>
+          </section>
+          <section id="notes-view-editor" class="notes-view" role="tabpanel" aria-labelledby="notes-tab-editor" hidden>
+            <div class="notes-surface notes-surface-editor">
+              <div class="p30-view-head"><div><p class="p30-label">06 / NOTE</p><h2>Edit note</h2></div><button type="button" class="notes-quiet-btn" id="notes-back">← Back</button></div>
+              <form id="notes-edit-form" class="notes-editor-form">
+                <label for="notes-edit-title">Title <span class="notes-muted">(optional)</span></label>
+                <input id="notes-edit-title" maxlength="120" placeholder="Untitled">
+                <label class="p30-sr-only" for="notes-edit-body">Note text</label>
+                <textarea id="notes-edit-body" maxlength="8000" rows="11"></textarea>
+                <div class="notes-editor-actions"><button type="submit" class="notes-primary-btn">Save changes</button><button type="button" id="notes-pin" class="notes-quiet-btn">Pin</button><button type="button" id="notes-archive" class="notes-quiet-btn">Archive</button></div>
+                <div class="notes-to-task"><span class="notes-muted" id="notes-task-state">Convert to Today</span><div><button type="button" id="notes-to-required" class="notes-quiet-btn">Commitment</button><button type="button" id="notes-to-optional" class="notes-quiet-btn">Optional task</button></div></div>
+                <div class="notes-editor-footer"><small id="notes-meta"></small><button type="button" id="notes-delete" class="notes-delete">Delete note</button></div>
+              </form>
+            </div>
+          </section>
+          <section id="notes-view-archive" class="notes-view" role="tabpanel" aria-labelledby="notes-tab-archive" hidden>
+            <div class="notes-surface notes-surface-archive">
+              <div class="p30-view-head"><div><p class="p30-label">07 / STORED</p><h2>Archive</h2></div></div>
+              <div id="notes-archive-list" class="notes-list"></div>
+            </div>
+          </section>
+        </div>
+        <aside class="p30-rail notes-rail" aria-label="Notes sections">
+          <div class="p30-rail-header"><span class="p30-label">WORKSPACE</span><span class="p30-rail-marker" aria-hidden="true">●</span></div>
+          <nav class="p30-rail-nav" role="tablist" aria-label="Notes workspace sections" aria-orientation="vertical">
+            <button type="button" class="p30-rail-item" id="notes-tab-inbox" data-view="inbox" role="tab" aria-selected="false" aria-controls="notes-view-inbox"><span class="p30-rail-icon">▤</span><span class="p30-rail-text">Inbox</span><small id="notes-inbox-count"></small></button>
+            <button type="button" class="p30-rail-item" id="notes-tab-library" data-view="library" role="tab" aria-selected="false" aria-controls="notes-view-library"><span class="p30-rail-icon">▦</span><span class="p30-rail-text">Library</span><small id="notes-library-count"></small></button>
+            <button type="button" class="p30-rail-item" id="notes-tab-pinned" data-view="pinned" role="tab" aria-selected="false" aria-controls="notes-view-pinned" hidden><span class="p30-rail-icon">✦</span><span class="p30-rail-text">Pinned</span></button>
+            <button type="button" class="p30-rail-item" id="notes-tab-capture" data-view="capture" role="tab" aria-selected="false" aria-controls="notes-view-capture"><span class="p30-rail-icon">＋</span><span class="p30-rail-text">Capture</span></button>
+            <button type="button" class="p30-rail-item" id="notes-tab-daynote" data-view="daynote" role="tab" aria-selected="false" aria-controls="notes-view-daynote"><span class="p30-rail-icon">◷</span><span class="p30-rail-text">24h note</span></button>
+            <button type="button" class="p30-rail-item" id="notes-tab-compose" data-view="compose" role="tab" aria-selected="false" aria-controls="notes-view-compose"><span class="p30-rail-icon">✎</span><span class="p30-rail-text">New note</span></button>
+            <button type="button" class="p30-rail-item" id="notes-tab-editor" data-view="editor" role="tab" aria-selected="false" aria-controls="notes-view-editor" hidden><span class="p30-rail-icon">◇</span><span class="p30-rail-text">Editor</span></button>
+            <button type="button" class="p30-rail-item" id="notes-tab-archive" data-view="archive" role="tab" aria-selected="false" aria-controls="notes-view-archive" hidden><span class="p30-rail-icon">▱</span><span class="p30-rail-text">Archive</span></button>
+          </nav>
+          <div class="p30-rail-bottom"><a class="notes-rail-link" href="today.html">↗ &nbsp; Today</a><a class="notes-rail-link" href="focus.html">↗ &nbsp; Focus</a></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

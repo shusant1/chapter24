@@ -4,14 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e9e7df">
-  <meta name="description" content="Chapter — a place to return to when you need perspective. Part of Project 30.">
-  <title>Chapter · Project 30</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="chapter.css">
-  <script src="shared.js" defer></script>
-  <script src="chapter-preview.js" defer></script>
-  <script src="chapter.js" defer></script>
+  <meta name="description" content="Chapter — a place to return to when you need perspective. Part of Chapter24.">
+  <title>Chapter · Chapter24</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="shared/styles.css">
+  <link rel="stylesheet" href="pages/chapter/chapter.css">
+  <link rel="stylesheet" href="shared/page-backgrounds.css">
+
+  <script src="shared/shared.js" defer></script>
+  <script src="shared/project30-data.js" defer></script>
+  <script src="shared/project30-notes.js" defer></script>
+
+  <script src="shared/project30-bridge.js" defer></script>
+  <script src="shared/project30-focus.js" defer></script>
+  <script src="shared/project30-alerts.js" defer></script>
+  <script src="pages/chapter/chapter-preview.js" defer></script>
+  <script src="pages/chapter/chapter.js" defer></script>
+  <link rel="stylesheet" href="shared/project30-nav-colors.css">
+  <link rel="stylesheet" href="shared/chapter24-brand.css">
 </head>
 <body class="page-chapter">
   <div class="chapter-atmosphere" aria-hidden="true">
@@ -23,12 +33,13 @@
   </div>
   <div class="page chapter-shell">
     <header class="site-header chapter-site-header">
-      <a class="brand" data-nav-page="index.html" href="index.html" aria-label="Project 30, Calendar">
-        <img src="logo.svg" alt="" class="brand-emblem">
-        <span class="brand-type"><span class="brand-name">PROJECT <strong>30</strong></span><small>THE LONG GAME</small></span>
+      <a class="brand" data-nav-page="index.html" href="index.html" aria-label="Chapter24, Coming Time">
+        <img src="assets/images/logo.svg" alt="" class="brand-emblem">
+        <span class="brand-type"><span class="brand-name">CHAPTER<strong>24</strong></span><small>THE LONG GAME</small></span>
       </a>
       <nav class="page-nav" aria-label="Main navigation">
-        <a data-nav-page="index.html" class="nav-link" href="index.html">Calendar</a>
+        <a data-nav-page="index.html" class="nav-link" href="index.html">Coming Time</a>
+        <a class="nav-link" href="notes.html">Notes</a>
         <a data-nav-page="analytics.html" class="nav-link" href="analytics.html">Analytics</a>
         <a data-nav-page="chapter.html" class="nav-link active" aria-current="page" href="chapter.html">Chapter <span aria-hidden="true">↗</span></a>
       </nav>
@@ -36,7 +47,7 @@
     <main id="chapter-main" class="chapter-content">
       <div class="chapter-intro">
         <div class="chapter-intro-left">
-          <p class="chapter-eyebrow"><span class="chapter-eyebrow-symbol">✳</span> PROJECT 30 <span class="chapter-slash">/</span> MINDSET ARCHIVE</p>
+          <p class="chapter-eyebrow"><span class="chapter-eyebrow-symbol">✳</span> CHAPTER24 <span class="chapter-slash">/</span> MINDSET ARCHIVE</p>
           <h1>THE NEXT <em>PAGE.</em></h1>
           <p class="chapter-subline">Some words find you when you need them.</p>
         </div>
@@ -60,7 +71,7 @@
         <h2 id="spread-title" class="spread-title">The next page</h2>
         <div id="chapter-spread" class="chapter-spread layout-a" role="group" aria-label="Ten connected thoughts"></div>
         <div class="spread-footnote">
-          <span id="spread-footer-left">PROJECT 30 <span aria-hidden="true">·</span> THE STORY CONTINUES</span>
+          <span id="spread-footer-left">CHAPTER24 <span aria-hidden="true">·</span> THE STORY CONTINUES</span>
           <span id="spread-footer-right">01 / 10 <span aria-hidden="true">◇</span></span>
         </div>
       </section>

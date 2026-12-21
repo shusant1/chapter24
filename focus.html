@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bbc2cf">
+  <meta name="description" content="Chapter24 Focus — intentional sessions for concentrated work.">
+  <title>Focus · Chapter24</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="shared/styles.css">
+  <link rel="stylesheet" href="pages/calendar/titanium-dune.css">
+  <link rel="stylesheet" href="pages/calendar/calendar-kinetic.css">
+  <link rel="stylesheet" href="pages/today/today.css">
+  <link rel="stylesheet" href="pages/today/today-layout.css">
+  <link rel="stylesheet" href="shared/page-backgrounds.css">
+
+  <link rel="stylesheet" href="pages/focus/focus.css">
+  <script src="shared/theme-variants.js" defer></script>
+  <script src="shared/shared.js" defer></script>
+  <script src="shared/project30-data.js" defer></script>
+  <script src="shared/project30-notes.js" defer></script>
+
+  <script src="shared/project30-bridge.js" defer></script>
+  <script src="shared/project30-focus.js" defer></script>
+  <script src="shared/project30-week.js" defer></script>
+  <script src="shared/project30-controls.js" defer></script>
+  <script src="shared/project30-alerts.js" defer></script>
+  <script src="pages/calendar/calendar-kinetic.js" defer></script>
+  <script src="pages/focus/focus.js" defer></script>
+  <link rel="stylesheet" href="shared/project30-nav-colors.css">
+  <link rel="stylesheet" href="shared/project30-controls.css">
+  <link rel="stylesheet" href="shared/chapter24-brand.css">
+</head>
+<body class="page-calendar calendar-living calendar-kinetic page-focus">
+  <div class="mineral-environment" aria-hidden="true">
+    <div class="mineral-layer mineral-layer-stone" data-depth=".30"><span></span></div>
+    <div class="mineral-layer mineral-layer-blue" data-depth=".80"><span></span></div>
+    <div class="mineral-layer mineral-layer-teal" data-depth="-.65"><span></span></div>
+    <div class="mineral-layer mineral-layer-amber" data-depth=".48"><span></span></div>
+    <div class="mineral-layer mineral-layer-sage" data-depth="-.35"><span></span></div>
+    <div class="mineral-ribbon"></div><div class="mineral-light"></div>
+    <div class="mineral-grain"></div><div class="mineral-vignette"></div>
+  </div>
+  <div class="arrival-screen" aria-hidden="true"></div>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="index.html"><img src="assets/images/logo.svg" alt="" class="brand-emblem"><span class="brand-type"><span class="brand-name">CHAPTER<strong>24</strong></span></span></a>
+      <nav class="page-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Coming Time</a>
+        <a class="nav-link" href="today.html">Today</a>
+        <a class="nav-link active" aria-current="page" href="focus.html">Focus</a>
+        <a class="nav-link" href="notes.html">Notes</a>
+        <a class="nav-link" href="analytics.html">Analytics</a>
+        <a class="nav-link" href="chapter.html">Chapter</a>
+      </nav>
+    </header>
+
+    <main class="main-content p30-focus-main">
+      <div class="p30-heading p30-focus-heading">
+        <div><p class="p30-eyebrow">YOUR WORKSPACE</p><h1>Focus<span class="p30-period">.</span></h1><p class="p30-subtitle" id="focus-date">—</p></div>
+        <div class="p30-day-indicator"><span class="p30-live-dot" aria-hidden="true"></span><span id="focus-header-state">Ready</span></div>
+      </div>
+      <div class="p30-notice" id="focus-notice" role="status" aria-live="polite" hidden></div>
+      <div class="p30-workspace">
+        <div class="p30-stage">
+          <section class="p30-view" id="focus-view-timer" role="tabpanel" aria-labelledby="focus-nav-timer" data-view="timer">
+            <div class="p30-panel p30-work-panel focus-surface-timer">
+              <div class="p30-view-head">
+                <div><p class="p30-label">01 / SESSION</p><h2>Timer</h2></div>
+                <div class="focus-head-chips"><span id="focus-block-label" class="focus-chip" hidden></span><span id="focus-mode-label" class="focus-chip">Countdown</span></div>
+              </div>
+              <div class="focus-timer-layout">
+                <div class="focus-timer-stage">
+                <div class="focus-dial" id="focus-dial" role="timer" aria-label="Session time">
+                  <div class="focus-dial-center"><strong id="focus-time">45:00</strong><span id="focus-time-caption">READY TO START</span></div>
+                </div>
+                <div id="focus-task-label" class="focus-task-title" hidden></div>
+                <div id="focus-live-state" class="focus-live-state" aria-live="polite"></div>
+              </div>
+                <div class="focus-timer-tools">
+              <div id="focus-next-panel" class="focus-next-panel" hidden>
+                <span id="focus-next-status">Break</span>
+                <strong id="focus-next-time">05:00</strong>
+                <button id="focus-next-block" type="button" class="p30-button p30-button-primary">Start next block</button>
+              </div>
+              <form id="focus-setup" class="focus-setup">
+                <div class="focus-mode-switch" role="group" aria-label="Timer mode">
+                  <button id="focus-mode-countdown" type="button" class="focus-switch is-selected" aria-pressed="true" data-mode="countdown">Countdown</button>
+                  <button id="focus-mode-stopwatch" type="button" class="focus-switch" aria-pressed="false" data-mode="stopwatch">Stopwatch</button>
+                </div>
+                <div id="focus-duration-controls" class="focus-duration-controls">
+                  <div class="focus-presets" role="group" aria-label="Countdown duration">
+                    <button type="button" class="focus-preset" data-minutes="25">25m</button>
+                    <button type="button" class="focus-preset is-selected" data-minutes="45">45m</button>
+                    <button type="button" class="focus-preset" data-minutes="60">60m</button>
+                  </div>
+                  <label for="focus-custom-minutes" class="p30-sr-only">Custom duration in minutes</label>
+                  <input id="focus-custom-minutes" type="number" min="1" max="240" step="1" placeholder="Custom min" inputmode="numeric">
+                </div>
+                <div id="focus-block-controls" class="focus-block-controls">
+                  <label class="focus-select-label" for="focus-block-count">WORK BLOCKS</label>
+                  <div class="focus-block-row">
+                    <select id="focus-block-count" aria-label="Number of work blocks">
+                      <option value="1">Single session</option>
+                      <option value="2">2 blocks</option>
+                      <option value="3">3 blocks</option>
+                      <option value="4">4 blocks</option>
+                      <option value="5">5 blocks</option>
+                      <option value="6">6 blocks</option>
+                      <option value="7">7 blocks</option>
+                      <option value="8">8 blocks</option>
+                    </select>
+                    <label id="focus-block-break-wrap" class="focus-block-break-wrap" hidden>
+                      <span>BREAK BETWEEN BLOCKS</span>
+                      <select id="focus-block-break" aria-label="Break between blocks">
+                        <option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option>
+                      </select>
+                    </label>
+                  </div>
+                  <small>Each work block is saved. Start the next block when ready.</small>
+                </div>
+                <label class="focus-select-label" for="focus-interest-select">INTEREST <span>(WEEKLY TRACKING)</span></label>
+                <select id="focus-interest-select"><option value="">Unassigned</option></select>
+                <label class="focus-select-label" for="focus-task-select">LINK TO TASK <span>(OPTIONAL)</span></label>
+                <select id="focus-task-select"><option value="">Independent session</option></select>
+                <button type="submit" class="p30-button p30-button-primary focus-main-action">Start session <span aria-hidden="true">↗</span></button>
+              </form>
+              <div id="focus-controls" class="focus-controls" hidden>
+                <button id="focus-pause" class="p30-button focus-secondary-action" type="button">Pause</button>
+                <button id="focus-stop" class="p30-button focus-main-action" type="button">Finish session</button>
+              </div>
+              <div class="focus-alert-controls" aria-label="Focus alerts">
+                <button type="button" id="focus-sound-toggle" class="focus-alert-button">Sound: On</button>
+                <button type="button" id="focus-test-sound" class="focus-alert-button">Test sound</button>
+                <button type="button" id="focus-desktop-alerts" class="focus-alert-button">Desktop alerts</button>
+              </div>
+              <div id="focus-review" class="focus-review" hidden>
+                <div class="focus-review-head"><span aria-hidden="true">◷</span><h3>Session Review</h3></div>
+                <p>Recorded <strong id="focus-recorded-time">—</strong></p>
+                <label for="focus-actual-minutes">Actual focus time (minutes)</label>
+                <input id="focus-actual-minutes" type="number" min="1" step="0.1" inputmode="decimal">
+                <div class="focus-review-actions">
+                  <button class="p30-button p30-button-primary" id="focus-confirm-review" type="button">Confirm time</button>
+                  <button class="p30-button focus-secondary-action" id="focus-discard-review" type="button">Discard</button>
+                </div>
+              </div>
+                </div><!-- /.focus-timer-tools -->
+              </div><!-- /.focus-timer-layout -->
+            </div>
+          </section>
+
+          <section class="p30-view" id="focus-view-history" role="tabpanel" aria-labelledby="focus-nav-history" data-view="history" hidden>
+            <div class="p30-panel p30-work-panel focus-surface-history">
+              <div class="p30-view-head"><div><p class="p30-label">02 / RECORD</p><h2>History</h2></div><span id="focus-history-count" class="focus-chip"></span></div>
+              <div id="focus-history-stats" class="focus-history-stats"></div>
+              <div id="focus-history-list" class="focus-history-list"></div>
+            </div>
+          </section>
+
+          <section class="p30-view" id="focus-view-break" role="tabpanel" aria-labelledby="focus-nav-break" data-view="break" hidden>
+            <div class="p30-panel p30-work-panel focus-surface-break">
+              <div class="p30-view-head"><div><p class="p30-label">03 / REST</p><h2>Break</h2></div></div>
+              <div class="focus-break-center"><span class="focus-break-symbol" aria-hidden="true">☼</span><strong id="focus-break-time">05:00</strong><span id="focus-break-caption">Focus timer pauses during breaks.</span></div>
+              <div class="focus-break-buttons" id="focus-break-preset-buttons">
+                <button type="button" class="p30-button" data-break="5">5 min</button>
+                <button type="button" class="p30-button" data-break="10">10 min</button>
+                <button type="button" class="p30-button" data-break="15">15 min</button>
+              </div>
+              <button type="button" class="p30-button p30-button-primary focus-break-end" id="focus-break-end" hidden>Return to session</button>
+            </div>
+          </section>
+
+          <section class="p30-view" id="focus-view-notes" role="tabpanel" aria-labelledby="focus-nav-notes" data-view="notes" hidden>
+            <div class="p30-panel p30-work-panel focus-surface-notes">
+              <div class="p30-view-head"><div><p class="p30-label">04 / CAPTURE</p><h2>Session Notes</h2></div><span id="focus-note-status" class="focus-chip">Saved automatically</span></div>
+              <label class="p30-sr-only" for="focus-note">Notes for this focus session</label>
+              <textarea id="focus-note" maxlength="2000" rows="10" placeholder="Capture a thought without leaving your session..."></textarea>
+            </div>
+          </section>
+        </div>
+
+        <aside class="p30-rail focus-rail" aria-label="Focus sections">
+          <div class="p30-rail-header"><span class="p30-label">WORKSPACE</span><span class="p30-rail-marker" aria-hidden="true">●</span></div>
+          <nav class="p30-rail-nav" role="tablist" aria-label="Focus workspace sections" aria-orientation="vertical">
+            <button id="focus-nav-timer" type="button" class="p30-rail-item is-active" role="tab" aria-selected="true" aria-controls="focus-view-timer" data-panel="timer"><span class="p30-rail-icon" aria-hidden="true">◷</span><span class="p30-rail-text">Timer</span></button>
+            <button id="focus-nav-history" type="button" class="p30-rail-item" role="tab" aria-selected="false" aria-controls="focus-view-history" data-panel="history" tabindex="-1" hidden><span class="p30-rail-icon" aria-hidden="true">▤</span><span class="p30-rail-text">History</span><small id="focus-rail-history-count"></small></button>
+            <button id="focus-nav-break" type="button" class="p30-rail-item" role="tab" aria-selected="false" aria-controls="focus-view-break" data-panel="break" tabindex="-1" hidden><span class="p30-rail-icon" aria-hidden="true">☼</span><span class="p30-rail-text">Break</span></button>
+            <button id="focus-nav-notes" type="button" class="p30-rail-item" role="tab" aria-selected="false" aria-controls="focus-view-notes" data-panel="notes" tabindex="-1" hidden><span class="p30-rail-icon" aria-hidden="true">✎</span><span class="p30-rail-text">Notes</span></button>
+          </nav>
+          <div class="p30-rail-bottom"><a class="focus-rail-link" href="today.html">↗ &nbsp; Today</a><a class="focus-rail-link" href="analytics.html">↗ &nbsp; Analytics</a></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c6cbdc">
+  <meta name="description" content="Chapter24 — commitments, progress, and personal review.">
+  <title>Today · Chapter24</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="shared/styles.css">
+  <link rel="stylesheet" href="pages/calendar/titanium-dune.css">
+  <link rel="stylesheet" href="pages/calendar/calendar-kinetic.css">
+  <link rel="stylesheet" href="pages/today/today.css">
+  <link rel="stylesheet" href="pages/today/today-layout.css">
+  <link rel="stylesheet" href="shared/page-backgrounds.css">
+
+  <script src="shared/theme-variants.js" defer></script>
+  <script src="shared/shared.js" defer></script>
+  <script src="shared/project30-data.js" defer></script>
+  <script src="shared/project30-notes.js" defer></script>
+
+  <script src="shared/project30-bridge.js" defer></script>
+  <script src="shared/project30-focus.js" defer></script>
+  <script src="shared/project30-alerts.js" defer></script>
+  <script src="pages/calendar/calendar-kinetic.js" defer></script>
+  <script src="pages/today/today.js" defer></script>
+  <script src="shared/project30-controls.js" defer></script>
+  <link rel="stylesheet" href="shared/project30-nav-colors.css">
+  <link rel="stylesheet" href="shared/project30-controls.css">
+  <link rel="stylesheet" href="shared/chapter24-brand.css">
+</head>
+<body class="page-calendar calendar-living calendar-kinetic page-today">
+  <div class="mineral-environment" aria-hidden="true">
+    <div class="mineral-layer mineral-layer-stone" data-depth=".30"><span></span></div>
+    <div class="mineral-layer mineral-layer-blue" data-depth=".80"><span></span></div>
+    <div class="mineral-layer mineral-layer-teal" data-depth="-.65"><span></span></div>
+    <div class="mineral-layer mineral-layer-amber" data-depth=".48"><span></span></div>
+    <div class="mineral-layer mineral-layer-sage" data-depth="-.35"><span></span></div>
+    <div class="mineral-ribbon"></div><div class="mineral-light"></div>
+    <div class="mineral-grain"></div><div class="mineral-vignette"></div>
+  </div>
+  <div class="arrival-screen" aria-hidden="true"></div>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="index.html"><img src="assets/images/logo.svg" alt="" class="brand-emblem"><span class="brand-type"><span class="brand-name">CHAPTER<strong>24</strong></span></span></a>
+      <nav class="page-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Coming Time</a>
+        <a class="nav-link active" aria-current="page" href="today.html">Today</a>
+        <a class="nav-link" href="notes.html">Notes</a>
+        <a class="nav-link" href="analytics.html">Analytics</a>
+        <a class="nav-link" href="chapter.html">Chapter</a>
+      </nav>
+    </header>
+
+    <main class="main-content p30-today-main">
+      <div class="p30-heading">
+        <div><p class="p30-eyebrow">YOUR WORKSPACE</p><h1>Today<span class="p30-period">.</span></h1><p id="p30-date" class="p30-subtitle">—</p></div>
+        <div class="p30-day-indicator"><span class="p30-live-dot" aria-hidden="true"></span><span id="p30-header-state">Today</span></div>
+      </div>
+
+      <div id="p30-notice" class="p30-notice" role="status" aria-live="polite" hidden></div>
+      <div class="p30-workspace">
+        <div class="p30-stage">
+          <!-- One workspace panel is shown at a time. -->
+          <section id="p30-view-tasks" class="p30-view" role="tabpanel" aria-labelledby="p30-nav-tasks" data-view="tasks">
+            <div class="p30-panel p30-work-panel p30-surface-tasks">
+              <div class="p30-view-head">
+                <div><p class="p30-label">01 / PLAN</p><h2>Tasks</h2></div>
+                <button class="p30-button p30-button-primary p30-action-add" type="button" data-open-view="add" aria-label="Add a task">+ Add task</button>
+              </div>
+              <div id="p30-tasks-overview" class="p30-inline-summary" hidden>
+                <div class="p30-inline-numbers"><span id="p30-tasks-outcome" class="p30-state">Missed</span><span id="p30-task-progress">0 of 0 commitments</span></div>
+                <div class="p30-progress-track" aria-hidden="true"><span id="p30-task-progress-fill"></span></div>
+              </div>
+              <div id="p30-priority-wrap" class="p30-inline-priority" hidden>
+                <span class="p30-priority-mark" aria-hidden="true">✦</span>
+                <div class="p30-priority-link-row"><div><p class="p30-label">Top Priority</p><div id="p30-priority" class="p30-priority-content"></div></div><a id="p30-priority-focus" class="p30-priority-focus" href="focus.html" title="Focus on this priority">◷ Focus</a></div>
+              </div>
+              <div class="p30-tasks-block">
+                <div class="p30-section-head"><h3>Commitments</h3><strong id="p30-required-small">0/0</strong></div>
+                <div id="p30-required-tasks" class="p30-task-list"></div>
+              </div>
+              <div id="p30-optional-section" class="p30-tasks-block p30-optional-block" hidden>
+                <div class="p30-section-head"><h3>Optional Tasks</h3><strong id="p30-optional-small">0/0</strong></div>
+                <div id="p30-optional-tasks" class="p30-task-list"></div>
+              </div>
+              <p id="p30-task-hint" class="p30-short-hint">Use ★ to set your Top Priority.</p>
+            </div>
+          </section>
+
+          <section id="p30-view-overview" class="p30-view" role="tabpanel" aria-labelledby="p30-nav-overview" data-view="overview" hidden>
+            <div class="p30-panel p30-work-panel p30-surface-overview">
+              <div class="p30-view-head"><div><p class="p30-label">02 / PROGRESS</p><h2>Overview</h2></div><span id="p30-overview-state" class="p30-state">Missed</span></div>
+              <div id="p30-overview-empty" class="p30-empty-state">
+                <div class="p30-empty-symbol" aria-hidden="true">○</div><h3>A clear start.</h3>
+                <button class="p30-button p30-button-primary" type="button" data-open-view="add">Add your first task</button>
+              </div>
+              <div id="p30-overview-filled" hidden>
+                <div class="p30-overview-metrics">
+                  <div class="p30-overview-metric">
+                    <div id="p30-required-ring" class="p30-ring" role="progressbar" aria-label="Commitments completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="p30-ring-center"><strong id="p30-required-pct">0%</strong><span id="p30-required-count">0 / 0</span></div></div>
+                    <span class="p30-metric-name">Commitments</span>
+                  </div>
+                  <div id="p30-optional-metric" class="p30-overview-metric" hidden>
+                    <div id="p30-optional-ring" class="p30-ring p30-ring-optional" role="progressbar" aria-label="Optional tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="p30-ring-center"><strong id="p30-optional-pct">0%</strong><span id="p30-optional-count">0 / 0</span></div></div>
+                    <span class="p30-metric-name">Optional</span>
+                  </div>
+                  <div class="p30-overview-result"><span class="p30-label">Completion</span><strong id="p30-outcome" class="p30-large-result">Missed</strong><span id="p30-overview-detail" class="p30-metric-note"></span></div>
+                </div>
+                <div id="p30-overview-priority" class="p30-overview-priority" hidden><span class="p30-label">Top Priority</span><strong id="p30-overview-priority-title"></strong></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="p30-view-add" class="p30-view" role="tabpanel" aria-labelledby="p30-nav-add" data-view="add" hidden>
+            <div class="p30-panel p30-work-panel p30-surface-add">
+              <div class="p30-view-head"><div><p class="p30-label">03 / NEW</p><h2>Add a task</h2></div></div>
+              <form id="p30-task-form" class="p30-form p30-large-form">
+                <label for="p30-task-title">Task</label><input id="p30-task-title" name="title" maxlength="160" placeholder="What needs to get done?" required autocomplete="off">
+                <label for="p30-task-kind">Category</label><select id="p30-task-kind" name="kind"><option value="required">Commitment</option><option value="optional">Optional Task</option></select>
+                <button class="p30-button p30-button-primary" type="submit">Add task <span aria-hidden="true">↗</span></button>
+              </form>
+            </div>
+          </section>
+
+          <section id="p30-view-recurring" class="p30-view" role="tabpanel" aria-labelledby="p30-nav-recurring" data-view="recurring" hidden>
+            <div class="p30-panel p30-work-panel p30-surface-recurring">
+              <div class="p30-view-head"><div><p class="p30-label">04 / REPEAT</p><h2>Recurring</h2></div><span id="p30-routine-count" class="p30-count-tag" hidden></span></div>
+              <form id="p30-routine-form" class="p30-form p30-large-form">
+                <label for="p30-routine-title">Task</label><input id="p30-routine-title" maxlength="160" placeholder="Task name" required autocomplete="off">
+                <label for="p30-routine-kind">Category</label><select id="p30-routine-kind"><option value="required">Commitment</option><option value="optional">Optional Task</option></select>
+                <span class="p30-form-label">Repeat on</span>
+                <div id="p30-weekdays" class="p30-weekdays" aria-label="Recurring weekdays">
+                  <label><input type="checkbox" value="1" checked><span>M</span></label><label><input type="checkbox" value="2" checked><span>T</span></label><label><input type="checkbox" value="3" checked><span>W</span></label><label><input type="checkbox" value="4" checked><span>T</span></label><label><input type="checkbox" value="5" checked><span>F</span></label><label><input type="checkbox" value="6" checked><span>S</span></label><label><input type="checkbox" value="0" checked><span>S</span></label>
+                </div>
+                <button class="p30-button p30-button-primary" type="submit">Save schedule <span aria-hidden="true">↗</span></button>
+              </form>
+              <div id="p30-routines-wrap" class="p30-list-divider" hidden><div class="p30-section-head"><h3>Schedules</h3></div><div id="p30-routines" class="p30-compact-list"></div></div>
+            </div>
+          </section>
+
+          <section id="p30-view-carry" class="p30-view" role="tabpanel" aria-labelledby="p30-nav-carry" data-view="carry" hidden>
+            <div class="p30-panel p30-work-panel p30-surface-carry">
+              <div class="p30-view-head"><div><p class="p30-label">05 / RETRY</p><h2>Carry Forward</h2></div><span id="p30-carry-count" class="p30-count-tag">0</span></div>
+              <div id="p30-carry" class="p30-compact-list"></div>
+            </div>
+          </section>
+
+          <section id="p30-view-assessment" class="p30-view" role="tabpanel" aria-labelledby="p30-nav-assessment" data-view="assessment" hidden>
+            <div class="p30-panel p30-work-panel p30-surface-assessment">
+              <div class="p30-view-head"><div><p class="p30-label">06 / REVIEW</p><h2>Personal Assessment</h2></div></div>
+              <div class="p30-assessment-center"><span class="p30-label">Your assessment</span><strong id="p30-personal-status" class="p30-large-result">Missed</strong></div>
+              <div class="p30-choice-row p30-assessment-choices"><button id="p30-assess-good" type="button" class="p30-button p30-good">Met</button><button id="p30-assess-bad" type="button" class="p30-button p30-bad">Missed</button></div>
+            </div>
+          </section>
+
+          <section id="p30-view-reflection" class="p30-view" role="tabpanel" aria-labelledby="p30-nav-reflection" data-view="reflection" hidden>
+            <div class="p30-panel p30-work-panel p30-surface-reflection">
+              <div class="p30-view-head"><div><p class="p30-label">07 / NOTE</p><h2>Reflection</h2></div><span id="p30-reflection-indicator" class="p30-count-tag" hidden>Saved</span></div>
+              <label class="p30-sr-only" for="p30-reflection">Reflection</label>
+              <textarea id="p30-reflection" maxlength="3000" rows="7" placeholder="Something worth remembering..."></textarea>
+              <button id="p30-reflection-save" type="button" class="p30-button p30-button-primary">Save reflection</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="p30-rail" aria-label="Today sections">
+          <div class="p30-rail-header"><span class="p30-label">WORKSPACE</span><span class="p30-rail-marker" aria-hidden="true">●</span></div>
+          <nav class="p30-rail-nav" role="tablist" aria-label="Today dashboard sections" aria-orientation="vertical">
+            <button id="p30-nav-tasks" class="p30-rail-item is-active" type="button" role="tab" aria-selected="true" aria-controls="p30-view-tasks" data-panel="tasks"><span class="p30-rail-icon" aria-hidden="true">☑</span><span class="p30-rail-text">Tasks</span><small id="p30-rail-tasks-count"></small></button>
+            <button id="p30-nav-overview" class="p30-rail-item" type="button" role="tab" aria-selected="false" aria-controls="p30-view-overview" data-panel="overview" tabindex="-1"><span class="p30-rail-icon" aria-hidden="true">◉</span><span class="p30-rail-text">Overview</span></button>
+            <button id="p30-nav-add" class="p30-rail-item" type="button" role="tab" aria-selected="false" aria-controls="p30-view-add" data-panel="add" tabindex="-1"><span class="p30-rail-icon" aria-hidden="true">＋</span><span class="p30-rail-text">Add task</span></button>
+            <button id="p30-nav-recurring" class="p30-rail-item" type="button" role="tab" aria-selected="false" aria-controls="p30-view-recurring" data-panel="recurring" tabindex="-1"><span class="p30-rail-icon" aria-hidden="true">↻</span><span class="p30-rail-text">Recurring</span><small id="p30-rail-recurring-count"></small></button>
+            <button id="p30-nav-carry" class="p30-rail-item" type="button" role="tab" aria-selected="false" aria-controls="p30-view-carry" data-panel="carry" tabindex="-1" hidden><span class="p30-rail-icon" aria-hidden="true">↗</span><span class="p30-rail-text">Carry Forward</span><small id="p30-rail-carry-count"></small></button>
+            <div class="p30-rail-divider" aria-hidden="true"></div>
+            <button id="p30-nav-assessment" class="p30-rail-item" type="button" role="tab" aria-selected="false" aria-controls="p30-view-assessment" data-panel="assessment" tabindex="-1"><span class="p30-rail-icon" aria-hidden="true">◇</span><span class="p30-rail-text">Assessment</span><small id="p30-rail-assess-indicator"></small></button>
+            <button id="p30-nav-reflection" class="p30-rail-item" type="button" role="tab" aria-selected="false" aria-controls="p30-view-reflection" data-panel="reflection" tabindex="-1"><span class="p30-rail-icon" aria-hidden="true">✎</span><span class="p30-rail-text">Reflection</span><small id="p30-rail-reflection-indicator"></small></button>
+          </nav>
+          <div class="p30-rail-bottom"><button id="p30-export" class="p30-rail-export" type="button" title="Export backup"><span aria-hidden="true">↓</span> Export backup</button></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

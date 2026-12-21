@@ -1,20 +1,56 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#b8c7c2">
-  <meta name="description" content="Project 30 — a personal progress calendar.">
-  <title>Calendar · Project 30</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="titanium-dune.css">
-  <link rel="stylesheet" href="calendar-kinetic.css">
-  <script src="theme-variants.js" defer></script>
-  <script src="shared.js" defer></script>
-  <script src="calendar-kinetic.js" defer></script>
-  <script src="script.js" defer></script>
+  <meta name="theme-color" content="#182536">
+  <meta name="description" content="Chapter24 — a personal progress calendar.">
+  <title>Coming Time · Chapter24</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="shared/styles.css">
+  <link rel="stylesheet" href="pages/calendar/titanium-dune.css">
+  <link rel="stylesheet" href="pages/calendar/calendar-kinetic.css">
+  <link rel="stylesheet" href="shared/page-backgrounds.css">
+
+  <link rel="stylesheet" href="pages/calendar/weekly-planner.css">
+  <link rel="stylesheet" href="pages/calendar/weekly-atmosphere.css">
+  <link rel="stylesheet" href="pages/calendar/weekly-weather.css">
+
+  <link rel="stylesheet" href="shared/project30-nav-colors.css">
+  <link rel="stylesheet" href="shared/project30-controls.css">
+
+  <!-- Shared JavaScript -->
+  <script src="shared/theme-variants.js" defer></script>
+  <script src="shared/shared.js" defer></script>
+
+  <!-- New Today data and integration -->
+  <link rel="stylesheet" href="pages/today/today.css">
+  <script src="shared/project30-data.js" defer></script>
+  <script src="shared/project30-notes.js" defer></script>
+
+  <script src="shared/project30-bridge.js" defer></script>
+
+  <!-- Calendar JavaScript -->
+  <script src="pages/calendar/calendar-kinetic.js" defer></script>
+  <script src="shared/project30-focus.js" defer></script>
+  <script src="shared/project30-week.js" defer></script>
+  <script src="shared/project30-controls.js" defer></script>
+  <script src="shared/project30-alerts.js" defer></script>
+  <script src="pages/calendar/script.js" defer></script>
+  <script src="pages/calendar/weekly-atmosphere.js" defer></script>
+  <script src="pages/calendar/weekly-weather.js" defer></script>
+  <script src="pages/calendar/weekly-planner.js" defer></script>
+  <link rel="stylesheet" href="shared/chapter24-brand.css">
+  <link rel="stylesheet" href="pages/calendar/chapter24-navy.css">
+  <link rel="stylesheet" href="pages/calendar/coming-time-stone.css">
+  <link rel="stylesheet" href="pages/calendar/coming-time-simple.css">
 </head>
+
 <body class="page-calendar calendar-living calendar-kinetic">
   <div class="mineral-environment" aria-hidden="true">
     <div class="mineral-layer mineral-layer-stone" data-depth=".30"><span></span></div>
@@ -30,57 +66,73 @@
   <div class="arrival-screen" aria-hidden="true"></div>
   <div class="page">
     <header class="site-header">
-      <a class="brand" data-nav-page="index.html" href="index.html"><img src="logo.svg" alt="" class="brand-emblem"><span class="brand-type"><span class="brand-name">PROJECT <strong>30</strong></span></span></a>
+      <a class="brand" data-nav-page="index.html" href="index.html"><img src="assets/images/logo.svg" alt="" class="brand-emblem"><span class="brand-type"><span class="brand-name">CHAPTER<strong>24</strong></span></span></a>
       <nav class="page-nav" aria-label="Main navigation">
-        <a data-nav-page="index.html" class="nav-link active" aria-current="page" href="index.html">Calendar</a>
+        <a data-nav-page="index.html" class="nav-link active" aria-current="page" href="index.html">Coming Time</a>
+        <a class="nav-link" href="notes.html">Notes</a>
         <a data-nav-page="analytics.html" class="nav-link" href="analytics.html">Analytics <span aria-hidden="true">↗</span></a>
         <a data-nav-page="chapter.html" class="nav-link" href="chapter.html">Chapter <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
-    <main class="main-content calendar-content">
-      <div class="top-widgets">
-
-        <div class="reaction-heading">
-          <h1>24YO - Learned Reaction</h1>
-        </div>
-        <section class="widget-card today-widget tactile-card" aria-labelledby="today-title">
-          <div class="card-sheen" aria-hidden="true"></div>
-          <div class="widget-title" id="today-title"><span class="title-marker"></span>Today</div>
-          <div id="today-text" class="widget-big">—</div>
-          <div class="widget-rule"></div>
-          <div class="widget-title">Month elapsed</div>
-          <div id="month-progress-percent" class="widget-percent">—</div>
-          <div id="month-progress-sub" class="widget-sub">—</div>
-          <div class="progressbar"><div id="month-progress-bar" class="progressbar-fill"></div></div>
-          <div class="micro-stats" aria-label="Current month summary">
-            <div class="micro-stat"><span class="micro-label">Good</span><strong id="mini-good">0</strong></div>
-            <div class="micro-stat"><span class="micro-label">Missed</span><strong id="mini-bad">0</strong></div>
-            <div class="micro-stat"><span class="micro-label">Rate</span><strong id="mini-consistency">—</strong></div>
-          </div>
-        </section>
-        <section class="widget-card calendar-card tactile-card" aria-label="Interactive monthly calendar">
-          <div class="card-sheen" aria-hidden="true"></div>
-          <div class="calendar-heading">
-            <div class="widget-title"><span class="title-marker"></span>Calendar</div>
-            <div class="month-navigation" aria-label="Choose calendar month">
-              <button id="previous-month" class="icon-button" type="button" aria-label="Previous month">‹</button>
-              <span id="month-label" class="cal-month" aria-live="polite">—</span>
-              <button id="next-month" class="icon-button" type="button" aria-label="Next month">›</button>
-            </div>
-            <button id="reset-month" class="text-button" type="button">This month</button>
-          </div>
-          <div id="calendar" class="calendar-grid" aria-label="Calendar"></div>
-          <div class="calendar-footer">
-            <div class="legend" aria-label="Calendar status legend">
-              <span><i class="legend-dot good-dot"></i>Good</span>
-              <span><i class="legend-dot bad-dot"></i>Missed</span>
-              <span><i class="legend-dot blank-dot"></i>Unmarked</span>
-            </div>
-            <span id="calendar-message" class="sr-only" role="status" aria-live="polite"></span>
-          </div>
-        </section>
+    <main class="main-content calendar-content p30-calendar-main">
+      <div class="p30-calendar-hero">
+        <div><p class="p30-week-eyebrow">YOUR SPACE / TIME & PROGRESS</p><h1>24YO - Learned Reaction</h1></div>
+        <div class="p30-week-switch" role="group" aria-label="Calendar view"><button type="button" id="p30-view-month" class="p30-week-switch-button" aria-pressed="true">Month</button><button type="button" id="p30-view-week" class="p30-week-switch-button" aria-pressed="false">Week</button></div>
       </div>
+      <div class="p30-calendar-layout">
+        <div class="p30-calendar-stage">
+          <section class="widget-card calendar-card p30-calendar-stage-card" aria-label="Calendar and weekly timetable">
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div class="calendar-heading p30-calendar-head">
+              <div class="widget-title"><span class="title-marker"></span><span id="p30-calendar-heading">Month</span></div>
+              <div class="month-navigation" aria-label="Choose calendar period">
+                <button id="previous-month" class="icon-button" type="button" aria-label="Previous period">‹</button>
+                <span id="month-label" class="cal-month" aria-live="polite">—</span>
+                <button id="next-month" class="icon-button" type="button" aria-label="Next period">›</button>
+              </div>
+              <button id="reset-month" class="text-button" type="button">Today</button>
+            </div>
+            <div id="p30-month-view">
+              <div id="calendar" class="calendar-grid" aria-label="Monthly overview"></div>
+              <div class="calendar-footer"><div class="legend" aria-label="Calendar status legend"><span><i class="legend-dot good-dot"></i>Met</span><span><i class="legend-dot bad-dot"></i>Missed</span><span><i class="legend-dot blank-dot"></i>Not evaluated</span></div></div>
+            </div>
+            <div id="p30-week-view" hidden>
+              <div class="p30-sky-toolbar" aria-label="Timetable display settings">
+                <details class="p30-sky-select" id="p30-sky-select">
+                  <summary aria-label="Choose timetable atmosphere"><span id="p30-sky-current-symbol" class="p30-sky-symbol" aria-hidden="true">◒</span><span id="p30-sky-current-name">Seasonal</span><span class="p30-sky-chevron" aria-hidden="true">⌄</span></summary>
+                  <div class="p30-sky-options" id="p30-sky-options" role="group" aria-label="Atmosphere"></div>
+                </details>
+                <button type="button" class="p30-sky-effects-button" id="p30-sky-effects" aria-pressed="true" title="Toggle atmospheric animation">Effects On</button>
+                <div class="p30-sky-toolbar-right">
+                  <div class="p30-day-remaining" role="timer" aria-label="Time until midnight in Toronto"><span>Day ends in</span><strong id="p30-day-left">—</strong></div>
+                  <div class="p30-zoom-controls" role="group" aria-label="Timetable zoom"><button type="button" data-p30-zoom="fit" aria-pressed="false">Fit</button><button type="button" data-p30-zoom="standard" aria-pressed="false">Standard</button><button type="button" data-p30-zoom="detail" aria-pressed="false">Detail</button></div>
+                </div>
+              </div>
+              <div id="p30-week-scroll" class="p30-week-scroll" tabindex="0" aria-label="Scroll the weekly timetable, 06:00 through 24:00"><div id="p30-week-board" class="p30-week-board"></div></div><div id="p30-week-early" class="p30-week-early" hidden></div>
+            </div>
+            <span id="calendar-message" class="p30-week-message" role="status" aria-live="polite"></span>
+          </section>
+        </div>
+        <aside class="p30-calendar-sidebar" aria-label="Calendar planning controls">
+          <nav class="p30-week-rail" role="tablist" aria-label="Calendar panels">
+            <button type="button" data-week-tab="plan" role="tab" aria-selected="true">Plan</button>
+            <button type="button" data-week-tab="balance" role="tab" aria-selected="false">Balance</button>
+            <button type="button" data-week-tab="areas" role="tab" aria-selected="false">Interests</button>
+            <button type="button" data-week-tab="templates" role="tab" aria-selected="false">Templates</button>
+            <button type="button" data-week-tab="summary" role="tab" aria-selected="false">Summary</button>
+          </nav>
+          <section class="widget-card p30-calendar-sidebar-panel" aria-label="Selected calendar tools">
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div id="p30-panel-plan" class="p30-week-panel" role="tabpanel"><div class="p30-week-sidehead"><h2>Activities</h2></div><div class="p30-week-actions"><button id="p30-add-block" type="button" class="p30-wbtn primary">+ Block</button></div><div class="p30-week-small-title">Flexible this week</div><div id="p30-flex-list"></div></div>
+            <div id="p30-panel-balance" class="p30-week-panel" role="tabpanel" hidden><div class="p30-week-sidehead"><h2>Weekly balance</h2></div><div id="p30-week-totals"></div><div id="p30-week-progress"></div><div class="p30-week-small-title">Recorded activity</div><div id="p30-week-logs"></div><div id="p30-week-unassigned"></div></div>
+            <div id="p30-panel-areas" class="p30-week-panel" role="tabpanel" hidden><div class="p30-week-sidehead"><h2>Interests</h2></div><button id="p30-add-interest" type="button" class="p30-wbtn primary">+ Add interest</button><div id="p30-interests-list"></div></div>
+            <div id="p30-panel-templates" class="p30-week-panel" role="tabpanel" hidden><div class="p30-week-sidehead"><h2>Templates</h2></div><button id="p30-save-template" type="button" class="p30-wbtn primary">Save this week as template</button><div id="p30-templates-list"></div></div>
+            <div id="p30-panel-summary" class="p30-week-panel" role="tabpanel" hidden><div class="p30-week-sidehead"><h2>Summary</h2></div><div class="today-widget p30-summary-widget"><div class="widget-title">Today</div><div id="today-text" class="widget-big">—</div><div class="widget-rule"></div><div class="widget-title">Month elapsed</div><div id="month-progress-percent" class="widget-percent">—</div><div id="month-progress-sub" class="widget-sub">—</div><div class="progressbar"><div id="month-progress-bar" class="progressbar-fill"></div></div><div class="micro-stats" aria-label="Current month summary"><div class="micro-stat"><span class="micro-label">Met</span><strong id="mini-good">0</strong></div><div class="micro-stat"><span class="micro-label">Missed</span><strong id="mini-bad">0</strong></div><div class="micro-stat"><span class="micro-label">Rate</span><strong id="mini-consistency">—</strong></div></div></div></div>
+          </section>
+        </aside>
+      </div>
+      <dialog id="p30-week-dialog" class="p30-week-dialog" aria-label="Weekly planner editor"></dialog>
     </main>
   </div>
 </body>

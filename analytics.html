@@ -4,14 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#d9c4a7">
-  <title>Analytics · Project 30</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="warm-kinetic.css">
-  <script src="warm-kinetic.js" defer></script>
-  <script src="theme-variants.js" defer></script>
-  <script src="shared.js" defer></script>
-  <script src="analytics.js" defer></script>
+  <title>Analytics · Chapter24</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="shared/styles.css">
+  <link rel="stylesheet" href="pages/analytics/warm-kinetic.css">
+  <script src="pages/analytics/warm-kinetic.js" defer></script>
+  <script src="shared/theme-variants.js" defer></script>
+  <script src="shared/shared.js" defer></script>
+  <link rel="stylesheet" href="pages/today/today.css">
+  <link rel="stylesheet" href="shared/page-backgrounds.css">
+
+  <script src="shared/project30-data.js" defer></script>
+  <script src="shared/project30-notes.js" defer></script>
+
+  <script src="shared/project30-bridge.js" defer></script>
+  <script src="pages/analytics/analytics.js" defer></script>
+  <script src="shared/project30-focus.js" defer></script>
+  <script src="shared/project30-week.js" defer></script>
+  <script src="shared/project30-alerts.js" defer></script>
+  <script src="pages/analytics/analytics-tabs.js" defer></script>
+  <link rel="stylesheet" href="pages/analytics/weekly-balance.css">
+  <link rel="stylesheet" href="shared/project30-nav-colors.css">
+  <link rel="stylesheet" href="shared/chapter24-brand.css">
 </head>
 <body class="page-analytics">
   <div class="blur-environment warm-environment" aria-hidden="true">
@@ -26,10 +40,11 @@
   </div>
   <div class="page">
     <header class="site-header">
-      <a class="brand" data-nav-page="index.html" href="index.html"><img src="logo.svg" alt="" class="brand-emblem"><span class="brand-type"><span class="brand-name">PROJECT <strong>30</strong></span><small>VERSION 2.0</small></span></a>
+      <a class="brand" data-nav-page="index.html" href="index.html"><img src="assets/images/logo.svg" alt="" class="brand-emblem"><span class="brand-type"><span class="brand-name">CHAPTER<strong>24</strong></span><small>VERSION 2.0</small></span></a>
       <div class="blur-header-actions">
       <nav class="page-nav" aria-label="Main navigation">
-        <a data-nav-page="index.html" class="nav-link" href="index.html">Calendar</a>
+        <a data-nav-page="index.html" class="nav-link" href="index.html">Coming Time</a>
+        <a class="nav-link" href="notes.html">Notes</a>
         <a data-nav-page="analytics.html" class="nav-link active" aria-current="page" href="analytics.html">Analytics <span aria-hidden="true">↗</span></a>
         <a data-nav-page="chapter.html" class="nav-link" href="chapter.html">Chapter <span aria-hidden="true">↗</span></a>
       </nav>
@@ -38,7 +53,7 @@
     <main class="main-content analytics-content">
       <div class="analytics-title-row compact-intro analytics-hero">
         <div>
-          <p class="eyebrow">PROJECT 30 / ANALYTICS</p>
+          <p class="eyebrow">CHAPTER24 / ANALYTICS</p>
           <h1>The bigger picture.</h1>
           <p id="range-note" class="intro-subtitle">—</p>
         </div>
@@ -51,7 +66,7 @@
       </div>
       <div class="stats-grid">
         <section class="metric-card">
-          <p class="metric-name"><span class="metric-dot good-dot"></span>Good total</p>
+          <p class="metric-name"><span class="metric-dot good-dot"></span>Met total</p>
           <p class="metric-value" id="good-count">0</p>
           <p class="metric-caption">since December 2026</p>
         </section>
@@ -63,7 +78,7 @@
         <section class="metric-card">
           <p class="metric-name">Consistency</p>
           <p class="metric-value" id="consistency">—</p>
-          <p class="metric-caption">good ÷ marked days</p>
+          <p class="metric-caption">met ÷ evaluated days</p>
         </section>
         <section class="metric-card">
           <p class="metric-name">Active months</p>
@@ -89,7 +104,7 @@
             <desc id="chart-description">Cumulative good and missed days through the selected month.</desc>
           </svg>
         </div>
-        <p id="chart-empty" class="empty-note" hidden>No marked days yet. Your cumulative graph will appear here after you mark dates on the calendar.</p>
+        <p id="chart-empty" class="empty-note" hidden>No evaluated days yet. Your cumulative graph will appear as days are recorded.</p>
         <div class="chart-footer"><span id="chart-footer-start">Start</span><span id="chart-footer-end">Now</span></div>
       </section>
 
@@ -100,7 +115,7 @@
             <p id="marked-summary" class="distribution-summary">0 days marked</p>
           </div>
           <div class="month-pulse">
-            <span class="pulse-chip"><i class="legend-dot good-dot"></i><b id="month-good-mini">0</b> good</span>
+            <span class="pulse-chip"><i class="legend-dot good-dot"></i><b id="month-good-mini">0</b> met</span>
             <span class="pulse-chip"><i class="legend-dot bad-dot"></i><b id="month-bad-mini">0</b> missed</span>
             <span class="pulse-chip"><b id="month-consistency-mini">—</b> rate</span>
           </div>
@@ -111,9 +126,9 @@
           <div id="unmarked-segment" class="outcome-segment unmarked-segment"></div>
         </div>
         <div class="distribution-labels">
-          <span id="good-label">Good 0</span>
+          <span id="good-label">Met 0</span>
           <span id="bad-label">Missed 0</span>
-          <span id="unmarked-label">Unmarked 0</span>
+          <span id="unmarked-label">Not evaluated 0</span>
         </div>
       </section>
     </main>
