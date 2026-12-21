@@ -1,0 +1,28 @@
+/* Chapter24 identity layer. Does not rename existing Project30 data namespaces.
+   Keep each page's individual navigation palette. */
+:root { --c24-navy: #182636; --c24-champagne: #dbc2a3; }
+.site-header .brand .brand-name {
+  font-family: 'Space Grotesk',system-ui,sans-serif;
+  font-weight: 600;
+  letter-spacing: .13em;
+  white-space: nowrap;
+}
+.site-header .brand .brand-name strong {
+  font-weight: 700;
+  color: inherit;
+}
+.site-header .brand .brand-emblem {
+  filter: drop-shadow(0 3px 10px rgba(25,36,52,.18));
+  transition: transform .28s ease,filter .28s ease;
+}
+.site-header .brand:hover .brand-emblem {
+  transform: rotate(7deg) scale(1.04);
+  filter: drop-shadow(0 5px 12px rgba(49,73,94,.25));
+}
+@media(max-width:600px) {
+  .site-header .brand .brand-name {letter-spacing:.07em;font-size:10px;}
+  .site-header .brand .brand-emblem {width:31px;height:31px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header .brand .brand-emblem {transition:none;}
+}

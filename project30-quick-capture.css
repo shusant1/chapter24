@@ -1,0 +1,18 @@
+/* Compact capture control; never obstructs primary navigation. */
+.p30-capture {position:fixed;bottom:18px;left:20px;z-index:60;font-family:"Space Grotesk",system-ui,sans-serif;}
+.p30-capture-toggle {min-height:42px;border-radius:999px;padding:10px 19px;border:1px solid rgba(255,255,255,.52);background:rgba(37,57,65,.92);color:#f2f8f5;box-shadow:0 7px 25px rgba(32,45,56,.25);cursor:pointer;font:700 12px "Space Grotesk",sans-serif;backdrop-filter:blur(15px);}
+.p30-capture-toggle:hover{background:#3e5b61;}
+.p30-capture-panel {position:absolute;bottom:56px;left:0;width:min(335px,calc(100vw - 40px));background:linear-gradient(155deg,#2d424a,#233742);color:#f2f5f3;border:1px solid rgba(242,249,244,.3);border-radius:18px;box-shadow:0 18px 55px rgba(17,34,47,.35);padding:18px;}
+.p30-capture-panel[hidden]{display:none!important;}
+.p30-capture-head {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px;}
+.p30-capture-head strong{font-size:14px;}
+.p30-capture-x{border:0;background:transparent;color:#d8e5e1;cursor:pointer;font-size:24px;line-height:1;}
+.p30-capture-form{display:grid;gap:11px;}
+.p30-capture-form textarea {width:100%;min-height:100px;padding:12px 13px;resize:vertical;border:1px solid rgba(215,234,228,.25);border-radius:10px;color:#fff;background:rgba(10,25,35,.36);font:500 13px/1.6 "Space Grotesk",sans-serif;}
+.p30-capture-form textarea::placeholder {color:#b2c4c4;}
+.p30-capture-actions {display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.p30-capture-actions a{color:#c2d6d2;font-size:12px;text-decoration:none;}
+.p30-capture-actions button{min-width:83px;background:#c6dcd5;border:0;border-radius:9px;color:#1e3940;padding:10px;cursor:pointer;font:700 12px "Space Grotesk",sans-serif;}
+.p30-capture-status{margin:0;color:#d1e5d7;font-size:11px;}
+@media(max-width:520px){.p30-capture{left:12px;bottom:12px;}.p30-capture-toggle{padding:10px 14px;}}
+@media(prefers-reduced-motion:reduce){.p30-capture *{transition:none!important;}}

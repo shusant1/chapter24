@@ -36,7 +36,7 @@ body::before {
     radial-gradient(circle at 18% 20%, rgba(96, 116, 255, .12), transparent 26%),
     radial-gradient(circle at 82% 16%, rgba(183, 100, 255, .18), transparent 24%),
     radial-gradient(circle at 50% 100%, rgba(0, 219, 255, .11), transparent 30%),
-    url("background-cosmic.webp") center/cover no-repeat;
+    url("../assets/images/background-cosmic.webp") center/cover no-repeat;
   opacity: .98;
   z-index: -2;
   transform: scale(1.02);
@@ -319,7 +319,7 @@ body::before {
   inset:-6%;
   background:
     linear-gradient(180deg,rgba(3,8,20,.28) 0%,rgba(4,9,20,.52) 49%,rgba(3,7,17,.83) 100%),
-    url("background-cosmic.webp") center/cover no-repeat;
+    url("../assets/images/background-cosmic.webp") center/cover no-repeat;
   opacity:1;
   transform:translate3d(var(--pointer-x),var(--pointer-y),0) scale(1.065);
   animation: origin-float 55s ease-in-out infinite alternate;
@@ -328,7 +328,7 @@ body::before {
 body.page-analytics::before {
   background:
     linear-gradient(180deg,rgba(3,7,18,.43) 0%,rgba(4,10,24,.59) 45%,rgba(2,7,16,.87) 100%),
-    url("background-observatory.webp") center/cover no-repeat;
+    url("../assets/images/background-observatory.webp") center/cover no-repeat;
   animation: observatory-float 46s ease-in-out infinite alternate;
 }
 body::after { z-index:0; opacity:.19; background-size:50px 50px; }
